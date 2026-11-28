@@ -2,11 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { Modal } from '@mantine/core';
-import { useDisclosure } from '@mantine/hooks';
-import { GOODIES_WASH, GoodiesCallToAction } from './GoodiesCallToAction';
-import { NewsletterCallToAction } from './NewsletterCallToAction';
-import { closedRecently, DISMISSED_KEY, PROMPT_OPEN_ATTRIBUTE } from './prompt-open';
+import type PromptDialog from './PromptDialog';
+import { closedRecently, DISMISSED_KEY } from './prompt-open';
 
 /**
  * Scroll-triggered newsletter prompt.
@@ -15,14 +12,12 @@ import { closedRecently, DISMISSED_KEY, PROMPT_OPEN_ATTRIBUTE } from './prompt-o
  * Goodies as a promotion, and the shared newsletter CTA under them, appears:
  * at most once a page load, and not for twelve hours once closed. Closing it stores
  * the time in localStorage, and a visit 12 hours later sees it again
- * (`PROMPT_RETURNS_AFTER_MS`). Mounted once globally in the root layout.
- *
- * The Goodies (`GoodiesCallToAction`) stay out on the shop's own pages, where
- * they would point at the page behind the overlay: there the newsletter is
- * alone, as it is in the footer.
+ * (`PROMPT_RETURNS_AFTER_MS`). Mounted once globally in the root layout; the
+ * dialog itself is loaded only when it opens (`PromptDialog` says why).
  */
 const SCROLL_TRIGGER_PX = 1200;
 
+/** Read by hand: Mantine's `readLocalStorageValue` put 0.7 KB on every page. */
 function isDismissed() {
   try {
     return closedRecently(window.localStorage.getItem(DISMISSED_KEY), Date.now());
@@ -31,11 +26,28 @@ function isDismissed() {
   }
 }
 
+/** Whether the closing time was stored, so the day it stays closed is counted. */
+function rememberClosed() {
+  try {
+    window.localStorage.setItem(DISMISSED_KEY, String(Date.now()));
+    return true;
+  } catch {
+    // Storage refused (site data blocked, a full quota): it closes for this
+    // page load, and the watcher has already stopped.
+    return false;
+  }
+}
+
 export function NewsletterModal() {
-  const [opened, { open, close }] = useDisclosure(false);
-  // Read as it opens and kept: the link to the shop closes the prompt as it
-  // navigates there, and the Goodies must not vanish while it fades out.
-  const [inShop, setInShop] = useState(false);
+  // The dialog, once its chunk has loaded. It stays mounted from then on, so
+  // closing plays it out. Loaded by hand rather than through `lazy`: React
+  // holds back what a Suspense boundary reveals by up to 300 ms, and the
+  // prompt came 350 ms after the scroll that opened it (Chrome, local
+  // production build, netfox.app), where a dialog imported with the page
+  // came in 50.
+  const [Dialog, setDialog] = useState<typeof PromptDialog | null>(null);
+  // Each opening mounts the dialog anew, which opens as it mounts.
+  const [openings, setOpenings] = useState(0);
   // The prompt is open, or was closed where storage could not keep the time:
   // then it does not open again in this page load. Closed with the time kept,
   // the stored day decides, as on a later visit (Codex, round 2).
@@ -47,10 +59,10 @@ export function NewsletterModal() {
 
   // Watches the scroll only until the prompt opens, at most once a frame, and
   // not at all for a visitor who has closed it in the last day. Mantine's
-  // `useWindowScroll`, which it replaces, rendered on every scroll event for as
-  // long as any page was open: 574 renders in a 13 s scroll down the home
-  // page, three quarters of the script the scroll ran (production, CPU 4x,
-  // 2026-10-13).
+  // `useWindowScroll`, which this site's first version used, rendered on
+  // every scroll event for as long as any page was open: 574 renders in a 13 s
+  // scroll down the home page, three quarters of the script the scroll ran
+  // (production, CPU 4x, 2026-10-13).
   useEffect(() => {
     if (asked.current || isDismissed()) {
       return undefined;
@@ -68,8 +80,17 @@ export function NewsletterModal() {
         stop();
         if (!isDismissed()) {
           asked.current = true;
-          setInShop(window.location.pathname.startsWith('/goodies'));
-          open();
+          // Set even if the page has changed meanwhile: the prompt is the
+          // layout's, not the page's that asked for it.
+          import('./PromptDialog').then(
+            ({ default: loaded }) => {
+              setDialog(() => loaded);
+              setOpenings((count) => count + 1);
+            },
+            // A chunk that cannot load (offline, a deploy in between) costs
+            // the prompt and nothing else.
+            () => undefined
+          );
         }
       }
     }
@@ -83,62 +104,13 @@ export function NewsletterModal() {
     // anchor) gets the prompt as a scroll there would have given it.
     scrolled();
     return stop;
-  }, [open, pathname]);
+  }, [pathname]);
 
-  useEffect(() => {
-    if (!opened) {
-      return undefined;
-    }
-    document.documentElement.setAttribute(PROMPT_OPEN_ATTRIBUTE, 'open');
-    return () => document.documentElement.removeAttribute(PROMPT_OPEN_ATTRIBUTE);
-  }, [opened]);
-
-  const handleClose = () => {
-    try {
-      window.localStorage.setItem(DISMISSED_KEY, String(Date.now()));
+  const closed = () => {
+    if (rememberClosed()) {
       asked.current = false;
-    } catch {
-      // Storage refused (site data blocked, a full quota): it closes for this
-      // page load, and the watcher has already stopped.
     }
-    close();
   };
 
-  return (
-    <Modal
-      opened={opened}
-      onClose={handleClose}
-      centered
-      size="md"
-      radius="lg"
-      overlayProps={{ blur: 2 }}
-      transitionProps={{ transition: 'pop' }}
-      // On the element with role="dialog", which has no title to be named by.
-      // A plain `aria-label` lands on the modal's root <div>, where it names
-      // nothing (read in Chrome on lancetta.app, 2026-10-19).
-      attributes={{
-        content: {
-          'aria-label': inShop
-            ? 'Subscribe to the FinderGit newsletter'
-            : 'The FinderGit newsletter and Goodies',
-        },
-      }}
-      // The button the focus lands on as it opens: an icon alone names nothing.
-      closeButtonProps={{ 'aria-label': 'Close' }}
-      // The pack's light, on the dialog itself so it reaches the top edge: the
-      // header over it is clear, or its own ground would cut the light off
-      // above the pictures.
-      styles={
-        inShop
-          ? undefined
-          : {
-              content: { backgroundImage: GOODIES_WASH, backgroundRepeat: 'no-repeat' },
-              header: { backgroundColor: 'transparent' },
-            }
-      }
-    >
-      {!inShop && <GoodiesCallToAction onNavigate={handleClose} />}
-      <NewsletterCallToAction quiet={!inShop} />
-    </Modal>
-  );
+  return Dialog ? <Dialog key={openings} onClose={closed} /> : null;
 }
