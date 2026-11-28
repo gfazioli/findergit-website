@@ -42,9 +42,9 @@ export function NewsletterModal() {
   // The dialog, once its chunk has loaded. It stays mounted from then on, so
   // closing plays it out. Loaded by hand rather than through `lazy`: React
   // holds back what a Suspense boundary reveals by up to 300 ms, and the
-  // prompt came 350 ms after the scroll that opened it (Chrome, local
-  // production build, netfox.app), where a dialog imported with the page
-  // came in 50.
+  // prompt came 350 ms after the scroll that opened it (netfox.app, Chrome,
+  // local production build), where findergit.app's, then imported with the
+  // page, came in 50.
   const [Dialog, setDialog] = useState<typeof PromptDialog | null>(null);
   // Each opening mounts the dialog anew, which opens as it mounts.
   const [openings, setOpenings] = useState(0);
@@ -59,10 +59,10 @@ export function NewsletterModal() {
 
   // Watches the scroll only until the prompt opens, at most once a frame, and
   // not at all for a visitor who has closed it in the last day. Mantine's
-  // `useWindowScroll`, which this site's first version used, rendered on
-  // every scroll event for as long as any page was open: 574 renders in a 13 s
-  // scroll down the home page, three quarters of the script the scroll ran
-  // (production, CPU 4x, 2026-10-13).
+  // `useWindowScroll`, which the prompt's first version used on findergit.app,
+  // rendered on every scroll event for as long as any page was open: 574
+  // renders in a 13 s scroll down that home page, three quarters of the script
+  // the scroll ran (production, CPU 4x, 2026-10-13).
   useEffect(() => {
     if (asked.current || isDismissed()) {
       return undefined;
