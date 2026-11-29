@@ -134,9 +134,31 @@ export function ScrollGuide({ tips }: { tips: Tip[] }) {
     setAt(nextAt);
     setPhase(nextPhase);
   }, []);
+  // The mascot's box, in whichever place it is.
+  const box = useRef<HTMLDivElement>(null);
+  // The mascot's own button in the corner, which stays when its bubble folds.
+  const walker = useRef<HTMLButtonElement>(null);
   const [bubble, setBubbleState] = useState<Bubble>('closed');
   const bubbleNow = useRef<Bubble>('closed');
+  /**
+   * Every change of the bubble goes through here, so a closing one never
+   * takes the keyboard with it: a focus on Next or Dismiss would drop to the
+   * page as the bubble unmounts, so it goes to the mascot's own button, which
+   * stays (netfox.app's #129, from vicenda.app's #47). In the setter rather
+   * than in each caller (netfox-website#149), so a timer or an observer added
+   * later cannot skip it. On close only: 'tip' and 'carousel' swap only from
+   * the mascot's own button, where the keyboard already is. When the mascot
+   * itself goes, `handFocusBack` has already moved the focus out, and this
+   * finds nothing to do.
+   */
   const setBubble = useCallback((next: Bubble) => {
+    if (next === 'closed') {
+      const el = box.current;
+      const focused = document.activeElement;
+      if (el?.contains(focused) && focused !== walker.current) {
+        walker.current?.focus({ preventScroll: true });
+      }
+    }
     bubbleNow.current = next;
     setBubbleState(next);
   }, []);
@@ -161,10 +183,6 @@ export function ScrollGuide({ tips }: { tips: Tip[] }) {
   const [narrating, setNarrating] = useState(false);
   // The Support card, once found: the mascot is drawn into it there.
   const [card, setCard] = useState<HTMLElement | null>(null);
-  // The mascot's box, in whichever place it is.
-  const box = useRef<HTMLDivElement>(null);
-  // The mascot's own button in the corner, which stays when its bubble folds.
-  const walker = useRef<HTMLButtonElement>(null);
   // Where the reader opened a tip: half a window of scroll away, it folds.
   const openedAt = useRef(0);
   // What the page says about where the mascot belongs.
@@ -222,23 +240,6 @@ export function ScrollGuide({ tips }: { tips: Tip[] }) {
     target?.focus({ preventScroll: true });
   }, []);
 
-  /**
-   * Folds the bubble the mascot did not leave with: on its timer, once the
-   * dots are scrolled past or have room beside them again, or once the reader
-   * has scrolled on. The keyboard on Next or Dismiss would drop to the page as
-   * the bubble unmounts, so it goes to the mascot's own button, which stays
-   * (netfox.app's #129, from vicenda.app's #47; `handFocusBack` is for when the
-   * mascot itself goes).
-   */
-  const fold = useCallback(() => {
-    const el = box.current;
-    const focused = document.activeElement;
-    if (el?.contains(focused) && focused !== walker.current) {
-      walker.current?.focus({ preventScroll: true });
-    }
-    setBubble('closed');
-  }, [setBubble]);
-
   const hop = useCallback(() => setHops((count) => count + 1), []);
 
   /** Once it stands in the corner with the dots in view and no room beside them, it narrates. */
@@ -264,7 +265,7 @@ export function ScrollGuide({ tips }: { tips: Tip[] }) {
           setBubble('carousel');
           later(() => {
             if (bubbleNow.current === 'carousel' && !turnedByReader.current) {
-              fold();
+              setBubble('closed');
             }
           }, HERO_FOLD_MS);
         }
@@ -275,7 +276,7 @@ export function ScrollGuide({ tips }: { tips: Tip[] }) {
         later(open, HOP_MS);
       }
     },
-    [fold, hop, later, narratingNow, setBubble]
+    [hop, later, narratingNow, setBubble]
   );
 
   /** Moves the mascot to where it belongs: out of where it is first, then in. */
@@ -367,7 +368,7 @@ export function ScrollGuide({ tips }: { tips: Tip[] }) {
       page.heroRoom = guideFits();
       setNarrating(narratingNow());
       if (!visible && bubbleNow.current === 'carousel') {
-        fold();
+        setBubble('closed');
       }
       sync();
     };
@@ -398,7 +399,7 @@ export function ScrollGuide({ tips }: { tips: Tip[] }) {
       page.heroRoom = guideFits();
       setNarrating(narratingNow());
       if (!narratingNow() && bubbleNow.current === 'carousel') {
-        fold();
+        setBubble('closed');
       }
       sync();
     };
@@ -409,7 +410,7 @@ export function ScrollGuide({ tips }: { tips: Tip[] }) {
       window.removeEventListener('scroll', scrolled);
       window.removeEventListener('resize', resized);
     };
-  }, [sync, fold, narratingNow]);
+  }, [sync, setBubble, narratingNow]);
 
   // The footer's Support card.
   useEffect(() => {
@@ -459,7 +460,7 @@ export function ScrollGuide({ tips }: { tips: Tip[] }) {
         bubbleNow.current === 'tip' &&
         Math.abs(window.scrollY - openedAt.current) > window.innerHeight / 2
       ) {
-        fold();
+        setBubble('closed');
       }
     };
     window.addEventListener('scroll', scrolled, { passive: true });
@@ -467,7 +468,7 @@ export function ScrollGuide({ tips }: { tips: Tip[] }) {
       window.clearTimeout(still);
       window.removeEventListener('scroll', scrolled);
     };
-  }, [fold]);
+  }, [setBubble]);
 
   // Dismissed here, or beside the dots: it goes from everywhere.
   useEffect(() => onGuideDismissed(sync), [sync]);
