@@ -55,7 +55,6 @@ export default withMDX(
     pageExtensions: ['tsx', 'ts', 'server.ts'],
     reactStrictMode: false,
     cleanDistDir: true,
-    agentRules: false, // <-- Don't let `next dev` append its block to AGENTS.md (since Next.js v16.3)
     // AVIF first, WebP for a browser that cannot take it. Next picks the format
     // from the browser's Accept header and caches each apart: every current
     // browser takes AVIF, so the transformations Vercel bills move to AVIF, and
