@@ -1,11 +1,13 @@
 'use client';
 
 import { useCallback, useEffect, useRef } from 'react';
+import { flushSync } from 'react-dom';
 import { usePathname, useSelectedLayoutSegment } from 'next/navigation';
 import { IconBrandDiscord, IconBrandGithub } from '@tabler/icons-react';
 import {
   ActionIcon,
   AppShell,
+  Box,
   Group,
   NavLink,
   ScrollArea,
@@ -94,6 +96,26 @@ export function SiteShell({ tree, nav, banner, docsFooter, siteFooter, children 
     close();
   }, [pathname, close]);
 
+  // The button that opened the phone's navigation, to give the focus back when Escape closes it.
+  // From the click's event (a site's header passes `onBurgerClick` to the button's `onClick`):
+  // Safari focuses no clicked button, so the focused element would be the page.
+  const opener = useRef<HTMLElement | null>(null);
+  const toggleNavigation = useCallback(
+    (event?: { currentTarget?: unknown }) => {
+      if (!opened) {
+        const focused = document.activeElement;
+        opener.current =
+          event?.currentTarget instanceof HTMLElement
+            ? event.currentTarget
+            : focused instanceof HTMLElement && focused !== document.body
+              ? focused
+              : null;
+      }
+      toggle();
+    },
+    [opened, toggle]
+  );
+
   const [sidebarCollapsed, setSidebarCollapsed] = useLocalStorage({
     key: SIDEBAR_COLLAPSED_KEY,
     defaultValue: false,
@@ -153,8 +175,45 @@ export function SiteShell({ tree, nav, banner, docsFooter, siteFooter, children 
   const isDesktop = useMediaQuery(`(min-width: ${theme.breakpoints.md})`);
   const sidebarVisible = isDesktop ? !desktopCollapsed : opened;
 
+  // Below the breakpoint the open navigation lies over the page. The page under it is `inert`
+  // while it does, so the keyboard cannot reach what nobody can see, and Escape closes it, as it
+  // would a dialog. Only from the shell (the skip link, the header, the navbar): Escape in the
+  // search or a menu laid over it (portals, outside it) closes that one alone.
+  const sheetOpen = opened && !isDesktop;
+  const shell = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!sheetOpen) {
+      return undefined;
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as Node;
+      if (
+        event.key !== 'Escape' ||
+        (target !== document.body && !shell.current?.contains(target))
+      ) {
+        return;
+      }
+      close();
+      if (opener.current?.isConnected) {
+        opener.current.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [sheetOpen, close]);
+
+  // The phone's navigation means nothing on a desktop: crossing the breakpoint closes it, or a
+  // window narrowed again (a tablet turned, a split view) would make the page `inert` under the
+  // element that has the focus.
+  useEffect(() => {
+    if (isDesktop) {
+      close();
+    }
+  }, [isDesktop, close]);
+
   return (
     <AppShell
+      ref={shell}
       header={{ height: 60 }}
       navbar={{
         width: 280,
@@ -165,7 +224,13 @@ export function SiteShell({ tree, nav, banner, docsFooter, siteFooter, children 
     >
       {/* First in the tab order, shown only while it has focus: past the header and the sidebar
           in one press, as Nextra's "Skip to Content" did. */}
-      <a href="#main-content" className={classes.skipLink}>
+      <a
+        href="#main-content"
+        className={classes.skipLink}
+        // The open phone navigation leaves the page `inert`: closed first, synchronously, so the
+        // browser follows the link into a page that takes the focus.
+        onClick={() => sheetOpen && flushSync(close)}
+      >
         Skip to content
       </a>
       {/* The desktop toggle, on docs pages, in the header or at the foot of the sidebar
@@ -177,7 +242,7 @@ export function SiteShell({ tree, nav, banner, docsFooter, siteFooter, children 
         <MantineNavBar
           nav={nav}
           burgerOpened={opened}
-          onBurgerClick={toggle}
+          onBurgerClick={toggleNavigation}
           sidebar={
             isDocs
               ? { collapsed: sidebarCollapsed, onToggle: toggleSidebar, placement: 'header' }
@@ -194,15 +259,20 @@ export function SiteShell({ tree, nav, banner, docsFooter, siteFooter, children 
         // Any link closes it; folders and menus are buttons, so they open and close in place.
         onClick={(event) => (event.target as HTMLElement).closest('a[href]') && close()}
       >
-        <AppShell.Section hiddenFrom="md" className={classes.mobileNav}>
-          <MobileNav nav={nav} />
-        </AppShell.Section>
-        <AppShell.Section grow component={ScrollArea} type="hover" className={classes.tree}>
-          <SidebarTree
-            tree={tree}
-            defaultMenuCollapseLevel={config.docs.sidebar.defaultMenuCollapseLevel}
-            prefetch={sidebarVisible}
-          />
+        {/* One scrolling area for the phone's header links and the tree: on a short screen (a
+            phone in landscape, the banner shown) the links alone, a menu open among them, are
+            taller than the navbar, and in a section of their own the last ones were cut off. */}
+        <AppShell.Section grow component={ScrollArea} type="hover">
+          <Box hiddenFrom="md" className={classes.mobileNav}>
+            <MobileNav nav={nav} />
+          </Box>
+          <div className={classes.tree}>
+            <SidebarTree
+              tree={tree}
+              defaultMenuCollapseLevel={config.docs.sidebar.defaultMenuCollapseLevel}
+              prefetch={sidebarVisible}
+            />
+          </div>
         </AppShell.Section>
         <AppShell.Section className={classes.navbarFooter}>
           <Group justify="space-between">
@@ -250,7 +320,7 @@ export function SiteShell({ tree, nav, banner, docsFooter, siteFooter, children 
         </AppShell.Section>
       </AppShell.Navbar>
 
-      <AppShell.Main id="main-content" className={classes.main}>
+      <AppShell.Main id="main-content" className={classes.main} inert={sheetOpen || undefined}>
         {children}
         {isDocs ? docsFooter : siteFooter}
       </AppShell.Main>
