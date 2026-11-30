@@ -64,6 +64,8 @@ Group the list by where each repository's `origin` remote points:
 - **Other Hosts** — repositories whose `origin` is on a server FinderGit doesn't read: a company Bitbucket or GitLab, a Gitea. Fetch, pull, push and the ahead/behind counts work as anywhere else; the forge data below doesn't, and the repository's Overview shows the server's name.
 - **Local Only** — repositories with no remote at all, or one that is a folder on this Mac.
 
+A repository whose `origin` git could not read (a git path in Settings that no longer works, a configuration git can't read) sits in none of these filters until a read succeeds: FinderGit asks again a minute later, or right away on Refresh. Its Overview says nothing about the remote meanwhile.
+
 > Live forge data (Issues, PRs, Stars, and a fork's parent) is populated for **GitHub**, **Codeberg**, **GitLab** and **Bitbucket** remotes — the last three with no setup at all, since their APIs answer anonymously. Two caveats: only GitHub reports **how far** a fork trails its upstream, and Bitbucket has no issue tracker any more, so its Issues column stays empty. See [GitHub Integration](/docs/github-integration).
 
 ### Root Folders
