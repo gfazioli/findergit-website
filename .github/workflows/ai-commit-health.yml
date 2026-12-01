@@ -36,6 +36,9 @@ on:
   # So a failure can be re-checked by hand without waiting for the next tick.
   workflow_dispatch:
 
+# The job only calls a public URL with curl: it needs no token scope at all.
+permissions: {}
+
 jobs:
   check:
     runs-on: ubuntu-latest
