@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinderGit 0.79.0 — Release Notes</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --accent: #007aff;
+    --muted: #6b6b73;
+    --code-bg: #f4f4f5;
+    --border: rgba(0,0,0,0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e;
+      --fg: #ececec;
+      --muted: #9c9ca5;
+      --code-bg: #2c2c2e;
+      --border: rgba(255,255,255,0.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font: 14px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+    margin: 0 auto;
+    padding: 20px 24px 40px;
+    max-width: 720px;
+  }
+  header.page-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+  }
+  header.page-header h1 { font-size: 1.7em; margin: 0 0 4px; letter-spacing: -0.02em; }
+  header.page-header .subtitle { color: var(--muted); margin: 0; font-size: 0.92em; }
+  h1, h2, h3, h4 { letter-spacing: -0.01em; margin: 1.5em 0 0.5em; }
+  h1 { font-size: 1.4em; }
+  h2 { font-size: 1.2em; }
+  h3 { font-size: 1em; }
+  a { color: var(--accent); }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
+  ul, ol { padding-left: 1.4em; }
+  li { margin: 4px 0; }
+  code {
+    font: 0.9em ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  pre {
+    background: var(--code-bg);
+    padding: 12px 14px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 0.88em;
+  }
+  pre code { background: transparent; padding: 0; font-size: 1em; }
+  blockquote {
+    margin: 12px 0;
+    padding-left: 12px;
+    border-left: 3px solid var(--border);
+    color: var(--muted);
+  }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.95em; }
+  th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+  th { background: var(--code-bg); }
+  img { max-width: 100%; }
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1>FinderGit 0.79.0</h1>
+  <p class="subtitle">Release notes</p>
+</header>
+<p>FinderGit 0.79.0 — Discard you can undo, a warning before the disk fills up, and a file list that sees changes made anywhere</p>
+<h2>Highlights</h2>
+<ul>
+<li><strong>Discard you can undo.</strong> Discard used to throw your edits away with nothing in FinderGit to bring them back. Now it keeps a copy of each file first, and <strong>Recently Discarded</strong>, in the Changes card under the stashes, lists the discards of the last seven days. <strong>Restore</strong> puts the edits back and brings untracked files back from the Trash. A file you changed after the discard is never overwritten: it stays listed with its copy, and the panel names it. Files over 50 MB are not kept, and the confirmation says so before anything is thrown away. <strong>Settings → Git → Discarded Changes</strong> turns it off.</li>
+<li><strong>A warning before the disk fills up.</strong> When the startup disk drops under 20 GB free, or a tenth of its size if that is less, the Overview says how much is left, what Cleaning found to give back on that disk at its last scan, and offers <strong>Open Cleaning</strong>. Closed, it stays closed until the disk fills up again. A notification, at most once a day, can be turned on in <strong>Settings → Cleaning</strong>.</li>
+<li><strong>A file list that sees changes made anywhere.</strong> Files and folders created, removed or renamed from the Finder, a terminal or a build now come and go on their own at a root folder's top level and in folders outside every repository, not only inside repositories. A folder becomes a repository row the moment you run <code class="notranslate">git init</code> in it, and a plain folder again when its <code class="notranslate">.git</code> goes. <strong>Refresh</strong> reads a root folder's top level again too.</li>
+</ul>
+<h2>Bug fixes</h2>
+<ul>
+<li>A file inside a folder git had never seen read as unchanged: no <code class="notranslate">??</code> marker, "No changes" in its details and no Stage. It now reads untracked, with Stage in its details and its menus. Files git ignores in such a folder stay out.</li>
+<li>An untracked file's diff read "No changes"; it now shows every line as added. Every diff lost the blank row at its bottom, and a file with Windows line endings shows one row per line.</li>
+<li>When another program deleted the selected file, its details stayed on screen, and a file created again under the same name came back selected. The selection now lets go of it.</li>
+<li><strong>Move to Trash</strong> from the file list's menu left the row on screen at a root folder's top level and outside repositories. It now leaves at once, and <strong>Undo</strong> brings it back.</li>
+<li><strong>Refresh</strong> and pull-to-refresh now spin every cell they reload, Issues, PRs, Stars, Checks, Dependabot and Size, from the moment you click.</li>
+<li>An action in one worktree of a repository could run alongside one in another worktree that rewrites the same refs, such as deleting a tag from the main checkout while a worktree pulls. They now wait for each other, while fetches, pulls and commits in two worktrees still run side by side.</li>
+</ul>
+<h2>Under the hood</h2>
+<ul>
+<li>One FSEvents stream covers every root folder for the whole app. It skips the folders excluded in Settings, drops an edit before building its path, and reads every open folder again when FSEvents reports dropped events. Watcher streams now end in the documented order (stop, invalidate, release), so stopping a watcher no longer logs an FSEvents fault.</li>
+<li>The discarded copies live in <code class="notranslate">~/Library/Application Support/FinderGit/Discarded</code>, outside the repository, since Deep Clean prunes the objects nothing references; a discard is refused before anything is thrown away when its copy cannot be made. At most 1 GB is kept in all, the oldest discards dropped first and the newest always kept.</li>
+<li>Git reports a new folder as one untracked entry and names none of its files. A second <code class="notranslate">git status --ignored</code>, limited to those folders, finds what git ignores there; <code class="notranslate">-uall</code> would have walked folders like <code class="notranslate">node_modules</code> on every refresh.</li>
+<li>The app-wide action lock is keyed on the working tree and the repository's common git directory, so stash and branch rename or delete hold every worktree of a repository.</li>
+<li>An issue or pull request's number tag reports itself as text to accessibility again.</li>
+<li>Sparkle 2.10.1.</li>
+</ul>
+<h2>Install</h2>
+<ol>
+<li>Download <code class="notranslate">FinderGit-0.79.0.dmg</code></li>
+<li>Open the DMG and drag FinderGit into Applications (or open it from there, and it offers to move itself)</li>
+<li>Launch normally — the app is signed with an Apple Developer ID and notarized by Apple</li>
+</ol>
+<h2>Requirements</h2>
+<p>macOS 15 or later. Universal binary (Apple Silicon and Intel).</p>
+</body>
+</html>

@@ -119,12 +119,21 @@ This is where the working-tree affordances live. The Changes card opens:
 
 Every unstaged row also carries a red **Discard**, and the section header a **Discard All** — the complement to Stage/Unstage when you want changes *gone* rather than staged:
 
-- **Modified or deleted files** are reverted to the last staged/committed version.
-- **Untracked files** are moved to the **Trash** — recoverable from Finder with "Put Back" — never deleted outright.
+- **Modified files** are reverted to the last staged or committed version, after FinderGit keeps a copy of your edits.
+- **Deleted files** come back as they were last staged or committed.
+- **Untracked files** are moved to the **Trash**, never deleted outright.
 
-Both run behind a confirmation that states exactly what will happen, including the file count for Discard All. Discarding is destructive by nature; the Trash routing for untracked files is the safety net.
+Both run behind a confirmation that says what will happen, including the file count for Discard All, and names any file too large to keep a copy of.
 
 ![Discard All in the Changes section with four unstaged changes, asking for confirmation before anything is reverted or moved to the Trash](/screenshot-discard.png)
+
+### Recently discarded
+
+A discard keeps a way back for a week. Under the stash list, **Recently discarded (N)** lists each discard in this working tree: the files it threw away, and how long ago. **Restore** puts them back as they were before the discard: your edits, an untracked file from the Trash (as long as the Trash still has it), and a deleted file deleted again.
+
+A file you have changed since the discard is never overwritten. Restore leaves it as it is, the line under the panel names it, and its copy stays in the list; **Show Copies** opens the copies in the Finder.
+
+The copies live in FinderGit's own folder in Application Support, not in the repository, and go after seven days. Files over 50 MB are not kept, nor more than 1 GB in all: the oldest go first. Turn it off in [Settings → Git](/docs/settings#discarded-changes).
 
 ### Stashed changes
 
@@ -156,7 +165,7 @@ The Commits card opens the repository's history from local `git log`. It starts 
 
 When the branch is **behind its upstream**, the commits a pull would bring in ride at the top in a distinct **"Incoming (N) · to pull"** card — each row marked with a ↓ — above your local history. So you see not just *that* you're behind, but *what* you're behind on. They're the commits from `git log HEAD..@{upstream}`, already on disk from the last fetch, so listing them costs nothing on the network. Pull, and the card folds away as they merge into the history below. Repos with no upstream — or already up to date — simply don't show it.
 
-![The Commits card open, with an "Incoming (3) · to pull" card at the top — three behind-upstream commits marked with a ↓ and origin/main badges, set off above the local history, and "Last fetched now" in the docked action bar](/screenshot-commits-incoming.png)
+![The Commits card open, with an "Incoming (3) · to pull" card at the top — three behind-upstream commits marked with a ↓ and origin/main badges, set off above the local history](/screenshot-commits-incoming.png)
 
 ### What a commit changed
 
@@ -166,11 +175,11 @@ Click a file in that list and its diff for that commit opens in a window of its 
 
 The list is fetched only when you open a row, so the section still costs one `git log` per page no matter how much history you scroll. Merge commits list what they brought in against their first parent, rather than the empty list `git show` gives them by default.
 
-![The Commits card with the newest commit opened onto its files — a "2 files +2" summary, then each path with git's status letter and its own line counts, tied to the commit above by a hairline](/screenshot-commit-files.png)
+![The Commits card with the newest commit opened onto its files — a summary of files and lines on top, then each path with git's status letter and its own line counts, tied to the commit above by a hairline](/screenshot-commit-files.png)
 
 Hover any row to highlight it. Avatars and badges can each be turned off in [Settings → Appearance](/docs/settings#commits).
 
-![The Commits card — each row leads with the author's avatar on the left; commits pointed at by a ref show badges above the subject (gold tag, accent current branch, grey origin/master and origin/HEAD), followed by subject, short SHA, author, relative date, and a copy button](/screenshot-detail-commits.png)
+![The Commits card — each row leads with the author's avatar on the left; commits pointed at by a ref show badges above the subject (the current branch in the accent colour, then origin/main, origin/HEAD and the other branches in grey), followed by subject, short SHA, author, relative date, and a copy button](/screenshot-detail-commits.png)
 
 ## Branches
 
@@ -227,7 +236,7 @@ The description costs nothing extra — every forge already returns it with the 
 
 At the top of the preview, **Copy link** and **Open in browser** are there for when you do want github.com — a permalink to paste into a message, or the parts FinderGit does not render yet; under a discussion they are repeated, where you are when you have read it. You do not have to open a thread for its link: the **link button** at the right of each row copies it, and a **right-click** on the row copies the link, a Markdown link (`[#12 Title](…)`), the title, the number or, on a pull request, the branch name. A link in a thread opens only if it is a web or mail address.
 
-![An issue opened in place — labels, the author and when they filed it, then the description rendered as Markdown with headings, inline code and a fenced block, folded behind Show more, with Copy link and Open in browser above it](/screenshot-issue-preview.png)
+![An issue opened in place — labels, the author and when they filed it, then the description rendered as Markdown, with Copy link and Open in browser above it](/screenshot-issue-preview.png)
 
 Each section's header has a **New Issue / New Pull Request** button (opens the corresponding "new" page), an **Open on GitHub** button (opens the full Issues / Pull Requests list page — the label follows the remote's host), and a **Refresh** button that bypasses the 60-second cache when you want fresh data.
 
@@ -323,9 +332,9 @@ On the **tag** you get the same actions as the ⋯ button — Fetch, Push, Delet
 
 Those three appear only when the forge can be expected to *have* that page. On a tag marked **local only** — which is a measured answer, `origin` was asked and did not have it — they are not drawn at all, because a link into a 404 is worse than no link.
 
-Right-clicking a tag that is part of a **multi-selection** gives you the actions for the selection, each labelled with the number it will act on. The deletions for the one row under the pointer are *not* repeated below them: two sets of delete items in one menu is not a scope you can read at a glance. What stays under the tag's own name is Copy, which cannot be ambiguous. This is also what macOS already does — right-clicking inside a selection in Finder acts on the selection.
+Right-clicking a tag that is part of a **multi-selection** gives you the actions for the selection, each labelled with the number it will act on. The deletions for the one row under the pointer are *not* repeated below them: two sets of delete items in one menu is not a scope you can read at a glance. What stays under the tag's own name is opening and copying it, which cannot be ambiguous. This is also what macOS already does — right-clicking inside a selection in Finder acts on the selection.
 
-![Right-clicking a tag that is inside a multi-selection: the selection's three deletions first, each saying it acts on 3 selected tags, then a separator, the name of the row under the pointer, and the Copy actions for that one tag underneath](/screenshot-detail-release-context-menu.png)
+![Right-clicking a tag that is inside a multi-selection: the selection's actions first, Fetch and Push and then the three deletions, each saying how many of the selected tags it acts on, then a separator, the name of the row under the pointer, and Open and the Copy actions for that one tag underneath](/screenshot-detail-release-context-menu.png)
 
 On the **release** you get **Open Release in Browser**, **Copy Release Link** and **Copy Tag Name**. Nothing appears on a row that has no release.
 

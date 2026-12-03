@@ -70,6 +70,12 @@ FinderGit only touches what it recognises. Inside a repository, a folder is clea
 Sizes count what deleting the folder alone actually gives back. A file another copy still shares — a hard link, or an APFS clone, which is how pnpm and bun fill `node_modules` from their store — is not counted, because removing that copy frees nothing. A file whose every link is inside the folder is counted once.
 </Callout>
 
+## When the disk is nearly full
+
+FinderGit looks at the startup disk when it opens and every ten minutes while it runs: one question to macOS, never a scan. When less than **20 GB** is free, or less than a tenth of a smaller disk, a banner on the [Overview](/docs/overview) says how much is left and what Cleaning found to give back the last time it scanned, and when. **Open Cleaning** brings you here. The banner never cleans, and never starts a scan on its own. The free space is the figure the Finder shows, purgeable space included, and the same one this page's bar reads.
+
+The banner goes away once the disk has 5 GB more free than the line, so a disk hovering at the limit does not keep warning, and closing it hides it until the disk fills up again. FinderGit runs nothing while it is closed, so it only notices while it is open.
+
 ## Settings
 
 **Settings → Cleaning** decides what is ticked and what is listed. A rule that hides a folder also unticks it, so nothing is ever cleaned out of sight.
@@ -78,3 +84,5 @@ Sizes count what deleting the folder alone actually gives back. A file another c
 - **Hide folders smaller than** — 1 MB, 10 MB or 100 MB, 1 MB by default.
 - **Show folders a package store shares** — the **Shared** ones, on by default.
 - **Show build folders committed to git** — the **In git** ones, on by default.
+- **Warn on the Overview** — the banner for a [nearly full disk](#when-the-disk-is-nearly-full), on by default.
+- **Also send a notification** — a macOS notification when the disk becomes nearly full, at most once a day; clicking it opens Cleaning. Off by default, and macOS asks for permission the first time.

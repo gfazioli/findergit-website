@@ -86,7 +86,7 @@ Each file in either section has a **Stage** or **Unstage** button:
 
 The per-file buttons appear intelligently: "Stage" only shows for files with unstaged changes, "Unstage" only for staged files.
 
-Unstaged rows additionally carry a red **Discard** (and the section header a **Discard All**): modified files are reverted to the last staged/committed version, untracked files are moved to the **Trash** (recoverable from Finder) — always behind a confirmation. See [Discard changes](/docs/detail-panel#discard-changes).
+Unstaged rows additionally carry a red **Discard** (and the section header a **Discard All**): modified files are reverted to the last staged or committed version, untracked files are moved to the **Trash**, always behind a confirmation. FinderGit keeps a copy for a week, and [Recently discarded](/docs/detail-panel#recently-discarded) puts it back. See [Discard changes](/docs/detail-panel#discard-changes).
 
 ### Stashing
 
@@ -161,7 +161,7 @@ The same choice appears **inside the error popover** if a Pull or Push already f
 
 Repositories in this state also get their own **Diverged** smart view in the sidebar and a count in the status bar, so you can find every one of them at a glance.
 
-![A diverged repository: the strip above the action bar reads "Diverged from origin/main ↑2 ↓3" with Merge, Rebase and an overflow menu, the Pull button has become a split-menu, and the sidebar's Diverged smart view holds the count](/screenshot-diverged-branch.png)
+![A diverged repository: the strip above the action bar reads "Diverged from origin/main ↑1 ↓2" with Merge, Rebase and an overflow menu, the Pull button has become a split-menu, and the sidebar's Diverged smart view holds the count](/screenshot-diverged-branch.png)
 
 ### When ↑N ↓N isn't what it looks like
 
