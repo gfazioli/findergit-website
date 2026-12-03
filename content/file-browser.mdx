@@ -71,7 +71,7 @@ Directories inside a repository show an orange dot with a number if they contain
 
 ### File status codes
 
-Modified files inside a repository show their `git status` porcelain code (e.g., `M.` for modified-unstaged, `A.` for added-staged, `??` for untracked).
+Modified files inside a repository show their `git status` porcelain code: two characters, the staged side (the index) first and the working tree second, with `.` for no change on that side. So `.M` is modified but not staged, `M.` is modified and staged, `MM` is staged with further changes on top, `A.` is a new file that is staged, and `??` is untracked.
 
 ## Root folders
 
