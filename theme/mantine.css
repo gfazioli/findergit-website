@@ -619,6 +619,7 @@ fieldset:disabled .mantine-active:active {
 
 .m_d57069b5 {
   --scrollarea-scrollbar-size: calc(0.75rem * var(--mantine-scale));
+  --scrollarea-fade-size: 2rem;
 
   position: relative;
   overflow: hidden;
@@ -694,6 +695,34 @@ fieldset:disabled .mantine-active:active {
     ):not([data-horizontal-hidden]) {
         padding-bottom: var(--scrollarea-offset-size, var(--scrollarea-scrollbar-size));
       }
+
+.m_c0783ff9:where([data-scroll-fade]) {
+    --fade: var(--scrollarea-fade-size);
+    --fade-top: linear-gradient(black, black);
+    --fade-bottom: linear-gradient(black, black);
+    --fade-left: linear-gradient(black, black);
+    --fade-right: linear-gradient(black, black);
+
+    mask-image: var(--fade-top), var(--fade-bottom), var(--fade-left), var(--fade-right);
+    mask-composite: intersect;
+    transition: mask-image 150ms ease;
+  }
+
+.m_c0783ff9:where([data-fade-top]) {
+    --fade-top: linear-gradient(to bottom, transparent, black var(--fade));
+  }
+
+.m_c0783ff9:where([data-fade-bottom]) {
+    --fade-bottom: linear-gradient(to top, transparent, black var(--fade));
+  }
+
+.m_c0783ff9:where([data-fade-left]) {
+    --fade-left: linear-gradient(to right, transparent, black var(--fade));
+  }
+
+.m_c0783ff9:where([data-fade-right]) {
+    --fade-right: linear-gradient(to left, transparent, black var(--fade));
+  }
 
 .m_f8f631dd {
   min-width: 100%;
