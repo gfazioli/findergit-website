@@ -37,9 +37,9 @@ Since 2026-11-28 the docs run on the engine of `next-app-mantine-docs-template` 
 
 ## Tutorials in the docs
 
-`<Tutorial n={N} />` puts a FinderGit Tutorial (the YouTube series, `components/Tutorial/tutorials.ts`) in the docs section that covers it: the poster and a Play pill until clicked, nothing from YouTube before that, a VideoObject in the served HTML. The films' subtitles are burned into the picture, so the player starts with YouTube's own captions off (`TutorialPlayer`, as on netfox-website); the viewer's CC button still works.
+`<Tutorial n={N} />` puts a FinderGit Tutorial (the YouTube series, `components/Tutorial/tutorials.ts`) in the docs section that covers it: the poster and a Play pill until clicked, nothing from YouTube before that, a VideoObject in the served HTML. 01 to 04 have their subtitles burned into the picture and carry `subtitlesBurnedIn`, so the player starts them with YouTube's own captions off (`TutorialPlayer`, as on netfox-website); the viewer's CC button still works. From 05 the picture is clean and YouTube shows the uploaded captions: a new film leaves the flag out.
 
-- A film is listed on the day it goes out, with its YouTube id and its `published` time: a page that names a film not listed fails the build, and `Tutorial.test.tsx` fails a page that embeds one before that time (an early embed shows "Video unavailable"). That day: add the entry, and the one line to its page. 01, 02 and 03 are listed and on their pages since their days; 04 is rendered and its poster is already in `public/tutorials/`.
+- A film is listed on the day it goes out, with its YouTube id and its `published` time: a page that names a film not listed fails the build, and `Tutorial.test.tsx` fails a page that embeds one before that time (an early embed shows "Video unavailable"). That day: add the entry, and the one line to its page. 01 to 05 are listed and on their pages since their days.
 - Sections, in the series' order: 01 `getting-started` · 02, 03, 04 `repository-list` · 05 `file-browser` · 06 `detail-panel` · 07 `diff-viewer` · 08, 09 `git-actions` · 10 `overview`.
 - Posters are `public/tutorials/findergit-tutorial-NN.jpg`, 1280x720, the film's opening card, through ImageOptim.
 
