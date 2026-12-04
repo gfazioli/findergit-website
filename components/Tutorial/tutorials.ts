@@ -28,6 +28,13 @@ export interface TutorialFilm {
   seconds: number;
   /** When the film went (or goes) public, with its offset. */
   published: string;
+  /**
+   * The film's words are burned into its picture (01 to 04), so the player
+   * unloads YouTube's own captions, which would show them twice. From 05 the
+   * picture is clean and the words are a caption track uploaded to YouTube,
+   * the film's only subtitles: left out, the player leaves them alone.
+   */
+  subtitlesBurnedIn?: true;
 }
 
 /**
@@ -36,7 +43,6 @@ export interface TutorialFilm {
  */
 export const TUTORIALS_PLAYLIST = 'https://www.youtube.com/playlist?list=PLJUGERD4xMGs';
 
-/** 04 is rendered too, with its poster in `public/tutorials/`, and waits for its day. */
 export const TUTORIALS: TutorialFilm[] = [
   {
     n: 1,
@@ -46,6 +52,7 @@ export const TUTORIALS: TutorialFilm[] = [
       'FinderGit starts empty. In this first FinderGit tutorial, add the folder where your projects live as a root folder, see every Git repository inside it with its branch and its status, and open All Repositories for the whole list.',
     seconds: 54.9,
     published: '2026-11-11T17:22:47+01:00',
+    subtitlesBurnedIn: true,
   },
   {
     n: 2,
@@ -55,6 +62,7 @@ export const TUTORIALS: TutorialFilm[] = [
       'All Repositories is where FinderGit opens: every repository you track, one row each. In this tutorial, read a row column by column (branch, status, what is ahead and behind, files and size), sort the list by a column, and find the totals in the bar at the bottom.',
     seconds: 68.4,
     published: '2026-11-13T08:33:04+01:00',
+    subtitlesBurnedIn: true,
   },
   {
     n: 3,
@@ -64,6 +72,26 @@ export const TUTORIALS: TutorialFilm[] = [
       "FinderGit already knows the state of every repository you track. In this tutorial, use the sidebar's Smart Views (Changes, Behind, Ahead, Diverged, Dirty and Clean) to list the repositories that need you, and its Filters to group them by where their origin remote points.",
     seconds: 84.7,
     published: '2026-11-17T17:00:00+01:00',
+    subtitlesBurnedIn: true,
+  },
+  {
+    n: 4,
+    id: 'gkZeXke9No4',
+    title: 'Pull all your Git repositories at once',
+    summary:
+      'After a few days away, some of your repositories have fallen behind their remotes. In this FinderGit tutorial, open the Behind view and pull them all in one click, and see why a diverged repository is left for you to decide.',
+    seconds: 63.7,
+    published: '2026-12-04T12:49:02+01:00',
+    subtitlesBurnedIn: true,
+  },
+  {
+    n: 5,
+    id: 'u-UkoAWShT4',
+    title: "Browse your Git repository's files",
+    summary:
+      'The repository list says how many files changed; the file browser shows which. In this FinderGit tutorial, open a repository from the list, read the orange dot on a folder and the Git status code on a file, step inside a folder, and filter a folder by name.',
+    seconds: 70.9,
+    published: '2026-12-04T12:52:56+01:00',
   },
 ];
 

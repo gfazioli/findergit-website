@@ -16,11 +16,25 @@ const FILM: TutorialFilm = {
   summary: 'FinderGit starts empty. Add the folder where your projects live.',
   seconds: 62.2,
   published: '2026-11-12T17:00:00+01:00',
+  subtitlesBurnedIn: true,
+};
+
+// And one whose picture is clean, its words a caption track uploaded to YouTube.
+const CLEAN: TutorialFilm = {
+  n: 99,
+  id: 'fgTutorial9',
+  title: 'Browse the files',
+  summary: 'The file browser shows which files changed.',
+  seconds: 70.9,
+  published: '2026-12-04T12:52:56+01:00',
 };
 
 describe('Tutorial', () => {
-  beforeAll(() => TUTORIALS.push(FILM));
-  afterAll(() => TUTORIALS.splice(TUTORIALS.indexOf(FILM), 1));
+  beforeAll(() => TUTORIALS.push(FILM, CLEAN));
+  afterAll(() => {
+    TUTORIALS.splice(TUTORIALS.indexOf(FILM), 1);
+    TUTORIALS.splice(TUTORIALS.indexOf(CLEAN), 1);
+  });
 
   it('shows the poster as a link to the film, and loads nothing from YouTube', () => {
     const { container } = render(<Tutorial n={0} />);
@@ -45,9 +59,9 @@ describe('Tutorial', () => {
   });
 
   /** The player after a click, with what the page sends it and a way to answer. */
-  function playing() {
-    const { container } = render(<Tutorial n={0} />);
-    fireEvent.click(screen.getByRole('link', { name: /Play FinderGit Tutorial 00/ }));
+  function playing(film: TutorialFilm = FILM) {
+    const { container } = render(<Tutorial n={film.n} />);
+    fireEvent.click(screen.getByRole('link', { name: /^Play FinderGit Tutorial/ }));
     const frame = container.querySelector('iframe')!;
     const post = jest.spyOn(frame.contentWindow!, 'postMessage').mockImplementation(() => {});
     const sent = () => post.mock.calls.map(([m]) => JSON.parse(m as string));
@@ -122,6 +136,16 @@ describe('Tutorial', () => {
       hear(PLAYS, window);
       expect(unloads()).toEqual([]);
     });
+
+    it('says nothing to the player of a film whose captions are its only subtitles', () => {
+      const { sent, hear } = playing(CLEAN);
+      later(600);
+      hear(CAPTIONS);
+      hear(PLAYS);
+      hear(CAPTIONS);
+      later(1000);
+      expect(sent()).toEqual([]);
+    });
   });
 
   it('lets a click with a modifier open YouTube, as the reader asked', () => {
@@ -169,6 +193,10 @@ describe('the series', () => {
     }
   });
 
+  it('burns the words into 01 to 04 only: from 05 they are captions on YouTube', () => {
+    expect(TUTORIALS.filter((t) => t.subtitlesBurnedIn).map((t) => t.n)).toEqual([1, 2, 3, 4]);
+  });
+
   it('goes out on dates a browser can read', () => {
     expect(TUTORIALS.every((t) => Number.isFinite(Date.parse(t.published)))).toBe(true);
   });
@@ -210,7 +238,7 @@ describe('the docs', () => {
     embedsIn(readFileSync(join(ROOT, page), 'utf8')).map((n) => ({ n, page }))
   );
 
-  // No page has a film yet, so the net is proved on its own two halves.
+  // The net is proved on its own two halves, whichever films the pages hold.
   it('are read by a net that reaches the pages and finds an embed', () => {
     expect(pages).toContain(join('content', 'getting-started.mdx'));
     expect(

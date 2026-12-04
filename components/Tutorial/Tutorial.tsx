@@ -46,6 +46,7 @@ export function Tutorial({ n }: TutorialProps) {
         id={film.id}
         poster={poster}
         name={`FinderGit Tutorial ${number}: ${film.title} (${clock(film.seconds)})`}
+        subtitlesBurnedIn={film.subtitlesBurnedIn === true}
       />
       <figcaption>
         {`FinderGit Tutorial ${number} · ${film.title} · ${clock(film.seconds)} · `}

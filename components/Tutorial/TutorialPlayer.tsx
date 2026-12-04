@@ -21,6 +21,8 @@ interface TutorialPlayerProps {
   poster: string;
   /** The film's number, title and length: the player's title, and the poster link says Play it. */
   name: string;
+  /** The film's words are in its picture, so YouTube's captions would say them twice. */
+  subtitlesBurnedIn: boolean;
 }
 
 /**
@@ -37,25 +39,29 @@ interface TutorialPlayerProps {
  * Its words are the image's `alt`, which is the link's name for a screen
  * reader and for the link-text audit; the Play pill says it to the eye.
  *
- * Its captions start off. The words are already in the picture, burned in,
- * and YouTube turns its own caption track on by itself for some viewers (it
- * did in a browser whose language is Italian, 2026-11-11: by language or by
- * the viewer's own setting, YouTube does not say), so the same line showed
- * twice, one above the other. No embed parameter turns
- * captions off (`cc_load_policy` only forces them on), so once the film is
- * playing, and once the player says its captions module is loaded (unloading
- * one that is not there yet does nothing), the page asks the player to unload
- * it, once, through the player's own message channel (`enablejsapi=1`; the
- * handshake is the `listening` message the IFrame API sends, repeated until
- * the player answers). The viewer's CC button still brings them back. Only messages
- * from this frame's own window are read.
+ * A film whose words are burned into its picture (`subtitlesBurnedIn`, 01 to
+ * 04) starts with YouTube's captions off: YouTube turns its own caption track
+ * on by itself for some viewers (it did in a browser whose language is
+ * Italian, 2026-11-11: by language or by the viewer's own setting, YouTube
+ * does not say), so the same line showed twice, one above the other. No embed
+ * parameter turns captions off (`cc_load_policy` only forces them on), so once
+ * the film is playing, and once the player says its captions module is loaded
+ * (unloading one that is not there yet does nothing), the page asks the player
+ * to unload it, once, through the player's own message channel
+ * (`enablejsapi=1`; the handshake is the `listening` message the IFrame API
+ * sends, repeated until the player answers). The viewer's CC button still
+ * brings them back. Only messages from this frame's own window are read.
+ *
+ * From 05 the picture is clean and the words are a caption track uploaded to
+ * YouTube, the film's only subtitles: the page says nothing to the player, and
+ * YouTube shows them as it and the viewer decide.
  *
  * Focus moves into the player once it is there, so the keyboard reader who
  * pressed Return is not left on a control that has gone. `referrerPolicy`
  * keeps the origin YouTube now requires of an embed (it refuses one without,
  * "Error 153").
  */
-export function TutorialPlayer({ id, poster, name }: TutorialPlayerProps) {
+export function TutorialPlayer({ id, poster, name, subtitlesBurnedIn }: TutorialPlayerProps) {
   const [playing, setPlaying] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
 
@@ -65,6 +71,9 @@ export function TutorialPlayer({ id, poster, name }: TutorialPlayerProps) {
       return;
     }
     player.focus();
+    if (!subtitlesBurnedIn) {
+      return;
+    }
 
     const say = (message: object) =>
       player.contentWindow?.postMessage(
@@ -119,7 +128,7 @@ export function TutorialPlayer({ id, poster, name }: TutorialPlayerProps) {
       window.clearInterval(knock);
       window.removeEventListener('message', hear);
     };
-  }, [playing]);
+  }, [playing, subtitlesBurnedIn]);
 
   const play = (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
