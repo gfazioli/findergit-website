@@ -93,6 +93,15 @@ export const TUTORIALS: TutorialFilm[] = [
     seconds: 70.9,
     published: '2026-12-04T12:52:56+01:00',
   },
+  {
+    n: 6,
+    id: '83Nnjggowxc',
+    title: "Read your Git repository's commits and branches",
+    summary:
+      "One click on a repository opens its detail panel beside the list. In this FinderGit tutorial, widen the panel, read the header and the overview's cards, open Commits for the history and the files a commit changed, and open Branches for the current, local and remote branches.",
+    seconds: 83.3,
+    published: '2026-12-08T08:43:40+01:00',
+  },
 ];
 
 /** The film numbered `n`; a number with no film is a typo in a page, or a film not out yet, and fails the build. */
