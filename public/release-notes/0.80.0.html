@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinderGit 0.80.0 — Release Notes</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --accent: #007aff;
+    --muted: #6b6b73;
+    --code-bg: #f4f4f5;
+    --border: rgba(0,0,0,0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e;
+      --fg: #ececec;
+      --muted: #9c9ca5;
+      --code-bg: #2c2c2e;
+      --border: rgba(255,255,255,0.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font: 14px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+    margin: 0 auto;
+    padding: 20px 24px 40px;
+    max-width: 720px;
+  }
+  header.page-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+  }
+  header.page-header h1 { font-size: 1.7em; margin: 0 0 4px; letter-spacing: -0.02em; }
+  header.page-header .subtitle { color: var(--muted); margin: 0; font-size: 0.92em; }
+  h1, h2, h3, h4 { letter-spacing: -0.01em; margin: 1.5em 0 0.5em; }
+  h1 { font-size: 1.4em; }
+  h2 { font-size: 1.2em; }
+  h3 { font-size: 1em; }
+  a { color: var(--accent); }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
+  ul, ol { padding-left: 1.4em; }
+  li { margin: 4px 0; }
+  code {
+    font: 0.9em ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  pre {
+    background: var(--code-bg);
+    padding: 12px 14px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 0.88em;
+  }
+  pre code { background: transparent; padding: 0; font-size: 1em; }
+  blockquote {
+    margin: 12px 0;
+    padding-left: 12px;
+    border-left: 3px solid var(--border);
+    color: var(--muted);
+  }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.95em; }
+  th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+  th { background: var(--code-bg); }
+  img { max-width: 100%; }
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1>FinderGit 0.80.0</h1>
+  <p class="subtitle">Release notes</p>
+</header>
+<p>FinderGit 0.80.0 — Overview figures that take you to their list, and cards that answer the pointer</p>
+<h2>Highlights</h2>
+<ul>
+<li><strong>Figures that take you there.</strong> Five figures in the Overview now open the list they count: <strong>Repositories</strong> opens All Repositories, <strong>Clean</strong> opens Clean, <strong>Modified</strong> opens Changes, <strong>Unpushed</strong> opens Ahead and <strong>Tree health</strong> opens Dirty. A figure goes only while its list has something in it and is shown in the sidebar, so a click never lands on an empty list, and an arrow in its corner says which ones go. With keyboard navigation on, Tab reaches each one and Space opens it.</li>
+<li><strong>Cards that answer the pointer.</strong> Every card that opens a panel or goes somewhere, in the Overview, a repository's dashboard, Cleaning, the account dashboard and Agents, now lifts a little and lights in its own colour under the pointer, and presses when you click it. Cards that only show a figure stay still, so you can tell the two apart at a glance.</li>
+<li><strong>Rows that line up.</strong> Stat cards in one row now share one height, the figure at the top and the title and footnote at the bottom, where a taller card such as Tree health used to leave the others ragged.</li>
+<li><strong>More to discover in About.</strong> <em>You might also like</em> is now a row you can scroll, and suggests Glancecard and Manovella beside the other apps; each card says what kind of product it is. About opens once after this update to show them.</li>
+</ul>
+<h2>Bug fixes</h2>
+<ul>
+<li>The glancecard workflow FinderGit writes pinned the exact glancecard release it knew, so a profile card stayed on it until someone merged a Dependabot pull request. It now follows the <code class="notranslate">v1</code> tag and draws with the newest 1.x release from its next run; Dependabot's caption says what it still brings (a new major of glancecard or <code class="notranslate">actions/checkout</code>).</li>
+</ul>
+<h2>Under the hood</h2>
+<ul>
+<li>The Overview counts by status badge while the sidebar's lists filter on their own terms (a repository only behind counts as Clean and is not in the Clean list), so a figure asks the list's own count, <code class="notranslate">FleetCounts.count(of:)</code>, now shared with the sidebar badges, before it goes.</li>
+<li>The figures are focusable only with keyboard navigation on (<code class="notranslate">.focusable(_:interactions: .activate)</code>): a bare <code class="notranslate">.focusable(true)</code> made each one a Tab stop where Space did nothing, and took the window's first focus.</li>
+<li>The hover comes from UndologUI 0.7.0's DeckUI <code class="notranslate">cardHover</code> and <code class="notranslate">cardPress</code>, the About shelf from its SupportUI; AgentsKit 0.21.0 gives the Agents cards the same look.</li>
+</ul>
+<h2>Install</h2>
+<ol>
+<li>Download <code class="notranslate">FinderGit-0.80.0.dmg</code></li>
+<li>Open the DMG and drag FinderGit into Applications (or open it from there, and it offers to move itself)</li>
+<li>Launch normally — the app is signed with an Apple Developer ID and notarized by Apple</li>
+</ol>
+<h2>Requirements</h2>
+<p>macOS 15 or later. Universal binary (Apple Silicon and Intel).</p>
+</body>
+</html>

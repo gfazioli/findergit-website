@@ -30,7 +30,11 @@ A grid of at-a-glance counters across your whole workspace:
 
 The cards come in groups, in the order you'd ask the questions: the working tree first (repositories, clean, modified, unpushed, worktrees, tree health, needs attention, critical findings), then the disk, then GitHub (connection, stars, forks, failing checks, Dependabot). A card that opens sits right after the figure it details: **Largest on disk** beside **On Disk**, **Top starred** beside **Stars**.
 
-Six cards open: **GitHub**, **Needs attention**, **Top starred**, **Largest on disk**, **Failing checks** and **Dependabot**. Click one and it grows into its panel right under its row; one is open at a time, a second click closes it, and FinderGit remembers which was open. **Needs attention** is open the first time. The other cards are figures and stay as they are.
+Six cards open: **GitHub**, **Needs attention**, **Top starred**, **Largest on disk**, **Failing checks** and **Dependabot**. Click one and it grows into its panel right under its row; one is open at a time, a second click closes it, and FinderGit remembers which was open. **Needs attention** is open the first time.
+
+Five figures take you to the list they count, with an arrow in their corner: **Repositories** opens All Repositories, **Clean** opens Clean, **Modified** opens Changes, **Unpushed** opens Ahead, and **Tree health** opens Dirty. A figure goes only while its list has something in it and is shown in the sidebar, so a click never lands on an empty list; with keyboard navigation on, Tab reaches it and Space opens it. The other cards are figures and stay as they are.
+
+Every card that opens or goes somewhere answers the pointer: it lifts a little and lights in its own colour. In a row, the stat cards share one height, figure at the top and title at the bottom.
 
 Each card shows a small spinner while its data is still loading, so you can tell live numbers from ones still being fetched.
 
