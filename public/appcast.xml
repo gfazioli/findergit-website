@@ -8,6 +8,19 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         <language>en</language>
         <!-- release.sh inserts new <item> entries right below this marker -->
 <item>
+            <title>Version 0.81.0</title>
+            <pubDate>Mon, 14 Dec 2026 21:06:14 +0000</pubDate>
+            <sparkle:version>1313</sparkle:version>
+            <sparkle:shortVersionString>0.81.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:releaseNotesLink sparkle:edSignature="UY55LgwiAHmRxU6w9sOuXGfuvk/C+u4f9tRwhVrdfPFrW9F1wDl7qst7TSiKrhnlKUjx3W7nI7jjfD1NZHtlBg==" sparkle:length="3166">https://findergit.app/release-notes/0.81.0.html</sparkle:releaseNotesLink>
+            <enclosure
+                url="https://github.com/gfazioli/findergit-website/releases/download/v0.81.0/FinderGit-0.81.0.dmg"
+                sparkle:edSignature="U4w4LWoozYncVEax0w/DeDBlTHjFNo9NBxoAkoJQmWBNp0nk4wreO3X5rHxeeJbZ7mdvhY0uoxtqbp2ep56wBQ==" length="41232740"
+                type="application/octet-stream" />
+        </item>
+
+<item>
             <title>Version 0.80.0</title>
             <pubDate>Tue, 08 Dec 2026 15:27:43 +0000</pubDate>
             <sparkle:version>1302</sparkle:version>
@@ -1284,6 +1297,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: NfA9Hn+a2ToV4wEiC9OxC6ik8OLYgIZg7oOjN+uxbanEZgcIr/GLY5LLNQfFOkchDcYiaRGq0vNUtRAUkKj5DQ==
-length: 92942
+edSignature: jBt8Zfkg5DNvNPvJV177ZtA+4S6TOEZ27fo71QjwD+S8DJ1eMedt0CQ3NKntxFuO/rCxQIk7li1HXNCIFCFiCw==
+length: 93857
 -->
