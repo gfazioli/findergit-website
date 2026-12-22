@@ -102,6 +102,41 @@ A worktree keeps its git state in two places — its own folder holds `HEAD` and
 
 The **Size** column shows what that worktree occupies — tens of kilobytes, since the history is shared with the checkout — not the repository's full history.
 
+## Filtering the list
+
+Above the table, a field takes a sentence. Press <Kbd>⌘</Kbd> <Kbd>K</Kbd> from any screen, or <Kbd>⌘</Kbd> <Kbd>F</Kbd> while a list is open, and write what you are looking for:
+
+- `github over 1 GB with changes`
+- `uncommitted changes older than a week`
+- `branches not pushed`
+- `harbor clean` (`harbor` being part of a repository's name)
+
+![The repository list while a sentence is typed: "github or gitlab over 1 MB" in the field, read as two dashed chips beside a kept one, Clean, and "3 of 15" at the end of the field](/screenshot-fleet-filter.png)
+
+The list narrows as you type, and dashed chips show what the sentence was read as. Press <Kbd>Return</Kbd> to keep them: each condition becomes a chip you can click to edit or remove (Unpushed Branches has nothing to edit, only to remove), and the field is free for the next sentence. While a filter is on, the field says how many repositories are shown, *3 of 15*.
+
+The filter adds to whatever the sidebar shows, so in **Behind** it looks among the repositories to pull. It stays while you move from one row to another, and goes when you close the window.
+
+### What you can ask for
+
+The button at the left of the field lists every condition, and adds one with a click:
+
+- **Status** — Changes, Ahead, Behind, Diverged, Dirty or Clean, as in the [Smart Views](#smart-views).
+- **Provider** — GitHub, GitLab, Bitbucket, Codeberg, Other Hosts or Local Only. Several share one chip, and a repository needs only one of them.
+- **Name** — part of the repository's name. A space, a dash, an underscore and a full stop count as the same character, so `harbor api` finds `harbor-api`.
+- **Size** — over or under a figure, as the Size column counts it. One of each makes a range: `over 1 GB under 2 GB` works, `between 1 and 2 GB` is ignored.
+- **Age of Changes** — repositories with uncommitted changes where no changed file has been touched within the time you give. Renaming a file counts as touching it.
+- **Unpushed Branches** — repositories where any local branch has commits its remotes don't have, checked out or not. One with no remote is left out: there is nowhere to push.
+
+A repository has to meet every chip. The words can be English or the language FinderGit runs in (English, Italian, French, German or Spanish).
+
+### What it can't use
+
+- A word the filter doesn't know, and that no repository in the list is called, is named under the field: **Ignored:** followed by the word. The same goes for a request no chip can hold, such as `without changes`. Written on its own, a word it doesn't know is looked for as a name. To search for a name that is also a word it knows, put it in quotes: `"clean"`.
+- A repository whose size, status or dates FinderGit hasn't read yet is left out and counted under the field, never guessed. It joins the list as soon as its figures arrive, or the field says it couldn't be measured.
+
+The sentence is read on your Mac, by fixed rules. Nothing you type is sent anywhere.
+
 ## The table
 
 <Tutorial n={2} />

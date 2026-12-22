@@ -117,7 +117,8 @@ Repositories already in your folders when you updated to FinderGit 0.76.0, which
 
 <Callout type="info">
   With its filters off, a held repository that relies on one (git-crypt, for instance) can show its
-  filtered files as modified until you allow it.
+  filtered files as modified until you allow it. A held partial clone can't show the diff of an old
+  commit whose files were never downloaded: allow it, or check that commit out in a terminal.
 </Callout>
 
 ## If a repo looks compromised
