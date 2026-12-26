@@ -107,7 +107,7 @@ export const TUTORIALS: TutorialFilm[] = [
     id: 'BKRiKNT0vJo',
     title: 'Read a Git diff: see what changed in a file',
     summary:
-      "A changed file is one click away from its diff. In this FinderGit tutorial, open it from the Changes card, tell the old line from the new one, use the line numbers, the counts and the bands to find your way in a longer change, see why a new file is all green, and read a file you've already committed in its own window.",
+      "Click a changed file and FinderGit opens its diff under the list. In this FinderGit tutorial, read a change of one line, then a longer one in two parts of a file, then a file that's new, and open a file from a commit in a window of its own.",
     seconds: 82.8,
     published: '2026-12-26T17:41:33+01:00',
   },
