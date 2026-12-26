@@ -94,8 +94,8 @@ export const faqItems: { value: string; question: string; answer: ReactNode }[] 
         status, diffs and commit / push / pull all work with no GitHub connection at all.{' '}
         <strong>Codeberg, GitLab and Bitbucket repositories need nothing at all</strong> — their
         counts fill in without an account or a token, because those forges answer questions about
-        public repositories anonymously. (Bitbucket retired its issue tracker, so its Issues column
-        stays empty, and its &quot;stars&quot; are watchers.) See{' '}
+        public repositories anonymously, and an optional token adds your private ones. (Bitbucket
+        retired its issue tracker, so its Issues column stays empty, and it has no stars.) See{' '}
         <Anchor href="/docs/github-integration" size="sm">
           GitHub Integration
         </Anchor>{' '}

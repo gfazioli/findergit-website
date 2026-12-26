@@ -97,6 +97,11 @@ Click **Remove** to delete the stored token. The token lives in the macOS Keycha
 
 See [GitHub Integration](/docs/github-integration#option-2-personal-access-token) for the full setup and scope guidance.
 
+### GitLab, Bitbucket and Codeberg Tokens
+**Optional**: public repositories on these three forges need no token. With one, FinderGit also reads your private repositories, and each forge adds something of its own: comments on GitLab, 1,000 requests an hour instead of 60 on Bitbucket, **Sync** on your forks on Codeberg. Each section says which permissions the token needs, and **Create a Token…** opens the forge's page for making one.
+
+They work like the GitHub one: checked before they are saved, kept in the macOS Keychain, sent only to their own forge. If a forge stops accepting a saved token, its section says so and your public repositories go on being read without it. See [A token for GitLab, Bitbucket or Codeberg](/docs/github-integration#a-token-for-gitlab-bitbucket-or-codeberg).
+
 ### Star Notifications
 - **Notify me when a repo gains a star** — show a desktop notification the moment one of your repositories earns a star, naming the repository. Off by default.
 - **Check interval** — how often FinderGit polls for new stars: every 10 / 30 / 60 minutes.

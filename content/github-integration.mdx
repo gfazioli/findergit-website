@@ -1,10 +1,10 @@
 ---
-description: "Connect FinderGit to GitHub with its CLI or a token for issues, pull requests, stars and the Account dashboard; Codeberg, GitLab and Bitbucket need no setup."
+description: "Connect FinderGit to GitHub with its CLI or a token for issues, pull requests, stars and the Account dashboard; Codeberg, GitLab and Bitbucket need no setup, and take an optional token."
 ---
 
 # GitHub Integration
 
-FinderGit reads forge data — open issues, pull requests, repository metadata, stargazer counts — directly from your repositories' configured remotes: GitHub with your own credentials, and Codeberg, GitLab and Bitbucket anonymously. Nothing leaves your Mac except the requests to the forge a repo lives on; no FinderGit-side proxy or telemetry sits in the middle.
+FinderGit reads forge data — open issues, pull requests, repository metadata, stargazer counts — directly from your repositories' configured remotes: GitHub with your own credentials, and Codeberg, GitLab and Bitbucket anonymously, or with a token of yours if you add one. Nothing leaves your Mac except the requests to the forge a repo lives on; no FinderGit-side proxy or telemetry sits in the middle.
 
 The integration powers:
 
@@ -12,9 +12,9 @@ The integration powers:
 - Three columns in the [File Browser](/docs/file-browser): **Issues**, **PRs**, and **Stars**
 - **Fork awareness** — a badge on forks, how far they trail their upstream, and one-click sync
 
-Everything below the GitHub setup applies to GitHub. **Codeberg, GitLab and Bitbucket fill in their Issues, Pull Requests and Stars columns, their Overview metadata and their fork badge with no setup at all** — their sections are at the end of this page: [Codeberg](#codeberg), [GitLab](#gitlab), [Bitbucket](#bitbucket).
+Everything below the GitHub setup applies to GitHub. **Codeberg, GitLab and Bitbucket fill in their Issues, Pull Requests and Stars columns, their Overview metadata and their fork badge with no setup at all** — their sections are at the end of this page: [Codeberg](#codeberg), [GitLab](#gitlab), [Bitbucket](#bitbucket). An [optional token](#a-token-for-gitlab-bitbucket-or-codeberg) adds your private repositories, and a little more on each.
 
-Two things stay GitHub-only, on every one of them, because they need an account: the **Account dashboard** and the **measured half of fork awareness** — how far a fork trails its upstream, and the one-click sync. The other three name a fork's parent but cannot say how far behind it is.
+**How far a fork trails its upstream** shows on GitHub, Codeberg and GitLab, with no token needed on the last two; Bitbucket names a fork's parent and has no count to give. The one-click **Sync** works on GitHub, and on Codeberg once you add a token that can write to the fork. The **Account dashboard** is GitHub's alone.
 
 ## How FinderGit talks to GitHub
 
@@ -49,6 +49,24 @@ FinderGit round-trips a single call to GitHub before saving. If the token is rej
 Once stored, the token lives in the Keychain under the entry for `github.com`. Use the **Remove** button to delete it.
 
 ![Settings → Git → GitHub Token with a saved token and the paste-to-replace field](/screenshot-settings-git.png)
+
+## A token for GitLab, Bitbucket or Codeberg
+
+These three forges answer for public repositories with no account at all, so a token is **optional**. Add one in **Settings → Git** when you want what it opens:
+
+| Forge | What a token adds | Permissions it needs |
+|---|---|---|
+| **GitLab** | Comments on issues and merge requests; your private projects | `read_api` |
+| **Bitbucket** | 1,000 requests an hour instead of 60; your private repositories | `read:repository:bitbucket` and `read:pullrequest:bitbucket` |
+| **Codeberg** | Your private repositories; **Sync** on your forks | `read:repository` and `read:issue`, plus `write:repository` to sync |
+
+1. In **Settings → Git**, find the forge's section and click **Create a Token…** to open its page in your browser.
+2. Create the token with the permissions in the table, and an expiry date you are comfortable with.
+3. Paste it into the field and click **Save & Validate**. FinderGit tries it before saving: a token the forge refuses, or one without the permission it needs, never reaches your Keychain.
+
+Each token stays in your Keychain and goes only to its own forge. It is FinderGit's alone: the credentials Git uses to fetch and push are never read or changed.
+
+**When a token expires or is revoked**, your public repositories keep working, read without it as before. Settings says that the forge no longer accepts it, and so does a private repository's Issues or Pull Requests card.
 
 ## What populates from GitHub
 
@@ -108,13 +126,13 @@ Checks and Dependabot are GitHub's, read in one extra request per repository bes
 
 ## Fork awareness
 
-Many of the repos you keep locally are GitHub **forks**, and it's easy to lose track of which ones have fallen behind their upstream. FinderGit surfaces that without a trip to GitHub.com.
+Many of the repos you keep locally are **forks**, and it's easy to lose track of which ones have fallen behind their upstream. FinderGit surfaces that without a trip to the browser.
 
 ### Fork badge
 
 A small branch glyph sits next to a fork's name in the file browser. When the fork is up to date with its upstream it stays muted; when it's behind, it turns orange and shows **↓N** — the number of commits the fork trails its upstream's default branch. Hover for the upstream's name and the exact count.
 
-Git itself has no concept of a "fork", so this comes from GitHub: FinderGit reads whether the repo is a fork, what it was forked from, and how far its default branch is ahead of / behind the parent's.
+Git itself has no concept of a "fork", so this comes from the forge: FinderGit reads whether the repo is a fork, what it was forked from, and how far its default branch is ahead of / behind the parent's.
 
 ![Fork badge in the file browser and the fork's Overview banner showing where it was forked from](/screenshot-fork-badge.png)
 
@@ -122,16 +140,16 @@ Git itself has no concept of a "fork", so this comes from GitHub: FinderGit read
 
 When a fork is behind, **Sync** brings it up to date in one step — from the **Overview**, or by right-clicking the repo → **Sync Fork**. FinderGit:
 
-1. Fast-forwards the fork's default branch from its upstream **on GitHub**, then
+1. Fast-forwards the fork's default branch from its upstream **on GitHub** (or on Codeberg, with a [token](#a-token-for-gitlab-bitbucket-or-codeberg) that can write to it), then
 2. **pulls** your local clone so the working copy matches.
 
-One click and the fork is current both on GitHub and on disk — no opening the repo in a browser to hit "Sync fork".
+One click and the fork is current both on its forge and on disk — no opening the repo in a browser to hit "Sync fork".
 
 ### Update from upstream
 
 A fast-forward isn't always available. A fork whose history has **diverged** — it has its own commits *and* is missing upstream commits — can't be synced that way, on GitHub or anywhere else. And even a fork that is merely behind can't use the one-click Sync if your token can't push to it, or if you never set one up.
 
-Both cases have the same way out, and FinderGit does it for you. On a diverged fork the Overview banner shows an **Update** menu; on one that is merely behind, the same choices sit in the dropdown beside **Sync**. They are:
+Both cases have the same way out, and FinderGit does it for you. On a diverged fork the Overview banner shows an **Update** menu, and so does any fork its forge can't sync for you; on one that is merely behind, the same choices sit in the dropdown beside **Sync**. They are:
 
 - **Merge** — brings the upstream commits in and creates a merge commit, keeping your own commits where they are.
 - **Rebase** — replays your commits on top of the upstream's, giving a linear history.
@@ -165,19 +183,21 @@ When GitHub refuses a section because the token lacks a permission — a fine-gr
 - All requests go directly to the forge a repo lives on — `api.github.com`, `codeberg.org`, `gitlab.com` or `api.bitbucket.org` — from your Mac. FinderGit runs no proxy and stores no telemetry about the repos you open.
 - With `gh` CLI auth or a PAT, you get GitHub's authenticated rate limit (5000 requests/hour) — comfortably above what FinderGit consumes.
 - Unauthenticated traffic to GitHub is *not* attempted; if neither `gh` nor a PAT is set up, FinderGit shows an empty state instead of hitting the 60-request/hour anonymous limit.
-- Codeberg, GitLab and Bitbucket are read **anonymously, by design** — requests there carry no credentials, so those forges are not told which account is asking. They do see the repository being asked about and, as with any request your Mac makes directly, the IP address it comes from: anonymous here means unauthenticated, not untraceable. Codeberg and GitLab allow that generously (GitLab: 500 requests a minute). See [Codeberg](#codeberg), [GitLab](#gitlab) and [Bitbucket](#bitbucket) for what each one answers.
-- **Bitbucket allows an anonymous caller only 60 requests an hour**, and a repo row costs **three** of them (open pull requests, watchers, fork status) — so roughly **20 Bitbucket clones** exhaust the hour on a single paint, and opening the Overview dashboard walks every repo you track, not just the visible rows. Past the ceiling the cells stay empty and retry about once a minute, which cannot succeed until the hour rolls over. If you keep more than a handful of Bitbucket clones, that is the limit you will meet, and it is the argument for the per-host token work.
+- Codeberg, GitLab and Bitbucket are read **anonymously unless you add a token** — without one, requests there carry no credentials, so those forges are not told which account is asking. With one, that forge knows it is you. They do see the repository being asked about and, as with any request your Mac makes directly, the IP address it comes from: anonymous here means unauthenticated, not untraceable. Codeberg and GitLab allow that generously (GitLab: 500 requests a minute). See [Codeberg](#codeberg), [GitLab](#gitlab) and [Bitbucket](#bitbucket) for what each one answers.
+- **Bitbucket allows an anonymous caller only 60 requests an hour**, and a repo row costs **two** of them (open pull requests, fork status) — so roughly **30 Bitbucket clones** exhaust the hour on a single paint, and opening the Overview dashboard walks every repo you track, not just the visible rows. Past the ceiling the cells stay empty and retry about once a minute, which cannot succeed until the hour rolls over. If you keep more than a handful of Bitbucket clones, add a [token](#a-token-for-gitlab-bitbucket-or-codeberg): the limit becomes 1,000 an hour.
 
 ## Codeberg
 
-Codeberg repos are enriched too, and unlike GitHub they need **no setup at all** — no account to connect, no token to paste. Codeberg runs [Forgejo](https://forgejo.org), whose API answers anonymous requests, so the moment FinderGit recognises a `codeberg.org` remote it can fill in the numbers.
+Codeberg repos are enriched too, and unlike GitHub they need **no setup at all** — no account to connect, and a [token](#a-token-for-gitlab-bitbucket-or-codeberg) only if you want one. Codeberg runs [Forgejo](https://forgejo.org), whose API answers anonymous requests, so the moment FinderGit recognises a `codeberg.org` remote it can fill in the numbers.
 
 What works on a Codeberg repo:
 
 - The **Issues** and **Pull Requests** cards, with labels, authors and state.
 - The **file-browser columns** — stars, open issues, open pull requests.
 - **Overview** metadata: description, stars, forks, topics, website, and the latest release.
-- The **fork badge** and its parent repository.
+- The **fork badge**, its parent repository, and **how far behind** it is.
+- **Sync** on your own forks, with a token that has `write:repository`.
+- Your **private repositories**, with a token.
 - The sidebar **Codeberg** filter, and **Open on Codeberg** in the context menu.
 
 What does not, and why:
@@ -185,9 +205,9 @@ What does not, and why:
 | Not available | Reason |
 |---|---|
 | Contributor list in Overview | Forgejo has no public contributors endpoint |
-| "N behind" and **Sync Fork** | Both need an account. Forgejo *can* sync a fork and *can* report how far behind one is — it just won't tell an anonymous caller, and FinderGit has nowhere to sign in to Codeberg yet. Rather than guess, the fork banner says the drift isn't available on this forge, and the badge stays neutral — an unmeasured fork is never called up to date |
+| "N behind" on a fork with its own commits | Codeberg counts only the forks it could fast-forward. For one that has diverged, or whose default branch has another name than the parent's, the fork banner says the drift isn't available and the badge stays neutral — an unmeasured fork is never called up to date |
 | Forge status panel | Codeberg publishes its status through Uptime Kuma rather than the platform the panel reads; a link with no numbers behind it would be worse than none |
-| Account dashboard, Clone window | Both describe *your* account, which needs credentials Codeberg is not being asked for |
+| Account dashboard, Clone window | Both describe *your* account, and FinderGit reads that from GitHub only |
 
 ## GitLab
 
@@ -198,31 +218,32 @@ What works on a GitLab repo:
 - The **Issues** and **Merge Requests** cards (the latter under Pull Requests), with labels, authors, drafts and state.
 - The **file-browser columns** — stars, open issues, open merge requests.
 - **Overview** metadata: description, stars, forks, topics, and the latest release.
-- The **fork badge** and its parent project, subgroups included.
+- The **fork badge**, its parent project, subgroups included, and **how far behind** it is.
+- **Comments** in the issue and merge-request preview, with a [token](#a-token-for-gitlab-bitbucket-or-codeberg): GitLab shows them only to a signed-in user, even on public projects.
+- Your **private projects**, with a token.
 - The sidebar **GitLab** filter, and **Open on GitLab** in the context menu.
 
 What does not, and why:
 
 | Not available | Reason |
 |---|---|
-| Comments in the issue / merge-request preview | GitLab shows notes only to a signed-in user, even on public projects. FinderGit has nowhere to store a GitLab token yet, so the preview says so instead of failing |
-| "N behind" and **Sync Fork** | Both need an account. To an anonymous caller the cross-project compare answers as if the fork were its own upstream — a zero nobody measured. The banner says the drift isn't available rather than showing it, so a stale fork is never called current |
+| **Sync Fork** on GitLab itself | FinderGit doesn't ask GitLab to sync. A fork that is behind has the **Update** menu instead, which merges or rebases in your clone |
 | Contributor list in Overview | GitLab lists contributors by name and email only, with no profile to link or avatar to show |
-| Private projects | Invisible to an anonymous caller — they answer "not found", exactly like a project that does not exist |
-| Account dashboard, Clone window | Both describe *your* account, which needs credentials GitLab is not being asked for |
+| Private projects without a token | Invisible to an anonymous caller — they answer "not found", exactly like a project that does not exist, so the Issues card says a token may be what is missing |
+| Account dashboard, Clone window | Both describe *your* account, and FinderGit reads that from GitHub only |
 
 ## Bitbucket
 
-Bitbucket Cloud repos are enriched anonymously too, within what the platform still offers — and around one thing it no longer does:
+Bitbucket Cloud repos are enriched with no setup too, within what the platform still offers — and around one thing it no longer does:
 
 - **Bitbucket retired its issue tracker.** The API endpoints behind it were removed in August 2026, so the **Issues** card says so and the Issues column stays empty, rather than showing a zero for a tracker that does not exist.
 - The **Pull Requests** card works — drafts, state, and the comment thread in the preview (the first 30, like every other forge), inline review comments included.
-- The **Stars** column shows **watchers**, the closest thing Bitbucket has to a star.
+- The **Stars** column stays empty: Bitbucket has no stars, and its **watchers** are on the Overview under their own name.
 - **Overview**: description, website, watchers and forks. Bitbucket has no topics or releases to show.
 - The **fork badge** and its parent repository. "N behind" is not available — Bitbucket has no cross-repository compare — so the banner says so instead of implying the fork is current.
 - The sidebar **Bitbucket** filter, and **Open on Bitbucket** in the context menu.
 
 As with GitLab, only the hosted service is recognised: a **Bitbucket Server / Data Center** remote on your own domain is treated as a repo with no forge.
 
-Bitbucket's anonymous budget is the tightest of the three — see [Privacy and rate limits](#privacy-and-rate-limits) for what that costs in practice. Private repositories are invisible without an account.
+Bitbucket's anonymous budget is the tightest of the three — see [Privacy and rate limits](#privacy-and-rate-limits) for what that costs in practice. A [token](#a-token-for-gitlab-bitbucket-or-codeberg) raises it to 1,000 requests an hour, and shows your private repositories.
 

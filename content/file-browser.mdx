@@ -65,7 +65,7 @@ A repository not everyone can see carries a **lock** next to its name: private, 
 
 ### Fork badge
 
-**Forks** carry a small branch glyph next to their name. It stays muted when the fork is in sync, and turns orange with **↓N** when the fork is behind its upstream — so you can spot at a glance which forks need syncing. Only GitHub reports how far behind a fork is; on the other three forges the glyph marks the fork and its tooltip says the drift isn't available, rather than implying it is current. When one does, **Sync Fork** (from the context menu or the repo's Overview) updates it on GitHub and pulls your local clone in one step; a fork that has [diverged](/docs/github-integration#update-from-upstream) — its own commits *and* missing upstream ones — can't be fast-forwarded, so the Overview banner offers a merge or a rebase from upstream instead. See [Fork awareness](/docs/github-integration#fork-awareness) for the full story.
+**Forks** carry a small branch glyph next to their name. It stays muted when the fork is in sync, and turns orange with **↓N** when the fork is behind its upstream — so you can spot at a glance which forks need syncing. GitHub, Codeberg and GitLab report how far behind a fork is; on Bitbucket, and wherever the forge gives no count, the glyph marks the fork and its tooltip says the drift isn't available, rather than implying it is current. On GitHub, and on Codeberg with a [token](/docs/github-integration#a-token-for-gitlab-bitbucket-or-codeberg) that can write to the fork, **Sync Fork** (from the context menu or the repo's Overview) updates it on the forge and pulls your local clone in one step; a fork that has [diverged](/docs/github-integration#update-from-upstream) — its own commits *and* missing upstream ones — can't be fast-forwarded, so the Overview banner offers a merge or a rebase from upstream instead. See [Fork awareness](/docs/github-integration#fork-awareness) for the full story.
 
 ### Sub-directory indicators
 
@@ -134,7 +134,7 @@ Big numbers use the compact format (`1.2K` instead of `1234`). Sort by Stars to 
 
 The columns populate for repos on **GitHub**, **Codeberg**, **GitLab** and **Bitbucket**. The last three need no setup at all — they answer anonymously, so the numbers appear whether or not you have connected a GitHub account. Bitbucket has no issue tracker any more, so its Issues cell stays empty; local-only repos, and those on a server FinderGit doesn't read (the sidebar's *Other Hosts*), leave every cell empty rather than showing a placeholder dash on every row.
 
-For **GitHub** repos the columns need credentials — see [GitHub Integration](/docs/github-integration) for the `gh` CLI or Personal Access Token setup. The other three forges need none of that; they populate on their own.
+For **GitHub** repos the columns need credentials — see [GitHub Integration](/docs/github-integration) for the `gh` CLI or Personal Access Token setup. The other three forges need none of that; they populate on their own, and an [optional token](/docs/github-integration#a-token-for-gitlab-bitbucket-or-codeberg) adds your private repositories.
 
 ## Size column
 
