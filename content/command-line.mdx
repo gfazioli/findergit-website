@@ -1,0 +1,119 @@
+---
+title: "The command line: the findergit command and Agent Skill"
+description: "Open a repository, a folder, a file or its uncommitted changes in FinderGit from a terminal, a script or a coding agent, with the findergit command and an Agent Skill."
+---
+
+# The command line
+
+From the terminal to the window, on the path you are in:
+
+```sh
+findergit .          # the folder you are in
+findergit changes    # its uncommitted changes
+```
+
+And an **Agent Skill** that tells Claude Code and Codex to open FinderGit when you ask to see something in it, and to offer you a review when they finish a task that changed files.
+
+`findergit` is a launcher. It asks FinderGit to show something and leaves: it never runs Git, never changes a file, and does what opening the same folder by hand would do.
+
+## Installing it
+
+**Settings › Terminal › Command Line** has a row for the command and one for each agent's skill. Nothing is installed until you click, and nothing FinderGit did not write is replaced.
+
+**The findergit command** — **Install** puts a link named `findergit` to FinderGit's own binary on your `PATH`, so it follows every update of the app. It goes in `~/.local/bin` when that folder exists, and otherwise in `/usr/local/bin`, for which macOS asks for an administrator's password. Moving the app breaks the link: the row says so, and **Repair** points it back. **Remove** takes it away. A `findergit` that FinderGit did not create is never touched: the row says so and offers no button.
+
+The row says where the link would go before you click. If your shell does not find `findergit` afterwards, that folder is not on your `PATH`. By hand, the same link is:
+
+```sh
+ln -s /Applications/FinderGit.app/Contents/MacOS/FinderGit ~/.local/bin/findergit
+```
+
+The two skill rows are under [The Agent Skill](#the-agent-skill).
+
+## What it opens
+
+| Command | What FinderGit shows |
+|---|---|
+| `findergit [path]` | The repository, folder or file at the path; the current folder when there is none. |
+| `findergit changes [path]` | The uncommitted changes of the repository holding the path. |
+| `findergit overview` | The [Overview](/docs/overview). |
+| `findergit cleaning` | [Cleaning](/docs/cleaning). |
+| `findergit agents` | [Agents](/docs/agents). |
+| `findergit help [command]` | The help, printed in the terminal, or one command's. |
+
+- **A folder inside a repository** opens in that repository, at that folder, with the breadcrumb above it. **A file** is selected in its folder, with its details beside it.
+- **A linked worktree** opens as itself, not as the main checkout.
+- **A path outside your root folders** opens too, and is not added to them. While it is among the last few you opened, a change made in it shows by itself, as in your other repositories; FinderGit never fetches it on a schedule.
+- **A folder named like a command** opens with `findergit ./overview`, or after a `--`.
+- **A page you have hidden from the sidebar** does not open: All Repositories does.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| `-n`, `--new-window` | Opens in a new window. |
+| `--new-tab` | Opens in a new tab. |
+| `-C <folder>` | Starts from this folder instead of the current one. |
+| `-h`, `--help` | The help. |
+| `-v`, `--version` | FinderGit's version. |
+| `--` | What follows is a path, even one named like a command. |
+
+Without `-n` or `--new-tab` it opens in the window you used last, and starts FinderGit when it is not running. If you are writing a commit message in that window, it opens in a new tab beside it, so your message stays where it is.
+
+## Exit status
+
+| Status | Meaning |
+|---|---|
+| `0` | FinderGit was asked to open it. |
+| `64` | The arguments make no sense; the reason is on the error output. |
+| `66` | There is nothing at that path, or, for `changes`, no Git repository around it. |
+| `69` | FinderGit could not be opened, as over SSH or in a sandbox. |
+
+## The Agent Skill
+
+Under the command's row in **Settings › Terminal › Command Line**, **Agent Skill for Claude Code** writes a `SKILL.md` into `~/.claude/skills/findergit`, and **Agent Skill for Codex** into `~/.codex/skills/findergit`, or the same under `$CODEX_HOME` when FinderGit's environment sets one. The line under each row names the folder before you click. The skill needs the `findergit` command.
+
+Ask for *the changes in FinderGit* and the agent opens them. When it finishes a task that edited files, it offers once to open them for a review, and waits for your yes. It never opens FinderGit unasked.
+
+- **Install** writes it. **Update** appears when the skill there is FinderGit's from an older version, and writes this one over it.
+- **Remove** deletes FinderGit's `SKILL.md`, and its folder only when nothing else is in it: what you added beside it is yours.
+- A skill of that name that FinderGit did not write is left as it is, and the row says so.
+
+This is the skill as FinderGit installs it, for any other agent that reads Agent Skills:
+
+````md
+---
+name: findergit
+description: Open a repository, a folder, a file or its uncommitted changes in FinderGit, the Git-aware file browser on this Mac, through the `findergit` command. Use when the user asks to see, show, open or review something in FinderGit, and to offer a review of the changes at the end of a task that edited files.
+---
+<!-- Installed by FinderGit (findergit.app), skill v1. Settings › Terminal › Command Line updates or removes it. -->
+
+# FinderGit: show it to the user
+
+FinderGit is a Mac app the user looks at. `findergit` opens it on a path. It is a launcher: it prints nothing useful, never runs git and never changes a file. For your own reading of a repository keep using git.
+
+## When to run it
+
+- **The user asks to see something in FinderGit** ("show me this in FinderGit", "open the repo in FinderGit"): run it at once, on the path they mean.
+- **You finished a task that changed files in a Git repository**: offer it once, in one sentence, such as "Do you want to review the changes in FinderGit?". Run it only when they say yes.
+- Never otherwise. It moves a window on the user's screen while they may be working in it.
+
+## What to run
+
+- `findergit changes <path>`: the uncommitted changes of the repository holding the path. This is the one for a review.
+- `findergit <path>`: a repository, a folder, or a file selected in its folder.
+- `findergit overview`, `findergit cleaning`, `findergit agents`: those pages.
+- `--new-tab` or `--new-window` leaves what the user has on screen where it is. Use one when they are likely to be working in FinderGit.
+
+Pass the path of the checkout you worked in: a linked worktree opens as itself, not as the main checkout. Quote paths that hold spaces.
+
+## What it answers
+
+Exit status 0 means FinderGit was asked to open it. 64: wrong arguments, see `findergit --help`. 66: nothing at that path, or no Git repository around it. 69: FinderGit could not be opened, which is normal over SSH or in a sandbox; say so and go on. If the command is not found, tell the user it is installed from FinderGit's Settings › Terminal › Command Line, and do not look for another way in.
+````
+
+## From another app
+
+The command opens a link, and any app can open the same one: `findergit://open?path=/Users/you/Projects/site` for a path, with `&view=changes` for its changes; `findergit://open?view=overview`, `cleaning` or `agents` for a page; and `&target=tab` or `&target=window`. The path is absolute and percent-encoded.
+
+A web page can open a link too, so it only ever moves the view. FinderGit runs no Git action for it, adds no root folder, and ignores a link with anything in it that it does not know. A repository that brings programs of its own is held as always, until you allow it in [Repo Trust](/docs/repo-trust).
