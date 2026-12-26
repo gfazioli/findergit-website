@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinderGit 0.83.0: Release Notes</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --accent: #007aff;
+    --muted: #6b6b73;
+    --code-bg: #f4f4f5;
+    --border: rgba(0,0,0,0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e;
+      --fg: #ececec;
+      --muted: #9c9ca5;
+      --code-bg: #2c2c2e;
+      --border: rgba(255,255,255,0.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font: 14px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+    margin: 0 auto;
+    padding: 20px 24px 40px;
+    max-width: 720px;
+  }
+  header.page-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+  }
+  header.page-header h1 { font-size: 1.7em; margin: 0 0 4px; letter-spacing: -0.02em; }
+  header.page-header .subtitle { color: var(--muted); margin: 0; font-size: 0.92em; }
+  h1, h2, h3, h4 { letter-spacing: -0.01em; margin: 1.5em 0 0.5em; }
+  h1 { font-size: 1.4em; }
+  h2 { font-size: 1.2em; }
+  h3 { font-size: 1em; }
+  a { color: var(--accent); }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
+  ul, ol { padding-left: 1.4em; }
+  li { margin: 4px 0; }
+  code {
+    font: 0.9em ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  pre {
+    background: var(--code-bg);
+    padding: 12px 14px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 0.88em;
+  }
+  pre code { background: transparent; padding: 0; font-size: 1em; }
+  blockquote {
+    margin: 12px 0;
+    padding-left: 12px;
+    border-left: 3px solid var(--border);
+    color: var(--muted);
+  }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.95em; }
+  th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+  th { background: var(--code-bg); }
+  img { max-width: 100%; }
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1>FinderGit 0.83.0</h1>
+  <p class="subtitle">Release notes</p>
+</header>
+<p>FinderGit 0.83.0: open it from the terminal, and from your coding agent</p>
+<h2>Highlights</h2>
+<ul>
+<li><strong>The <code class="notranslate">findergit</code> command.</strong> <code class="notranslate">findergit .</code> opens the folder you are in, <code class="notranslate">findergit changes</code> its uncommitted changes, <code class="notranslate">findergit README.md</code> a file, selected in its folder with its details beside it. <code class="notranslate">overview</code>, <code class="notranslate">cleaning</code> and <code class="notranslate">agents</code> open those pages, <code class="notranslate">-n</code> a new window, <code class="notranslate">--new-tab</code> a new tab. Install it in <strong>Settings › Terminal › Command Line</strong> (macOS may ask for an administrator's password): it is a link to the app, so it follows every update. It never runs Git and never changes a file.</li>
+<li><strong>An Agent Skill for Claude Code and Codex.</strong> Installed from the same place, it tells your agent to open FinderGit when you ask to see something there, and to offer you a review, once, when it finishes a task that edited files. It needs the <code class="notranslate">findergit</code> command.</li>
+<li><strong>Your half-written commit message stays where it is.</strong> If you are writing one in the window you used last, a path opened from the terminal or another app goes to a new tab beside it.</li>
+<li><strong>Tokens for GitLab, Bitbucket and Codeberg</strong>, beside GitHub's in <strong>Settings › Git</strong>. All optional, checked before they are saved, and kept in the Keychain. On GitLab: comments on issues and merge requests, and private projects. On Bitbucket: 1,000 requests an hour instead of 60, and private repositories. On Codeberg: private repositories and Sync Fork. If one of these three stops working, public repositories keep reading without it, and Settings says so.</li>
+<li><strong>Forks on GitLab and Codeberg say how far behind they are</strong>, with no token. A GitLab fork that is behind gets the local Update menu, to merge or rebase. A Codeberg fork with commits of its own still says "not known".</li>
+</ul>
+<h2>Good to know before you update</h2>
+<p>FinderGit used to be able to read the <code class="notranslate">github.com</code> credential Git keeps in the Keychain, and no longer does. If you have neither the GitHub CLI nor a token in FinderGit, you may have been relying on it without knowing: FinderGit will ask you to connect. Add a token in <strong>Settings › Git</strong>, or sign in with the GitHub CLI.</p>
+<h2>Security</h2>
+<ul>
+<li>FinderGit could read, replace or delete Git's own <code class="notranslate">github.com</code> credential in the Keychain. It now keeps to its own.</li>
+<li>The app turns on macOS's Enhanced Security runtime protections, which end the process on an unsafe library load or message instead of letting it go on.</li>
+</ul>
+<h2>Bug fixes</h2>
+<ul>
+<li><strong>Get Info</strong> did nothing in the released app. It opens the Finder's panel.</li>
+<li>A removed line starting with two dashes and a space, such as an SQL or Lua comment, was neither drawn nor counted in a diff, and the line numbers after it were off by one.</li>
+<li>A diff with no lines says why, "Only the file's permissions changed, not its contents." for one, instead of a blank panel. Git's own header lines are no longer drawn as lines of the file.</li>
+<li>The name over an inline diff no longer carries Git's <code class="notranslate">b/</code> prefix.</li>
+<li>A comparison that failed on GitHub showed a green "Up to date with upstream", and the Overview's Forks card said "all up to date" for forks nobody had measured.</li>
+<li>A GitLab project with merge requests turned off showed no stars and no issue count.</li>
+</ul>
+<h2>Under the hood</h2>
+<ul>
+<li>The command is the app's own binary answering under another name. It hands a <code class="notranslate">findergit://</code> link to the running app, which any other app can open too; such a link only moves the view, and FinderGit asks you before it opens a folder it doesn't know.</li>
+<li>Get Info goes through the Finder's own service instead of AppleScript.</li>
+</ul>
+<h2>Install</h2>
+<ol>
+<li>Download <code class="notranslate">FinderGit-0.83.0.dmg</code></li>
+<li>Open the DMG and drag FinderGit into Applications (or open it from there, and it offers to move itself)</li>
+<li>Launch normally: the app is signed with an Apple Developer ID and notarized by Apple</li>
+</ol>
+<h2>Requirements</h2>
+<p>macOS 15 or later. Universal binary (Apple Silicon and Intel).</p>
+</body>
+</html>
