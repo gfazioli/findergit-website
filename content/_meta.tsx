@@ -18,6 +18,7 @@ import {
   IconSparkles,
   IconGitCompare,
   IconSettings,
+  IconTerminal2,
   IconKeyboard,
   IconHelpCircle,
 } from '@tabler/icons-react';
@@ -66,6 +67,7 @@ export default {
   'diff-viewer': nav(IconGitCompare, 'Diff Viewer', 'teal'),
   '---reference': { type: 'separator', title: 'Reference' },
   settings: nav(IconSettings, 'Settings'),
+  'command-line': nav(IconTerminal2, 'Command Line'),
   'keyboard-shortcuts': nav(IconKeyboard, 'Keyboard Shortcuts'),
   '---resources': { type: 'separator', title: 'Resources' },
   faq: nav(IconHelpCircle, 'FAQ', 'blue'),
