@@ -242,7 +242,7 @@ At the top of the preview, **Copy link** and **Open in browser** are there for w
 
 Each section's header has a **New Issue / New Pull Request** button (opens the corresponding "new" page), an **Open on GitHub** button (opens the full Issues / Pull Requests list page — the label follows the remote's host), and a **Refresh** button that bypasses the 60-second cache when you want fresh data.
 
-On GitHub repos both sections need either a working `gh` CLI (see [GitHub Integration](/docs/github-integration)) or a Personal Access Token in Settings. On Codeberg and GitLab they need nothing — both APIs answer anonymously. On Bitbucket only Pull Requests apply: its issue tracker was retired, and the Issues card says so. A repo with no remote has no Issues or Pull Requests cards at all.
+On GitHub repos both sections need either a working `gh` CLI (see [GitHub Integration](/docs/github-integration)) or a Personal Access Token in Settings. On Codeberg and GitLab they need nothing for public repositories — both APIs answer anonymously — except that GitLab shows comments only with a [token](/docs/github-integration#a-token-for-gitlab-bitbucket-or-codeberg). On Bitbucket only Pull Requests apply: its issue tracker was retired, and the Issues card says so. A repo with no remote has no Issues or Pull Requests cards at all.
 
 ![The Issues card open — the cards above show the open counts of Issues and Pull Requests; below, each row carries a green open-issue icon, number, title, labels and author avatar, with New Issue, Open on GitHub, and Refresh in the header](/screenshot-detail-issues.png)
 
