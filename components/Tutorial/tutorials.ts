@@ -102,6 +102,15 @@ export const TUTORIALS: TutorialFilm[] = [
     seconds: 83.3,
     published: '2026-12-08T08:43:40+01:00',
   },
+  {
+    n: 7,
+    id: 'BKRiKNT0vJo',
+    title: 'Read a Git diff: see what changed in a file',
+    summary:
+      "A changed file is one click away from its diff. In this FinderGit tutorial, open it from the Changes card, tell the old line from the new one, use the line numbers, the counts and the bands to find your way in a longer change, see why a new file is all green, and read a file you've already committed in its own window.",
+    seconds: 82.8,
+    published: '2026-12-26T17:41:33+01:00',
+  },
 ];
 
 /** The film numbered `n`; a number with no film is a typo in a page, or a film not out yet, and fails the build. */
