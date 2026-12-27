@@ -111,6 +111,15 @@ export const TUTORIALS: TutorialFilm[] = [
     seconds: 82.8,
     published: '2026-12-26T17:41:33+01:00',
   },
+  {
+    n: 8,
+    id: 'uGinVk26d4Y',
+    title: 'Open FinderGit from the terminal',
+    summary:
+      'FinderGit has a command for your terminal. In this FinderGit tutorial, install it from Settings, open the folder you are in with findergit and a dot, and see its uncommitted changes with findergit changes. Then install the Agent Skill: when your coding agent finishes a task that changed files, it offers to open them in FinderGit, and waits for your yes.',
+    seconds: 79.7,
+    published: '2026-12-27T15:58:18+01:00',
+  },
 ];
 
 /** The film numbered `n`; a number with no film is a typo in a page, or a film not out yet, and fails the build. */
