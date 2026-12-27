@@ -78,6 +78,8 @@ Without `-n` or `--new-tab` it opens in the window you used last, and starts Fin
 
 `findergit repos` prints the repositories in your root folders, one a line: branch, uncommitted changes, commits ahead and behind, and the checks on the remote's default branch. `findergit repos --json` prints the same as one JSON document, for a script or a coding agent. It opens nothing.
 
+![A terminal on demo repositories. findergit repos prints eight of them in columns: branch, changes, ahead, behind, checks and path; acme-api has 4 changes and failing checks, design-system is 2 commits ahead. Below, the JSON output filtered with jq names the two with commits to push: design-system and mobile-app.](/screenshot-command-line-repos.png)
+
 ```sh
 # the repositories with something not committed
 findergit repos --json | jq -r '.repositories[] | select(.changes > 0) | .path'
