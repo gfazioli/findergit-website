@@ -177,7 +177,7 @@ describe('Tutorial', () => {
 
   it('refuses a number with no film', () => {
     jest.spyOn(console, 'error').mockImplementation(() => {});
-    expect(() => render(<Tutorial n={11} />)).toThrow('No FinderGit tutorial numbered 11');
+    expect(() => render(<Tutorial n={98} />)).toThrow('No FinderGit tutorial numbered 98');
   });
 });
 
