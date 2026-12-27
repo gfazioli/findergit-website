@@ -1,6 +1,6 @@
 ---
 title: "The command line: the findergit command and Agent Skill"
-description: "Open a repository, a folder, a file or its uncommitted changes in FinderGit from a terminal, a script or a coding agent, with the findergit command and an Agent Skill."
+description: "Open a repository, a folder, a file or its uncommitted changes in FinderGit from a terminal, a script or a coding agent, and print the state of every repository as JSON."
 ---
 
 # The command line
@@ -10,11 +10,12 @@ From the terminal to the window, on the path you are in:
 ```sh
 findergit .          # the folder you are in
 findergit changes    # its uncommitted changes
+findergit repos      # every repository and how it stands
 ```
 
 And an **Agent Skill** that tells Claude Code and Codex to open FinderGit when you ask to see something in it, and to offer you a review when they finish a task that changed files.
 
-`findergit` is a launcher. It asks FinderGit to show something and leaves: it never runs Git, never changes a file, and does what opening the same folder by hand would do.
+`findergit` asks FinderGit to show something and leaves, or prints what FinderGit already knows. It never runs Git, never changes a file, and does what opening the same folder by hand would do.
 
 ## Installing it
 
@@ -39,6 +40,7 @@ The two skill rows are under [The Agent Skill](#the-agent-skill).
 | `findergit overview` | The [Overview](/docs/overview). |
 | `findergit cleaning` | [Cleaning](/docs/cleaning). |
 | `findergit agents` | [Agents](/docs/agents). |
+| `findergit repos [--json]` | Nothing: it prints [every repository](#every-repository-at-once) in the terminal. |
 | `findergit help [command]` | The help, printed in the terminal, or one command's. |
 
 - **A folder inside a repository** opens in that repository, at that folder, with the breadcrumb above it. **A file** is selected in its folder, with its details beside it.
@@ -56,6 +58,7 @@ The two skill rows are under [The Agent Skill](#the-agent-skill).
 | `-n`, `--new-window` | Opens in a new window. |
 | `--new-tab` | Opens in a new tab. |
 | `-C <folder>` | Starts from this folder instead of the current one. |
+| `--json` | With `repos`, a document for a program to read. |
 | `-h`, `--help` | The help. |
 | `-v`, `--version` | FinderGit's version. |
 | `--` | What follows is a path, even one named like a command. |
@@ -66,16 +69,52 @@ Without `-n` or `--new-tab` it opens in the window you used last, and starts Fin
 
 | Status | Meaning |
 |---|---|
-| `0` | FinderGit was asked to open it. |
+| `0` | FinderGit was asked to open it, or the repositories were printed. |
 | `64` | The arguments make no sense; the reason is on the error output. |
 | `66` | There is nothing at that path, or, for `changes`, no Git repository around it. |
-| `69` | FinderGit could not be opened, as over SSH or in a sandbox. |
+| `69` | FinderGit could not be opened, as over SSH or in a sandbox; or, for `repos`, it has never been open to write them. |
+
+## Every repository at once
+
+`findergit repos` prints the repositories in your root folders, one a line: branch, uncommitted changes, commits ahead and behind, and the checks on the remote's default branch. `findergit repos --json` prints the same as one JSON document, for a script or a coding agent. It opens nothing.
+
+```sh
+# the repositories with something not committed
+findergit repos --json | jq -r '.repositories[] | select(.changes > 0) | .path'
+
+# the ones with commits to push
+findergit repos --json | jq -r '.repositories[] | select(.ahead > 0) | .name'
+```
+
+FinderGit writes the document while it is open, about a second after a change, so the command answers at once and reads no repository. With no FinderGit window open you get the last one it wrote, and the command says so.
+
+| Field | What it holds |
+|---|---|
+| `schema` | `1`. It changes only when a field is removed, renamed or changes meaning; a new field can appear in any version. |
+| `app` | The version of FinderGit that wrote it. |
+| `asOf` | When it was written, in Unix seconds. |
+| `live` | `true` while a FinderGit window is open and follows the repositories; `false` when they are as they stood at `asOf`. |
+| `repositories` | One object for each, ordered by path. |
+
+Each repository has:
+
+| Field | What it holds |
+|---|---|
+| `path`, `name` | Where it is, and its folder's name. |
+| `worktree` | `true` for a linked worktree. |
+| `branch`, `detached` | The branch checked out, or `null` with `detached` set to `true`. |
+| `upstream` | The branch it follows, like `origin/main`. |
+| `ahead`, `behind` | Commits to push and to pull, as of the last fetch; `null` with no upstream to count against. |
+| `changes`, `staged`, `conflicts` | How many files are changed, new ones included; how many of them are staged, and in conflict. |
+| `checks`, `checksBranch`, `checksReadAt` | `failing`, `pending` or `passing` on the remote's default branch, that branch, and when FinderGit read them. |
+
+Every field is always there, and what FinderGit does not know is `null`, never `0`.
 
 ## The Agent Skill
 
 Under the command's row in **Settings › Terminal › Command Line**, **Agent Skill for Claude Code** writes a `SKILL.md` into `~/.claude/skills/findergit`, and **Agent Skill for Codex** into `~/.codex/skills/findergit`, or the same under `$CODEX_HOME` when FinderGit's environment sets one. The line under each row names the folder before you click. The skill needs the `findergit` command.
 
-Ask for *the changes in FinderGit* and the agent opens them. When it finishes a task that edited files, it offers once to open them for a review, and waits for your yes. It never opens FinderGit unasked.
+Ask for *the changes in FinderGit* and the agent opens them. When it finishes a task that edited files, it offers once to open them for a review, and waits for your yes. It never opens FinderGit unasked. Ask which repositories have uncommitted or unpushed work, or where the checks fail, and it reads the list above instead of going through them one by one.
 
 - **Install** writes it. **Update** appears when the skill there is FinderGit's from an older version, and writes this one over it.
 - **Remove** deletes FinderGit's `SKILL.md`, and its folder only when nothing else is in it: what you added beside it is yours.
@@ -86,13 +125,13 @@ This is the skill as FinderGit installs it, for any other agent that reads Agent
 ````md
 ---
 name: findergit
-description: Open a repository, a folder, a file or its uncommitted changes in FinderGit, the Git-aware file browser on this Mac, through the `findergit` command. Use when the user asks to see, show, open or review something in FinderGit, and to offer a review of the changes at the end of a task that edited files.
+description: Open a repository, a folder, a file or its uncommitted changes in FinderGit, the Git-aware file browser on this Mac, through the `findergit` command. Use when the user asks to see, show, open or review something in FinderGit, to offer a review of the changes at the end of a task that edited files, and to answer a question about all their repositories at once, such as which have uncommitted or unpushed work.
 ---
-<!-- Installed by FinderGit (findergit.app), skill v1. Settings › Terminal › Command Line updates or removes it. -->
+<!-- Installed by FinderGit (findergit.app), skill v2. Settings › Terminal › Command Line updates or removes it. -->
 
 # FinderGit: show it to the user
 
-FinderGit is a Mac app the user looks at. `findergit` opens it on a path. It is a launcher: it prints nothing useful, never runs git and never changes a file. For your own reading of a repository keep using git.
+FinderGit is a Mac app the user looks at. `findergit` opens it on a path. It never runs git and never changes a file. For your own reading of one repository keep using git.
 
 ## When to run it
 
@@ -108,6 +147,10 @@ FinderGit is a Mac app the user looks at. `findergit` opens it on a path. It is 
 - `--new-tab` or `--new-window` leaves what the user has on screen where it is. Use one when they are likely to be working in FinderGit.
 
 Pass the path of the checkout you worked in: a linked worktree opens as itself, not as the main checkout. Quote paths that hold spaces.
+
+## Across all the repositories
+
+`findergit repos --json` prints every repository in FinderGit's root folders and opens nothing: `path`, `branch`, `upstream`, `ahead`, `behind`, `changes`, `staged`, `conflicts`, and `checks` (`failing`, `pending`, `passing`) on the remote's default branch. Use it for "which repositories have uncommitted work?", "what is not pushed?", "where are the checks failing?". `null` means FinderGit does not know, never zero. When `live` is false no FinderGit window is open to follow them, and this is how things stood at `asOf` (Unix seconds): say so in the answer. `ahead` and `behind` are as of the last fetch. FinderGit must have been opened once, or it exits 69.
 
 ## What it answers
 

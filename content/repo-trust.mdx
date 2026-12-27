@@ -115,6 +115,12 @@ A Fetch, Pull, Push or Commit you click runs them as usual: the click is your sa
 
 Repositories already in your folders when you updated to FinderGit 0.76.0, which brought this check, stay allowed as they were, so nothing you work in changes overnight; the hold applies to repositories you add afterwards, and to any whose programs change.
 
+### Settings that change how git connects
+
+A repository's configuration can also say **how git reaches its remote**: through a proxy, at another address, or trusting other certificates. No program runs, but your credentials go the same way as the connection. So since FinderGit 0.84.0 these settings appear on the same card, under **Git settings this repository brings**, and hold the automatic fetch until you click **Allow these settings**. They are `http.*`, a remote's own `proxy`, and `url.*.insteadOf`; the ones that only tune the transfer, such as `http.postBuffer`, don't count, and neither does anything in your own global configuration. A password or a token in them is never shown.
+
+If you set a proxy in a single repository yourself, allow it once after updating.
+
 <Callout type="info">
   With its filters off, a held repository that relies on one (git-crypt, for instance) can show its
   filtered files as modified until you allow it. A held partial clone can't show the diff of an old

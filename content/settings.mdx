@@ -88,7 +88,7 @@ When a branch has diverged, the Pull button offers Merge and Rebase for that rep
 **Keep a copy of discarded changes** (on by default): before Discard reverts a modified file, FinderGit keeps a copy for seven days, and [Recently discarded](/docs/detail-panel#recently-discarded) in the Changes card puts it back. Files over 50 MB are not kept, nor more than 1 GB in all: the oldest go first. Untracked files go to the Trash either way. Turned off, a discard can't be undone from within FinderGit.
 
 ### Commit Template
-A default message pre-filled in the commit text field. Leave empty for no template.
+A default message pre-filled in the commit text field of every repository. Left as it is, it does not count as a message: the commit buttons wait until you change it. Leave empty for no template.
 
 ### GitHub Token
 A Personal Access Token used as a fallback when the `gh` CLI isn't installed or authenticated. Paste the token into the field and click **Save & Validate** — FinderGit round-trips a single call to GitHub before saving, so a typo or rejected token never enters the Keychain.
