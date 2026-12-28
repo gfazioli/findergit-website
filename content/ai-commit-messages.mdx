@@ -10,12 +10,12 @@ Generate properly-formatted Git commit messages from your staged diff with one c
 
 ## How to use it
 
-1. **Stage** the files you want to include in the commit (per-file Stage button or **Stage All** in the Unstaged Changes header)
-2. The **✨ AI** button appears next to the *Commit* heading in the detail panel — click it
+1. **Stage** the files you want to include in the commit: open the [Changes card](/docs/detail-panel#changes) and tick the box of each one, or click **Stage All**
+2. Click **✨ Write with AI**, under the message field at the foot of the card
 3. FinderGit reads `git diff --cached`, sends it to the AI, and fills the commit message field with the suggestion (typically in about a second)
-4. Edit the message if you want, then click **Commit Staged**
+4. Edit the message if you want, then click **Commit 3 Files** (the button counts what is staged) or press <Kbd>⌘</Kbd> <Kbd>Return</Kbd>
 
-The button is disabled until you have something staged. While generating, a small spinner replaces the icon and the label switches to *"Generating…"*. Errors render as a dismissable inline orange banner inside the commit section, right next to the button that triggered them — never far from where you clicked.
+**Write with AI** is off until you have something staged. While generating, a small spinner replaces the icon and the label switches to *"Generating…"*. An error shows as an orange line right above the message field, which you can dismiss — never far from where you clicked.
 
 ## Zero setup
 
@@ -102,13 +102,13 @@ Your staged diff is sent to the AI in-flight only — **diffs are not logged or 
 | Rate limit, per IP | 30 requests / hour |
 | Shared capacity | a few requests per minute, across everyone using the free mode |
 
-If you stage more than 100 KB of diff, the AI button surfaces an inline message asking you to stage fewer files — typically a sign that the commit is large enough to deserve splitting into multiple commits anyway.
+If you stage more than 100 KB of diff, FinderGit shows a message above the field asking you to stage fewer files — typically a sign that the commit is large enough to deserve splitting into multiple commits anyway.
 
 The per-IP limit is rarely what you'll meet. The one you can actually run into is the **shared capacity**: the free mode runs on one pool for all users, so a burst of activity — yours or anyone else's — can briefly leave nothing in the tank, even on your first request of the day. When that happens the error banner tells you how many seconds to wait, and the wait is usually seconds rather than minutes. *Bring Your Own Key* (below) removes the shared pool from the picture entirely.
 
 ## Troubleshooting
 
-- **Button is disabled** — nothing is staged. Stage at least one file.
+- **Write with AI is off** — nothing is staged. Tick at least one file.
 - **"AI provider is temporarily unreachable"** — transient network glitch or warm-up delay. Click the **×** to dismiss the banner and retry; usually works on the second attempt.
 - **"The AI service needs an update"** — not something a retry fixes: the service behind the free mode needs attention on our side. Please [open an issue](https://github.com/gfazioli/findergit-website/issues/new) so it gets looked at.
 - **"The staged diff is N KB, larger than the 100 KB limit"** — stage fewer files, or split the change into multiple commits.

@@ -49,15 +49,17 @@ You can customize this list in **Settings → General → Excluded Folders**.
 
 ### Repository badges
 
-Repositories (directories containing `.git/`) show inline status. The badge reflects both the working-tree state and the local branch's position relative to its upstream:
+Repositories (directories containing `.git/`) show the same status pills as the [Repository List](/docs/repository-list#the-table), for the working tree and for the branch against its upstream:
 
-- **CLEAN** (green) — working tree matches HEAD and the branch is in sync with upstream (or has no upstream)
-- **N changes** (orange) — count of uncommitted changes in the working tree (takes priority over any sync state)
-- **↑N** (blue) — N commits ahead of upstream (push to sync)
-- **↓N** (purple) — N commits behind upstream (pull to sync)
-- **↑N ↓N** (red) — diverged: commits on both sides (reconcile with a merge or a rebase; the default fast-forward-only pull cannot)
+- **N changes** (orange) — count of uncommitted changes in the working tree
+- **↑N ↓M** (red) — diverged: commits on both sides (reconcile with a merge or a rebase; the default fast-forward-only pull cannot)
+- **N ahead** (green) — N commits ahead of upstream (push to sync)
+- **N behind** (blue) — N commits behind upstream (pull to sync)
+- **Up to date** (grey) — nothing to commit, pull or push: the working tree matches HEAD and the branch is level with its upstream (or has none)
 
-Hover the badge for a tooltip with the exact meaning. Ahead/behind counts are only accurate after a `git fetch` has brought the latest remote refs — Settings → Git → **Fetch on launch** (on by default) runs one fetch at startup so the counts are correct from the first moment.
+A repository with uncommitted changes and a branch off its upstream has both pills, so one never hides the other. In a narrow column the words give way to figures, then to symbols.
+
+Hover a pill for a tooltip with the exact meaning. Ahead/behind counts are only accurate after a `git fetch` has brought the latest remote refs — Settings → Git → **Fetch on launch** (on by default) runs one fetch at startup so the counts are correct from the first moment.
 
 ### Private repositories
 
@@ -69,7 +71,7 @@ A repository not everyone can see carries a **lock** next to its name: private, 
 
 ### Sub-directory indicators
 
-Directories inside a repository show an orange dot with a number if they contain modified files. This lets you trace dirty files without expanding every folder.
+Directories inside a repository show an orange dot with a number if they contain modified files. This lets you trace the files you changed without expanding every folder.
 
 ### File status codes
 
@@ -114,7 +116,7 @@ Click a root to focus the file browser on its contents. Click the row again (or 
 Click any column header to sort the tree by that column. Supported columns:
 - Name, Branch, Status, Issues, PRs, Stars, Size, Date Modified
 
-The count of uncommitted changes now lives inside the **Status** pill (**N changes**) rather than in a separate column.
+**Status** sorts by how much a repository asks for: uncommitted changes, then a diverged branch, then commits to push, then commits to pull.
 
 Click the same header again to reverse the sort order.
 
@@ -158,7 +160,7 @@ Both controls are scoped to the file browser column and stay anchored above it a
 A strip under the file list says what the folder holds, as in Finder:
 
 - **On the left** — how many items the folder has; with a filter on, how many it shows out of how many (*6 of 32*, behind a filter mark); with a selection, how many rows are selected and the size of the selected files. Then how many of the rows are repositories.
-- **On the right** — the repositories' **clean**, **dirty**, **ahead** and **behind** counts, the same tallies the [Repository List](/docs/repository-list) shows under its table; inside a repository, how many files and folders have changes; and the space left on the disk.
+- **On the right** — how many of the repositories **need attention**, are **ahead** and are **behind**, the same tallies the [Repository List](/docs/repository-list) shows under its table; inside a repository, how many files and folders have changes; and the space left on the disk.
 
 When the column is narrow, the right side gives up its pieces first, so the left one always reads in full. Hide or show the bar with **View → Show Status Bar** (<Kbd>⌘</Kbd> <Kbd>/</Kbd>).
 
