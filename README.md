@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img src="public/screenshot-hero.png" alt="FinderGit window showing the Finder-style tree view with Branch, Status and Changes columns" width="820" />
+  <img src="public/screenshot-hero.png" alt="FinderGit window showing the Finder-style tree view with Branch, Status, Issues, PRs and Stars columns" width="820" />
 </p>
 
 <div align="center">
@@ -36,9 +36,9 @@
 
 FinderGit is a native macOS app that combines file browsing with Git intelligence. Instead of switching between Finder and a Git client, you get everything in one window:
 
-- **Tree view with columns** — browse files like Finder's list view, with sortable columns for Branch, Status, Changes, Size, and Date Modified
-- **Live Git status** — every repository shows its branch, clean/dirty/unpushed state, and number of changed files, updated in real time via FSEvents
-- **Ahead/behind counter** — the status badge shows `↑N`, `↓N`, or `↑N ↓M` so you can spot repos that need a push, a pull, or both at a glance
+- **Tree view with columns** — browse files like Finder's list view, with sortable columns for Branch, Status, Size, and Date Modified
+- **Live Git status** — every repository shows its branch and what it asks for (changes, commits to push, commits to pull, diverged or up to date), updated in real time via FSEvents
+- **Ahead/behind counter** — the status pill reads `N ahead`, `N behind`, or `↑N ↓M` when the branch has diverged, so you can spot repos that need a push, a pull, or both at a glance
 - **Auto-fetch** — optional background `git fetch` at a user-chosen interval to keep the ahead/behind counter fresh
 - **Diff viewer** — click any modified file to see a colored inline diff
 - **Git actions** — stage, unstage, commit, push, pull, fetch, branch switch, all from the UI

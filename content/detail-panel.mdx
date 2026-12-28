@@ -4,23 +4,24 @@ description: "The selected repo's detail panel: an Overview whose cards open sta
 
 # Detail Panel
 
-When you select a repository — in the [Repository List](/docs/repository-list) or the file browser — the detail panel is one page. A **header** stays at the top (name, path, last commit, the ☆ that adds it to [Favorites](/docs/repository-list#favorites--recents), the branch menu and ahead/behind), the **page** scrolls under it, and a **docked action bar** is pinned at the bottom. There is no tab strip: the page is always the repository's Overview, and its **cards** are the way into everything else.
+When you select a repository — in the [Repository List](/docs/repository-list) or the file browser — the detail panel is one page. A **header** stays at the top (name, path, last commit, the ☆ that adds it to [Favorites](/docs/repository-list#favorites--recents), the branch menu and the repository's [status pills](/docs/repository-list#the-table)), the **page** scrolls under it, and a **docked action bar** is pinned at the bottom. There is no tab strip: the page is always the repository's Overview, and its **cards** are the way into everything else.
 
-![Detail panel showing the Overview page — the repository's pulse, a card for every section, and a year of activity, with Fetch/Pull/Push/Refresh docked at the bottom](/screenshot-detail-overview.png)
+![Detail panel showing the Overview page — the repository's pulse, a card for every section, and a year of activity, with Fetch, Pull, Push, Stash… and Refresh docked at the bottom](/screenshot-detail-overview.png)
 
 The page holds, from the top:
 
 - **Notes** — the linked worktrees of the repository and, when it is a fork, the [fork banner](/docs/github-integration#fork-awareness)
 - **The hero** — how alive the repository is, who can see it on its forge (**Public**, **Private** or **Internal**, with a tooltip saying what that means there), its age and latest tag, its description, **Open on GitHub** (the label follows the remote's host), the **Export** menu and the commits of the last 30 days as a sparkline
+- **The diverged notice** — only on a branch that has [diverged](/docs/git-actions#when-your-branch-has-diverged): both counts and what they mean
 - **The cards** — one per section, each with a figure and a line of detail
 - **The charts** — the year of activity, rhythm, codebase, latest commits and releases, and contributors
 
 The cards, in the order they appear:
 
-- **Changes** — working-tree changes, the diff, the commit form (including the AI commit button) and the stashes
+- **Changes** — the files you have changed, the diff, the commit form (with **Write with AI**) and the stashes
 - **Commits** — the repository's history, loaded as you scroll
 - **Branches** — local and remote branches with one-click checkout, and the linked worktrees
-- **Tags** — every tag beside the release cut from it, and what only exists on one side
+- **Tags** — every tag with the release cut from it, and what only exists on one side
 - **Issues** — open issues on the repo's forge
 - **Pull Requests** — open pull requests (merge requests on GitLab) on the repo's forge
 - **Stars** — the star history, on GitHub
@@ -41,11 +42,11 @@ The open card is remembered: select another repository and the same card is open
 
 ### Scrolling inside the panel
 
-The panel stops at the bottom edge of the window. A long list — commits, a hundred tags, an expanded issue — scrolls inside it while the header, the hero and the cards stay where they are. The controls a section pins stay at the top of the panel as the list moves under them: **New Issue**, **Open on…** and **Refresh** in Issues and Pull Requests, and the tag bar in Tags.
+The panel stops at the bottom edge of the window. A long list — commits, a hundred tags, an expanded issue — scrolls inside it while the header, the hero and the cards stay where they are. The controls a section pins stay at the top of the panel as the list moves under them: **New Issue**, **Open on…** and **Refresh** in Issues and Pull Requests, the title and the filter line in Tags. In Changes the commit form stays at the foot, so the button is in view however many files you have changed.
 
 ### Buttons and hover
 
-Everything that acts in a section is a button with an icon, tinted by what it does, and with a hover state: Stage, Unstage, Discard, the stash actions, the tag bar's **Check remote**, **New tag**, **Open on GitHub** and **Refresh**, and the actions on a row. Rows highlight under the pointer in the card's colour. Forge labels are solid chips, with text chosen to read on them.
+Everything that acts in a section is a button with an icon and a hover state, or an item of the panel's **⋯** menu: **Stage All** and **New Tag** are buttons in the title, while what you do now and then, like **Discard All…** or **Check Origin**, is in the menu. Rows highlight under the pointer in the card's colour, and an action that throws work away, like **Discard…**, shows only on the row under the pointer or the selected one. Forge labels are solid chips, with text chosen to read on them.
 
 ## Pull to refresh
 
@@ -65,7 +66,7 @@ Pulling never performs Fetch, Pull, Push or cleanup. The Issues, Pull Requests a
 The bottom edge of the panel carries:
 
 - A compact **branch summary** — `branch · upstream · ↑N ↓M` (and stash count when non-zero), ending with **"Last fetched Xm ago"** so the background auto-fetch has visible evidence it's keeping the repo current
-- The five repo-global actions: **Fetch · Pull · Push · Stash… · Refresh** — on a narrow panel, the ones that don't fit fold into a **⋯** menu (see [Responsive compact mode](/docs/git-actions#responsive-compact-mode))
+- The five repo-global actions: **Fetch · Pull · Push · Stash… · Refresh** — the next step stands out with its number, like **Push 2** or **Pull 3**, and a diverged branch has one **Reconcile** menu instead of Pull and Push. On a narrow panel, the ones that don't fit fold into a **⋯** menu (see [Responsive compact mode](/docs/git-actions#responsive-compact-mode))
 
 Because the bar is docked outside the scroll area, the actions stay reachable whichever card is open — you don't have to leave Commits to push, or leave Issues to pull.
 
@@ -74,9 +75,9 @@ Because the bar is docked outside the scroll area, the actions stay reachable wh
 The Overview is the page itself: a dashboard of the selected repository, and a map of the sections the cards open. Most of it is read from the repository itself, so it fills in for a local-only repo too; a remote on GitHub, Codeberg, GitLab or Bitbucket adds the description, the stars, and the open issues and pull requests (see [GitHub Integration](/docs/github-integration#what-populates-from-github) for what each forge can fill in).
 
 - **The repository at a glance** — how alive it is (*Active*, *Steady*, *Quiet* or *Dormant*, from its newest commit), when its history starts, its latest tag and how many commits sit on top of it, and whether one person wrote it. The headline is the forge's description, or the opening sentence of the README when there isn't one, with the topics under it and an **Open on GitHub** button (the label follows the remote's host). Beside it, the commits of the last 30 days over a 26-week sparkline.
-- **A card for every section** — each shows a figure and a line of detail, in the colour and icon of its section:
+- **A card for every section** — each shows a figure and a line of detail, in the colour and icon of its section. A card at zero is grey, so the colour is where there is something to see:
   - **Changes** — the number of changed files; the line says *Working tree clean*, *Nothing staged yet*, *Partly staged*, *All staged, ready to commit* or the number of conflicts, and adds the stash count when there are stashes. It turns red on conflicts.
-  - **Commits** — the number of commits; the line is the distance from the upstream, like `↑0 ↓1 · origin/main`, or *In step with* the upstream, *No upstream*, *Detached HEAD* or *No commits yet*. It takes the colour of what asks for something: orange when behind, purple when only ahead.
+  - **Commits** — the number of commits; the line is the distance from the upstream, like `↑0 ↓1 · origin/main`, or *In step with* the upstream, *No upstream*, *Detached HEAD* or *No commits yet*. It takes the colour of the branch's state: green when ahead, blue when behind, red when diverged.
   - **Branches** — the number of local branches; the line gives the current branch and the number of linked worktrees (or, with none, how many branches exist only on remotes). In a linked worktree it says which repository it belongs to.
   - **Tags** — the number of tags; the line is the latest tag, or *No tags yet*.
   - **Issues** and **Pull Requests** — the open count on the forge; the line names the forge, or says *None open*, or that the forge does not track it.
@@ -84,7 +85,7 @@ The Overview is the page itself: a dashboard of the selected repository, and a m
   - **Actions** — the failing workflows on the default branch, else the running ones, else how many there are; the line says *Failing workflows*, *Running now*, *All passing*, *No runs on* the branch, or *Not all workflows checked*. Red, blue, green, or grey. While the card shows a run in progress, a beam of light goes three times round it; when that run ends, once more, in green or red.
   - **Security** — the open alerts, in the colour of the worst; the line names the worst (*Critical alerts*, *Exposed secrets*…), or says *No open alerts* once every kind was read, or *Not all alerts visible* when one could not be.
   - **Maintenance** — what the repository weighs on disk; the line gives its number of tracked files.
-  - **Trust** — the number of findings, in the colour of the worst: red for critical findings, orange when the auto-run surface changed, yellow for hooks to review, green when there is nothing to review. When the repository's own git programs are not yet allowed, it reads *Automatic fetch held* in orange instead, with the number of those programs (see [Programs git runs from this repository](/docs/repo-trust#programs-git-runs-from-this-repository)).
+  - **Trust** — the number of findings, in the colour of the worst: red for critical findings, orange when the auto-run surface changed, yellow for hooks to review, grey when there is nothing to review. When the repository's own git programs are not yet allowed, it reads *Automatic fetch held* in orange instead, with the number of those programs (see [Programs git runs from this repository](/docs/repo-trust#programs-git-runs-from-this-repository)).
 - **Activity** — the last year as a calendar, one square per day, or as a line through its days, with the current and the longest streak. The switch beside the streaks picks one for every repository, and an exported picture draws the same. Hover a day in the calendar to read how many commits it holds.
 - **Rhythm** — the same commits by weekday and hour, with the busiest day and the peak hour.
 - **Codebase** — the languages by size, and whether the repository carries a README, a license, a `.gitignore`, a contributing guide, a security policy and CI.
@@ -111,15 +112,18 @@ On a GitHub repository the same menu holds **Put It in Your README with glanceca
 
 This is where the working-tree affordances live. The Changes card opens:
 
-- The **changes list** (staged and unstaged paths, with status markers)
-- An inline **diff viewer** for the selected change (see [Diff Viewer](/docs/diff-viewer))
-- The **commit form** with the AI Commit button (see [AI Commit Messages](/docs/ai-commit-messages))
+- The **changes list** — one row per file, with a box that stages it and a word for what happened to it: **Modified**, **New**, **Deleted**, **Renamed**, **Copied**, **New type** or **Conflict** (see [Staging and unstaging](/docs/git-actions#staging-and-unstaging))
+- An inline **diff viewer** for the row you click, under the list (see [Diff Viewer](/docs/diff-viewer))
+- The **stashes** and what you **recently discarded**, below the files
+- The **commit form**, always at the foot of the panel, with **✨ Write with AI** (see [AI Commit Messages](/docs/ai-commit-messages))
 
-![The Changes card open under the hero and cards — changes list, inline diff, and the commit form](/screenshot-detail-unstage.png)
+The title says how many files there are and how many are staged. **Stage All** is beside it, and a **⋯** menu holds the rest: **Diff All in Kaleidoscope**, **Commit All & Push** and **Discard All…**.
+
+![The Changes card open under the hero and the cards: the title counts four files with none staged, each row has a box, a word and a path, and the commit form is at the foot of the panel](/screenshot-detail-unstage.png)
 
 ### Discard changes
 
-Every unstaged row also carries a red **Discard**, and the section header a **Discard All** — the complement to Stage/Unstage when you want changes *gone* rather than staged:
+On a file with changes you haven't staged, **Discard…** shows in red while the pointer is on the row or it's selected, and is always in the row's context menu. **Discard All…** is in the panel's **⋯** menu. They are for when you want changes *gone* rather than staged:
 
 - **Modified files** are reverted to the last staged or committed version, after FinderGit keeps a copy of your edits.
 - **Deleted files** come back as they were last staged or committed.
@@ -127,7 +131,7 @@ Every unstaged row also carries a red **Discard**, and the section header a **Di
 
 Both run behind a confirmation that says what will happen, including the file count for Discard All, and names any file too large to keep a copy of.
 
-![Discard All in the Changes section with four unstaged changes, asking for confirmation before anything is reverted or moved to the Trash](/screenshot-discard.png)
+![Discard All in the Changes card, asking for confirmation over four unstaged changes before anything is reverted or moved to the Trash](/screenshot-discard.png)
 
 ### Recently discarded
 
@@ -141,9 +145,9 @@ The copies live in FinderGit's own folder in Application Support, not in the rep
 
 Set the working tree aside without committing it. **Stash…** sits in the action bar with Fetch, Pull and Push, because it acts on the whole repository the way they do — staged work included. It also has to be reachable when nothing is unstaged, which is exactly the moment after Stage All when setting everything aside is what you want. While it runs the button says so, and after a few seconds it turns into Stop.
 
-It asks for a message and takes an empty one: leave it blank and git names the stash after your last commit. Untracked files go too, so the tree is genuinely clean afterwards rather than half-stashed. On a clean tree it says **"Nothing to stash"** instead of claiming it saved something — the direction that matters, since the other way round leaves you believing your work is tucked away.
+It asks for a message and takes an empty one: leave it blank and git names the stash after your last commit. Untracked files go too, so the tree is genuinely clean afterwards rather than half-stashed. On a clean tree the button is off, and its tooltip says there is nothing to stash.
 
-Existing stashes appear underneath the commit form as **Stashed changes (N)**, collapsed until you open it. Each row carries the message, the branch it was made on, and how long ago — and a grey **Automatic** badge when the text is git's rather than yours, so a subject you never typed doesn't read as a description you chose.
+Existing stashes appear under the files as **Stashed changes (N)**, collapsed until you open it. Each row carries the message, the branch it was made on, and how long ago — and a grey **Automatic** badge when the text is git's rather than yours, so a subject you never typed doesn't read as a description you chose.
 
 Three actions per row:
 
@@ -250,13 +254,13 @@ On GitHub repos both sections need either a working `gh` CLI (see [GitHub Integr
 
 ## Tags
 
-![The Tags card — tags on the left with their presence, releases on the right, a filter and the tag count in the header](/screenshot-detail-release.png)
+![The Tags card: the title counts the tags here and those only on origin, a filter line stays under it, and each row pairs a tag and its presence with the release cut from it](/screenshot-detail-release.png)
 
-Tags and releases side by side, because the states worth seeing are the ones where they disagree: a tag nobody cut a release from, a release whose tag is not in your clone, a tag that exists here and not on the remote.
+Tags and releases together, because the states worth seeing are the ones where they disagree: a tag nobody cut a release from, a release whose tag is not in your clone, a tag that exists here and not on the remote.
 
-**One row is one version.** The tag is on the left, the release cut from it on the right. They are cells of the same row rather than two lists, so they cannot drift apart as tag messages wrap — which is exactly what happens on a repository whose tag messages run to a paragraph.
+**One row is one version.** When the panel is at least 820 points wide and the repository has releases, the tag is on the left and the release cut from it on the right. They are cells of the same row rather than two lists, so they cannot drift apart as tag messages wrap — which is exactly what happens on a repository whose tag messages run to a paragraph. In a narrower panel the tags take the whole width, and a small box on the row marks the ones with a release: hover it for the release's name and date.
 
-A tag row shows whether it is **annotated** (a filled tag icon — its own object, carrying a message, a tagger and a date) or **lightweight** (an outline icon — just a name pointing at a commit). Releases are cut from annotated tags. The row ends with the date, the short commit id, a button to open the tag on its forge, and a ⋯ menu.
+A tag row shows whether it is **annotated** (a filled tag icon — its own object, carrying a message, a tagger and a date) or **lightweight** (an outline icon — just a name pointing at a commit). Releases are cut from annotated tags. The row ends with the date, the short commit id and a ⋯ menu. Beside the releases there is also a button that opens the tag on its forge.
 
 The line under the name is **not always the same sentence**, and which one it is matters. An annotated tag shows its own message. A lightweight tag has none, so it shows the subject of the **commit** it points at, behind a small commit mark and in a lighter grey. They were written by different people at different times, and a commit subject printed under the heading "tag message" is a caption that lies — so the row labels which one you are reading rather than quietly filling the gap.
 
@@ -268,15 +272,15 @@ So every row is in one of three states, and the two that need you carry a badge:
 
 - **local only** — it exists here and not on origin. This is the one Push is for
 - **not fetched** — origin has it and you do not. There is no local tag to delete, and **Fetch** on the row brings it down
-- no badge — the name is on both once **Check remote** has answered (before that, nothing is known either way): usually nothing to do, and deleting locally leaves origin's copy
+- no badge — the name is on both once origin has answered (before that, nothing is known either way): usually nothing to do, and deleting locally leaves origin's copy
 
-**Check remote** is what asks `origin`, and it is a separate button because it is the one thing here that touches the network — the tag list itself is local git and answers instantly. Until it has answered, no row claims either way: FinderGit will not tell you a tag is unpushed on the strength of a lookup it never made.
+FinderGit asks `origin` when you open the card, and **Check Origin**, in the panel's **⋯** menu, asks again. The tag list itself is local git and answers instantly; this is the part that touches the network. Until it has answered, no row claims either way: FinderGit will not tell you a tag is unpushed on the strength of a lookup it never made.
 
-When the answer comes back with more than one tag you are missing, the header offers **Fetch N tags** to bring all of them down at once; a single one is fetched from its row. And each action is offered only where it can do something: Push appears on local-only rows, Fetch on not-fetched ones, and neither is drawn on a row where it would be meaningless.
+The answer is in the title too: *10 here, 54 only on origin*. When you are missing any, the **⋯** menu offers **Fetch N tags** to bring all of them down at once, and each one can be fetched from its own row. And each action is offered only where it can do something: Push appears on local-only rows, Fetch on not-fetched ones, and neither is drawn on a row where it would be meaningless.
 
 ### Finding one tag among hundreds
 
-A long-lived repository can carry hundreds of tags — the count in the header is the honest number, and on a repository measured while building this it was over seven hundred. The **filter** field matches the tag name and **exactly what the row's second line says** — an annotated tag's message, or the commit subject a lightweight tag shows instead. So typing `rc` finds the release candidates, a word from a tag message finds the tag carrying it, and a word from a merge commit finds the lightweight tag sitting on it. The header says how many of the total are shown.
+A long-lived repository can carry hundreds of tags — the count in the title is the honest number, and on a repository measured while building this it was over seven hundred. The **Filter tags** field matches the tag name and **exactly what the row's second line says** — an annotated tag's message, or the commit subject a lightweight tag shows instead. So typing `rc` finds the release candidates, a word from a tag message finds the tag carrying it, and a word from a merge commit finds the lightweight tag sitting on it. Beside the field, a count says how many are shown.
 
 Both halves of that are deliberate. A filter that hides a row whose visible text contains what you typed is the worst shape a search can have — the words are on screen and the box says there is nothing there. Matching text the row does *not* show is the same fault wearing a friendlier face, and it returns rows with no visible reason to be there.
 
@@ -291,7 +295,7 @@ That is the default, and on most repositories it is all you need. But "when was 
 
 Which means a lightweight tag put on an older commit sorts below tags that look newer, and the list is correct while reading as though it were broken. On a real repository `v1.0.2` sat at the very bottom of two hundred rows, under `v1.0.1`, because the commit it names predates the `v1.0.1` tag object by six days.
 
-So the header carries a **Date / Version** picker. Version order reads the names and nothing else, which also fixes the ordering that pure alphabetical gets backwards: `v26.10` belongs above `v26.2`, and a release belongs **above its own release candidates** — `v24.6.3` over `v24.6.3-rc.0`, not under it. Tags that are not version-shaped at all, a `latest` or a `stable`, are kept together at the end rather than interleaved among the numbers.
+So the filter line carries a **Date / Version** menu. Version order reads the names and nothing else, which also fixes the ordering that pure alphabetical gets backwards: `v26.10` belongs above `v26.2`, and a release belongs **above its own release candidates** — `v24.6.3` over `v24.6.3-rc.0`, not under it. Tags that are not version-shaped at all, a `latest` or a `stable`, are kept together at the end rather than interleaved among the numbers.
 
 Hovering the date tells you which of the two it is, so a surprising position always has a visible explanation.
 
@@ -299,13 +303,13 @@ Hovering the date tells you which of the two it is, so a surprising position alw
 
 Click a tag to select it, ⇧-click to extend the range, ⌘-click to add or remove one. A bar appears above the list with **Fetch**, **Push** and a **Delete** menu, and nothing changes until you use it. Each action applies to the part of the selection it can touch, and says how many that is — Push over five tags of which two are already on origin acts on three, and says three.
 
-![Three tags selected across the three presence states, on a list scrolled far enough that a row is passing under the pinned header — the bar offers Fetch 1, Push 1 and a Delete menu, each counting only the tags it can act on, and one of the three selected tags is scrolled out of sight above](/screenshot-detail-release-selection.png)
+![Three tags selected across the three presence states, on a scrolled list whose title, filter line and selection bar stay in place: the bar offers Fetch 1, Push 1 and a Delete menu, each counting only the tags it can act on, and one of the three selected tags is scrolled out of sight above](/screenshot-detail-release-selection.png)
 
 The three deletions live behind one menu rather than as buttons in a row: **Delete locally**, **Delete on the remote**, and **Delete everywhere**. The last one does both sides in one go, and it runs **the remote first** — deliberately. If the remote deletion fails, a protected tag or a permission denied, your local tag has not been touched and nothing is lost. The other order would destroy the only remaining reference to that commit and only then discover it could not reach origin. When a run does stop half way, the result says **which side** it stopped on, because the recovery differs: a tag still on origin needs the whole thing again, one already gone from origin only needs deleting here.
 
 ![The Delete menu over a mixed selection: Delete 2 tags locally, Delete 2 tags on the remote, and — below a separator — Delete 1 tag everywhere. Three different numbers from one selection of three, because each item counts only the tags it applies to](/screenshot-detail-release-delete-menu.png)
 
-**The header and that bar stay put while the list scrolls.** On a repository with seven hundred tags you will often build a selection near the bottom, and chrome that scrolls away with the rows takes the actions for that selection with it.
+**The title, the filter and that bar stay put while the list scrolls.** On a repository with seven hundred tags you will often build a selection near the bottom, and chrome that scrolls away with the rows takes the actions for that selection with it.
 
 The selection covers the tag, never the release beside it. **A tag and its release are two separate objects with an optional link**, in both directions: deleting a release leaves its tag standing, and a release can even be created for a tag that does not exist yet.
 
@@ -328,11 +332,11 @@ FinderGit says which of these applies before you confirm, and it knows because t
 
 ### Right-click
 
-Both halves of a row carry a context menu, and they are different menus, because a tag and a release are different objects.
+Both halves of a row carry a context menu, and they are different menus, because a tag and a release are different objects. Where the releases have no half of their own, the tag's menu carries the release's items too.
 
-On the **tag** you get the same actions as the ⋯ button — Fetch, Push, Delete Locally…, Delete on Remote…, each only where it applies — plus **Open Tag on GitHub** (or GitLab, Codeberg, Bitbucket), **Copy Tag Link**, **Copy Tag Name** and, when the tag is in your clone, **Copy Commit SHA**. The same page is one click away on the row itself.
+On the **tag** you get the same actions as the ⋯ button — Fetch, Push, Delete Locally…, Delete on Remote…, each only where it applies — plus **Open Tag on GitHub** (or GitLab, Codeberg, Bitbucket), **Copy Tag Link**, **Copy Tag Name** and, when the tag is in your clone, **Copy Commit SHA**.
 
-Those three appear only when the forge can be expected to *have* that page. On a tag marked **local only** — which is a measured answer, `origin` was asked and did not have it — they are not drawn at all, because a link into a 404 is worse than no link.
+**Open Tag** and **Copy Tag Link** appear only when the forge can be expected to *have* that page. On a tag marked **local only** — which is a measured answer, `origin` was asked and did not have it — they are not drawn at all, because a link into a 404 is worse than no link.
 
 Right-clicking a tag that is part of a **multi-selection** gives you the actions for the selection, each labelled with the number it will act on. The deletions for the one row under the pointer are *not* repeated below them: two sets of delete items in one menu is not a scope you can read at a glance. What stays under the tag's own name is opening and copying it, which cannot be ambiguous. This is also what macOS already does — right-clicking inside a selection in Finder acts on the selection.
 
@@ -342,7 +346,7 @@ On the **release** you get **Open Release in Browser**, **Copy Release Link** an
 
 ### Releases
 
-The right-hand column is read from the forge: the release title, **draft** and **pre-release** badges, an attachment count, when it was published, and a button to open it in a browser.
+The releases are read from the forge. In the right-hand column each one shows its title, **draft** and **pre-release** badges, an attachment count, when it was published, and a button to open it in a browser.
 
 A badge appears only when the forge actually reported it. GitLab has no draft or pre-release concept at all, so nothing is drawn there rather than "published" being implied by a flag it never sent. **Bitbucket has no releases**, and the section says so instead of showing an empty list under a heading.
 

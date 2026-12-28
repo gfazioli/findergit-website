@@ -11,12 +11,12 @@ FinderGit lets you perform common Git operations directly from the app, without 
 Git operations are spread across three surfaces of the [Detail Panel](/docs/detail-panel):
 
 - **Docked action bar** (bottom edge of the panel, visible whichever card is open) — Fetch · Pull · Push · Stash… · Refresh, plus a compact branch · upstream · ahead/behind summary.
-- **Changes card** — the changes list, per-file Stage / Unstage, and the commit form.
+- **Changes card** — one list of the files you have changed, with a box on each to stage it, and the commit form.
 - **Context menus** in the file browser — right-click any repo for quick Fetch / Pull / Push / Stage All / Open in Terminal; right-click a file for Stage / Unstage.
 
 Pull and Push run against the upstream of the currently checked-out branch, and Fetch fetches every remote. The first push sets it with `--set-upstream origin <branch>` automatically.
 
-![The Changes card open — changes list with inline diff and the commit form, docked action bar at the bottom](/screenshot-detail-unstage.png)
+![The Changes card open: one list of changed files, each with its box and a word for what happened to it, the commit form at the foot of the panel and the docked action bar below](/screenshot-detail-unstage.png)
 
 ## Available actions
 
@@ -25,10 +25,15 @@ Pull and Push run against the upstream of the currently checked-out branch, and 
 The bar sits at the bottom of the [Detail Panel](/docs/detail-panel) and stays reachable whichever card is open — you never leave Commits to push or leave Issues to pull.
 
 - **Fetch** — fetches from all remotes (`git fetch --all`)
-- **Pull** — pulls from the upstream using your [pull strategy](/docs/settings#pull-strategy), always passed explicitly (`--ff-only`, `--no-rebase` or `--rebase`), so pulling behaves the same on every machine. Turns into a menu when the branch has [diverged](#when-your-branch-has-diverged)
+- **Pull** — pulls from the upstream using your [pull strategy](/docs/settings#pull-strategy), always passed explicitly (`--ff-only`, `--no-rebase` or `--rebase`), so pulling behaves the same on every machine
 - **Push** — pushes to the upstream. If no upstream is configured, automatically sets it with `--set-upstream origin <branch>`
+- **Reconcile** — takes the place of Pull and Push while the branch has [diverged](#when-your-branch-has-diverged)
 - **Stash…** — sets your uncommitted work aside (see [Stashing](#stashing))
 - **Refresh** — re-reads the repository status (local only, no network)
+
+The next step stands out in the accent colour, with its number: **Pull 3** when the remote has three commits you don't, **Push 2** when two of yours are waiting. When the branch is level with its upstream, nothing stands out.
+
+**Push** is off when Git has counted nothing to push, and its tooltip says so: *"Nothing to push: every commit is already on origin/main"*. **Stash…** is off the same way when the working tree is clean.
 
 ### Button feedback
 
@@ -41,11 +46,11 @@ Every action button adapts its appearance to show you what's happening:
 - **Failure** — a red x stays on the button; hover the button to see the underlying error message
 - **Stopped** — a neutral grey stop icon, not a red x. You asked for it, so it isn't reported as something going wrong
 
-A brief confirmation banner (green) or error banner (red) also appears just under the action bar for a few seconds.
+A brief green confirmation also appears just above the action bar for a few seconds. After a failure, a red triangle stays at the left end of the bar: click it to read Git's own message.
 
 ### One action per repository, in every window
 
-A repository runs one action at a time across the whole app, not only in the window you are looking at. With the same repository open in two windows or two window tabs, a Fetch in one and a Pull in the other can no longer reach its folder together: the second is refused with an orange note under the action bar, *"Another action is running on this repository. Try again when it finishes."* Worktree and tag actions take part too, and when one of them is what is running, the note names it. The [automatic fetch](/docs/settings#auto-fetch) is the exception: it steps aside for anything you start instead of refusing it.
+A repository runs one action at a time across the whole app, not only in the window you are looking at. With the same repository open in two windows or two window tabs, a Fetch in one and a Pull in the other can no longer reach its folder together: the second is refused with an orange note above the action bar, *"Another action is running on this repository. Try again when it finishes."* Worktree and tag actions take part too, and when one of them is what is running, the note names it. The [automatic fetch](/docs/settings#auto-fetch) is the exception: it steps aside for anything you start instead of refusing it.
 
 ### Stopping something that's taking too long
 
@@ -68,40 +73,47 @@ When the detail panel is narrower than about 500px (common on 13" laptops or spl
 - Long strings (repo path, last-commit subject) truncate more aggressively
 - The branch summary drops the upstream name and the last-fetched time, so it stays on one line
 
-If the panel is too narrow even for that, the buttons that don't fit fold into a **⋯** menu at the end of the bar — Refresh first, then Stash…, then Push. Fetch and Pull always stay in the bar, and the labels go only when no labelled row fits at all.
+If the panel is too narrow even for that, the buttons that don't fit fold into a **⋯** menu at the end of the bar — Refresh first, then Stash…, then whichever of Pull and Push isn't the next step. Fetch and the next step always stay in the bar, and the labels go only when no labelled row fits at all.
 
 Widen the panel and the full layout returns automatically.
 
 ### Staging and unstaging
 
-Stage / Unstage and the commit form live in the [Changes card](/docs/detail-panel#changes). The changes list is grouped into two clearly labelled sections:
+Staging and the commit form live in the [Changes card](/docs/detail-panel#changes). It holds one list of every file you have changed, in order of path, and each row starts with a box:
 
-- **Staged Changes (N)** — files already in the index, ready to be committed
-- **Unstaged Changes (N)** — files modified or untracked in the working tree, not yet staged (not in the index)
+- **Ticked** — the file is staged, ready to be committed
+- **Empty** — the file is modified or untracked in the working tree, and not in the index
+- **A dash** — partly staged: you edited the file again after staging it, and the newer edits are not in the index. Click the dash to stage them too
 
-Each file in either section has a **Stage** or **Unstage** button:
-- **Stage** — runs `git add <file>`
-- **Unstage** — runs `git restore --staged <file>`
-- **Stage All** and **Unstage All** — each section has its own: **Stage All** in the *Unstaged Changes* header (beside **Discard All**) stages everything, and **Unstage All** (orange tint) in the *Staged Changes* header resets the index in one click
+Ticking a box runs `git add <file>`, and clearing it runs `git restore --staged <file>`. The word beside the box says what happened to the file: **Modified**, **New**, **Deleted**, **Renamed**, **Copied**, **New type** or **Conflict**.
 
-The per-file buttons appear intelligently: "Stage" only shows for files with unstaged changes, "Unstage" only for staged files.
+The panel's title counts the files and says how many are staged. Next to it:
 
-Unstaged rows additionally carry a red **Discard** (and the section header a **Discard All**): modified files are reverted to the last staged or committed version, untracked files are moved to the **Trash**, always behind a confirmation. FinderGit keeps a copy for a week, and [Recently discarded](/docs/detail-panel#recently-discarded) puts it back. See [Discard changes](/docs/detail-panel#discard-changes).
+- **Stage All** stages everything except files in conflict. Once everything is staged, the button is **Unstage All**, which resets the index in one click
+- The **⋯** menu holds **Diff All in Kaleidoscope** (with [Kaleidoscope](/docs/diff-viewer#open-in-kaleidoscope) installed), **Unstage All** while only some files are staged, **Commit All & Push** and **Discard All…**
+
+You can do all of it from the keyboard. Click a row, then <Kbd>↑</Kbd> and <Kbd>↓</Kbd> move through the list, <Kbd>Space</Kbd> ticks or clears the box, <Kbd>Return</Kbd> shows the file's diff and <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> asks to discard it.
+
+A file with changes you haven't staged can also be thrown away: **Discard…** shows in red on its row while the pointer is on it or it's selected, and is always in its context menu. Modified files are reverted to the last staged or committed version, untracked files are moved to the **Trash**, always behind a confirmation. FinderGit keeps a copy for a week, and [Recently discarded](/docs/detail-panel#recently-discarded) puts it back. See [Discard changes](/docs/detail-panel#discard-changes).
 
 ### Stashing
 
 **Stash…** in the action bar runs `git stash push --include-untracked`, with the message you type or none at all (git then writes its own, `WIP on <branch>: <subject>`). Untracked files are included by default, which is what "stash everything" means when you reach for it.
 
-The list below the commit form runs `git stash pop`, `git stash apply` and `git stash drop` against the entry you pick, and reports what it is doing above the rows while it works — with a Stop once it has been running a few seconds. A conflicting pop behaves the way git does — the conflict lands in your files and the entry is kept — so the work is still recoverable. If the entry you picked has been applied or dropped somewhere else since the panel last read the list, the action says so rather than acting on whatever moved into its place. See [Stashed changes](/docs/detail-panel#stashed-changes) for what each row shows.
+The **Stashed changes** list, under the files in the Changes card, runs `git stash pop`, `git stash apply` and `git stash drop` against the entry you pick, and reports what it is doing above the rows while it works — with a Stop once it has been running a few seconds. A conflicting pop behaves the way git does — the conflict lands in your files and the entry is kept — so the work is still recoverable. If the entry you picked has been applied or dropped somewhere else since the panel last read the list, the action says so rather than acting on whatever moved into its place. See [Stashed changes](/docs/detail-panel#stashed-changes) for what each row shows.
 
 The branch summary in the docked action bar carries the stash count whenever it is non-zero, so a stash you made and forgot is visible without opening the Changes card.
 
 ### Committing
 
-Below the changes list, a commit section appears when there are changes:
-1. Type your commit message in the text field — or click **✨ AI** to generate one from your staged diff (see [AI Commit Messages](/docs/ai-commit-messages))
-2. Click **Commit Staged** to commit only staged files
-3. Or click **Commit All & Push** to stage everything, commit, and push in one action
+The commit form stays at the foot of the Changes card while there are changes, however long the list is:
+1. Tick the files you want in the commit
+2. Type your commit message in the text field — or click **✨ Write with AI** under it to generate one from your staged diff (see [AI Commit Messages](/docs/ai-commit-messages))
+3. Click **Commit 3 Files** — the button counts what is staged — or press <Kbd>⌘</Kbd> <Kbd>Return</Kbd> from the message field
+
+While the button is off, the reason stands beside it: *"Stage at least one file"*, *"Write a commit message first"* or *"Resolve the conflicts first"*.
+
+To stage everything, commit and push in one action, write the message and choose **Commit All & Push** from the panel's **⋯** menu.
 
 ### Context menu actions
 
@@ -141,7 +153,7 @@ Every one of these acts on **the commit the row was showing**. If the branch has
 
 ## When your branch has diverged
 
-Sooner or later a branch ends up with commits on **both** sides — you committed locally while the remote moved on (a teammate pushed, you synced a fork on the web, a bot bumped dependencies). The status pill shows it as **↑N ↓M** in red.
+Sooner or later a branch ends up with commits on **both** sides — you committed locally while the remote moved on (a teammate pushed, you synced a fork on the web, a bot bumped dependencies). The status pill shows it as **↑N ↓M** in red, wherever the repository appears.
 
 This is the one state where a plain pull can't help: with no reconcile strategy configured, Git refuses outright —
 
@@ -151,17 +163,17 @@ fatal: Need to specify how to reconcile divergent branches.
 
 — and exits without touching anything, which in most GUIs looks like a Pull button that does nothing.
 
-FinderGit says so instead. A **strip appears above the action bar** naming the upstream and both counts, and the **Pull button becomes a menu**. Both offer the same three ways out:
+FinderGit says so instead. A **notice in the panel**, above the cards, names the upstream and both counts, and the action bar offers one **Reconcile** menu in place of Pull and Push. It has three ways out, and none is picked for you:
 
 - **Merge** (`git pull --no-rebase`) — brings the remote in and writes a merge commit. Keeps both histories, including any local merge commits.
 - **Rebase** (`git pull --rebase --autostash`) — replays your commits on top of the remote for a linear history. Auto-stashes uncommitted work first and restores it afterwards. Note it flattens local merge commits.
-- **Discard my commits and reset to `origin/<branch>`** — behind the menu's **⋯** and a confirmation that names how many commits you'd lose. Destructive: your branch becomes an exact copy of the remote, dropping local-only commits and uncommitted changes to tracked files. Git's reflog keeps them recoverable from a terminal for a while.
+- **Discard my commits and reset to `origin/<branch>`** — last in the menu, set apart, behind a confirmation that names how many commits you'd lose. Destructive: your branch becomes an exact copy of the remote, dropping local-only commits and uncommitted changes to tracked files. Git's reflog keeps them recoverable from a terminal for a while.
 
-The same choice appears **inside the error popover** if a Pull or Push already failed, so the fix is one click from the message that explains it.
+The same choice appears **inside the error popover** if a Pull or Push already failed, so the fix is one click from the message that explains it. In the repository list and the file browser, right-clicking the repository offers **Pull with Merge** and **Pull with Rebase**.
 
 Repositories in this state also get their own **Diverged** smart view in the sidebar and a count in the status bar, so you can find every one of them at a glance.
 
-![A diverged repository: the strip above the action bar reads "Diverged from origin/main ↑1 ↓2" with Merge, Rebase and an overflow menu, the Pull button has become a split-menu, and the sidebar's Diverged smart view holds the count](/screenshot-diverged-branch.png)
+![A diverged repository: a notice in its panel reads "Diverged from origin/main ↑1 ↓2", the action bar offers Reconcile in place of Pull and Push, the row's status pill shows ↑1 ↓2 in red, and the sidebar's Diverged smart view holds the count](/screenshot-diverged-branch.png)
 
 ### When ↑N ↓N isn't what it looks like
 
@@ -169,22 +181,22 @@ An ahead/behind count can't tell you whether those are really two sets of commit
 
 So FinderGit compares the actual changes, not the commit IDs, and says which case you're in:
 
-- **"All N of your local commits already exist on the remote as rewritten copies"** — nothing here is unpublished. Resetting onto the remote is the clean way out, and the reset button moves out of the overflow menu because it *is* the fix.
-- **"These two histories share no common ancestor"** — one side was rebuilt from its very first commit. **Merge is disabled**, because git refuses that (`refusing to merge unrelated histories`); keep the side that holds the work you want.
+- **"All N of your local commits already exist on the remote as rewritten copies"** — nothing here is unpublished. Resetting onto the remote is the clean way out, so the notice carries its own **Reset…** button.
+- **"These two histories share no common ancestor"** — one side was rebuilt from its very first commit. **Merge is disabled**, because git refuses that (`refusing to merge unrelated histories`), and the notice offers **Reset…** here too; keep the side that holds the work you want.
 - **"N of your M local commits carries work the remote doesn't already have"** — partly rewritten. Merge and rebase both apply; now you know how much is actually at stake.
 
 This is a common shape when you work from two machines: one of them rewrites and force-pushes, the other keeps the pre-rewrite copy and shows a scary symmetric count that no amount of pulling will fix.
 
 ## When a merge or rebase stops on a conflict
 
-Git integrates what it can on its own and stops on the first real conflict, leaving the repository *mid-operation*. FinderGit detects that state — whether it started the operation or you did in a terminal — and the strip above the action bar switches to it:
+Git integrates what it can on its own and stops on the first real conflict, leaving the repository *mid-operation*. FinderGit detects that state — whether it started the operation or you did in a terminal — and a strip appears above the action bar:
 
 - The headline names what's open (**Merge in progress**, **Rebase in progress**, also cherry-pick, revert and bisect) and how many files still conflict.
 - **Abort** throws the whole operation away and puts you back where you started.
 - **Finish Merge** / **Continue Rebase** concludes it — enabled only once every conflicting file is staged.
 - **Pull and Push are disabled** while it's open, with a tooltip saying why. Git would refuse them anyway; this says it before the click.
 
-In the [Changes card](/docs/detail-panel#changes) each unmerged file is tagged **CONFLICT** and sits in *Unstaged Changes* until you settle it. Edit it to keep the version you want, then **Mark Resolved** (that's `git add` — how you tell Git the conflict is settled). Per-file *Discard* is deliberately hidden for conflicted files: use Abort if you want out of the whole operation.
+In the [Changes card](/docs/detail-panel#changes) each unmerged file comes first in the list, reads **Conflict**, and has a warning triangle where the others have a box. Edit it to keep the version you want, then click **Mark Resolved** on its row (that's `git add` — how you tell Git the conflict is settled). **Stage All** leaves files in conflict alone, and you can't commit while one is still open anywhere in the repository. *Discard…* is deliberately not offered for them: use Abort if you want out of the whole operation.
 
 ## Bulk actions across repositories
 
@@ -213,7 +225,8 @@ is also reported in one place.
 
 **A card appears in the bottom-right corner** when something you started
 finishes — a fetch, a pull, a push, a commit, a stage, a checkout, a stash, a
-tag action or a worktree action, whether it worked or not. It carries the
+tag action or a worktree action, whether it worked or not. (Ticking a box in
+the Changes list shows for itself, so only a failure there raises one.) It carries the
 repository name and, when something failed, git's own message. A successful
 card leaves on its own after a few seconds; one reporting a problem is given
 longer, and the countdown stops while the pointer rests on it. Three at most
@@ -249,6 +262,7 @@ The **Repository** menu provides the same actions with keyboard shortcuts:
   { keys: ['⌘', '⇧', 'P'], action: 'Push' },
   { keys: ['⌘', '⇧', 'A'], action: 'Stage All' },
   { keys: ['⌘', '⇧', 'S'], action: 'Stage Selected File' },
+  { keys: ['⌘', '↩'], action: 'Commit (while you write the message)' },
   { keys: ['⌃', '⌘', 'T'], action: 'Open in Terminal' },
   { keys: ['⌘', 'R'], action: 'Refresh' },
 ]} />

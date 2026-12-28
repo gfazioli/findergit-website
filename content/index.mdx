@@ -16,10 +16,10 @@ description: "FinderGit documentation: install the Git-aware file browser for ma
 
 ## What it does
 
-- **Repository portfolio** — every repo you track in one flat, sortable table (branch, status, ahead/behind, files, size), sliced by **Smart Views** (Changes · Ahead · Behind · Diverged · Dirty · Clean) and remote **Filters** (GitHub · GitLab · Bitbucket · Codeberg · Other Hosts · Local Only), with Favorites, Recents, and a live summary bar (see [Repository List](/docs/repository-list))
+- **Repository portfolio** — every repo you track in one flat, sortable table (branch, status, files, size, checks), sliced by **Smart Views** (Needs Attention · Changes · Ahead · Behind · Diverged · Up to Date) and remote **Filters** (GitHub · GitLab · Bitbucket · Codeberg · Other Hosts · Local Only), with Favorites, Recents, and a live summary bar (see [Repository List](/docs/repository-list))
 - **Tree view with sortable columns** — drill into any root folder like Finder's list view, with columns for Branch, Status, Size, and Date Modified — plus live columns for Issues, PRs, and Stars on repos hosted on GitHub, Codeberg, GitLab or Bitbucket
-- **Live Git status** — every repository shows its current branch, clean/dirty/unpushed state, updated the moment a file changes
-- **Ahead/behind counter** — the status badge shows `↑N`, `↓N`, or `↑N ↓M` with tooltips so you can spot repos that need a push, a pull, or both without opening them
+- **Live Git status** — every repository shows its current branch and what it asks for, in one colour per state: changes, commits to push, commits to pull, diverged or up to date, updated the moment a file changes
+- **Ahead/behind counter** — the status pill reads `N ahead`, `N behind`, or `↑N ↓M` when the branch has diverged, with tooltips, so you can spot repos that need a push, a pull, or both without opening them
 - **Auto-fetch** — optional background `git fetch` at a user-chosen interval so the ahead/behind counter stays fresh without manual refreshes
 - **One-page detail panel** — selecting a repo opens its Overview (GitHub description, stars, topics, contributors) with a card for each section: Changes (changes + commit form), Commits, Branches, Tags, Issues, Pull Requests, Stars, Maintenance and Trust; a card opens its section under it, and the global Fetch/Pull/Push/Stash/Refresh actions dock at the bottom and stay reachable whichever card is open
 - **GitHub-aware** — read open issues, pull requests and repo metadata directly from GitHub through the local `gh` CLI or a Personal Access Token (see [GitHub Integration](/docs/github-integration))

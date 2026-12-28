@@ -14,7 +14,7 @@ FinderGit includes an inline diff viewer that shows changes for any modified fil
 
 ### From the Detail Panel
 
-When a repository is selected, open its **Changes** card: the changes list shows all modified files. Click on a **file name** (not the Stage/Unstage button) to load its diff. The selected file name turns blue, and the diff appears below.
+When a repository is selected, open its **Changes** card: the list shows every file you have changed. Click a **row** (anywhere but its box) and its diff appears under the list. From there <Kbd>↑</Kbd> and <Kbd>↓</Kbd> move to another file and <Kbd>Return</Kbd> shows its diff.
 
 ### A commit's diff, in its own window
 
@@ -69,12 +69,12 @@ The two cases where one side does not exist are handled rather than reported as 
 
 ### Diff All — every change as one changeset
 
-At the top of the file list in the **Changes** card, **Diff All in Kaleidoscope** sends every change at once — staged and unstaged, in the order the list draws them — as a single Kaleidoscope changeset rather than a tab per file. When the list is filtered to a directory, only that directory's changes go.
+In the **⋯** menu at the top of the **Changes** card, **Diff All in Kaleidoscope** sends every change at once — staged and unstaged, in the order the list draws them — as a single Kaleidoscope changeset rather than a tab per file. When the list is filtered to a directory, only that directory's changes go.
 
 - **One document.** It opens whole or not at all, named for the repository, so a second repository's changeset in the same window is still told apart from this one.
 - **Every side is pinned to one commit.** The committed side of every file is read from the same commit, so a commit or a branch switch while the files are being prepared cannot mix two baselines into one comparison.
 - **Up to 400 files.** Past that FinderGit refuses with both numbers and suggests narrowing to a directory: a list that long is usually a build folder that slipped out of `.gitignore`, not a review.
-- **What it leaves out, it names.** A directory, a submodule, a file Git can't hand over as a blob — each is listed under the button with the reason, and never stops the rest from opening.
+- **What it leaves out, it names.** A directory, a submodule, a file Git can't hand over as a blob — each is listed above the files with the reason, and never stops the rest from opening.
 
 ### Finding Kaleidoscope
 

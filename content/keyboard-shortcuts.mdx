@@ -61,9 +61,22 @@ The menus show each shortcut with your keyboard's own keys: on an Italian keyboa
   { keys: ['⌘', '⇧', 'P'], action: 'Push' },
   { keys: ['⌘', '⇧', 'A'], action: 'Stage All' },
   { keys: ['⌘', '⇧', 'S'], action: 'Stage selected file' },
+  { keys: ['⌘', '↩'], action: 'Commit what is staged, while you write the commit message' },
   { keys: ['⌃', '⌘', 'T'], action: 'Open in Terminal' },
   { keys: ['⌘', 'D'], action: 'Add to / Remove from Favorites' },
   { keys: ['⌘', 'R'], action: 'Refresh repository status' },
+]} />
+
+## Changes list
+
+In the [Changes card](/docs/git-actions#staging-and-unstaging), once you have clicked a file:
+
+<ShortcutsTable shortcuts={[
+  { keys: ['↑'], action: 'Select the file above' },
+  { keys: ['↓'], action: 'Select the file below' },
+  { keys: ['Space'], action: 'Stage or unstage the selected file' },
+  { keys: ['↩'], action: 'Show its diff' },
+  { keys: ['⌘', '⌫'], action: 'Discard its changes, after a confirmation' },
 ]} />
 
 ## Settings

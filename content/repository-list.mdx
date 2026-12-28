@@ -4,9 +4,9 @@ description: "See every repository at once in a flat, sortable list, with a stat
 
 # Repository List
 
-The **Repository List** is FinderGit's home. Instead of drilling into one folder at a time, it shows **every repository you track in a single flat, sortable table** — branch, status, sync state, file count and size, side by side. The left sidebar slices that list by status or remote host, and a summary bar along the bottom keeps the whole picture in view.
+The **Repository List** is FinderGit's home. Instead of drilling into one folder at a time, it shows **every repository you track in a single flat, sortable table** — branch, status, file count, size and checks, side by side. The left sidebar slices that list by status or remote host, and a summary bar along the bottom keeps the whole picture in view.
 
-![The Repository List — a flat table of every repo, with the status sidebar and the summary bar](/screenshot-portfolio.png)
+![The Repository List: a flat table of every repository with its branch and one status column, the smart views in the sidebar, and the summary bar along the bottom](/screenshot-portfolio.png)
 
 On macOS 27, pull down from the top of the repository list to run the same update as **Refresh** or <Kbd>⌘</Kbd> <Kbd>R</Kbd>. The gesture is also available in Favorites, Recents, smart views and provider filters, including an empty filtered list. The spinner holds for at most two seconds; updates continue in the background.
 
@@ -24,7 +24,7 @@ Rows you never use can leave the sidebar altogether: right-click **Favorites**, 
 
 The four global dashboards, pinned at the top:
 
-- **[Overview](/docs/overview)** — an aggregate dashboard across every repository (clean/dirty/unpushed counts, disk usage, a "needs attention" list).
+- **[Overview](/docs/overview)** — an aggregate dashboard across every repository (what is up to date and what needs attention, disk usage, stars, failing checks).
 - **[Account](/docs/account)** — your GitHub profile, stat tiles, and contribution graph.
 - **[Cleaning](/docs/cleaning)** — the space your developer tools can rebuild on their own, from `node_modules` to package caches, and the button that frees it.
 - **[Agents](/docs/agents)** — what your coding agents read before they start, what it costs, and the fixes it needs.
@@ -43,14 +43,16 @@ Each row carries a live count.
 
 Dynamic, status-driven filters — each shows a running count and updates in real time as your repositories change. No setup; they read the Git status FinderGit already computes for every repo.
 
+- **Needs Attention** — every repo with something to commit, pull or push. It sums up the four views that follow.
 - **Changes** — repos with uncommitted changes in the working tree.
 - **Ahead** — repos with local commits to push.
 - **Behind** — repos with upstream commits to pull.
 - **Diverged** — repos where both sides moved on: neither a pull nor a push works until the branch is reconciled with a merge or a rebase. They also count under Ahead and Behind; this view calls them out because they need a decision rather than a click (see [When your branch has diverged](/docs/git-actions#when-your-branch-has-diverged)).
-- **Dirty** — anything that isn't pristine: uncommitted changes *or* an out-of-sync branch.
-- **Clean** — fully in sync: working tree matches HEAD and the branch is level with (or has no) upstream.
+- **Up to Date** — nothing to commit, pull or push: the working tree matches HEAD and the branch is level with (or has no) upstream.
 
-![The Smart Views section filtering the list to repositories that need attention](/screenshot-smart-views.png)
+A repository is in **Needs Attention** or in **Up to Date**, never in both: one that is only behind needs attention too.
+
+![The Smart Views section with Diverged selected: the list shows the one repository whose branch and remote have both moved on, with its counts in red](/screenshot-smart-views.png)
 
 <Tutorial n={4} />
 
@@ -109,9 +111,9 @@ Above the table, a field takes a sentence. Press <Kbd>⌘</Kbd> <Kbd>K</Kbd> fro
 - `github over 1 GB with changes`
 - `uncommitted changes older than a week`
 - `branches not pushed`
-- `harbor clean` (`harbor` being part of a repository's name)
+- `harbor up to date` (`harbor` being part of a repository's name)
 
-![The repository list while a sentence is typed: "github or gitlab over 1 MB" in the field, read as two dashed chips beside a kept one, Clean, and "3 of 15" at the end of the field](/screenshot-fleet-filter.png)
+![The repository list while a sentence is typed: "github or gitlab over 1 MB" in the field, read as two dashed chips beside a kept one, Up to Date, and "3 of 15" at the end of the field](/screenshot-fleet-filter.png)
 
 The list narrows as you type, and dashed chips show what the sentence was read as. Press <Kbd>Return</Kbd> to keep them: each condition becomes a chip you can click to edit or remove (Unpushed Branches has nothing to edit, only to remove), and the field is free for the next sentence. While a filter is on, the field says how many repositories are shown, *3 of 15*.
 
@@ -121,7 +123,7 @@ The filter adds to whatever the sidebar shows, so in **Behind** it looks among t
 
 The button at the left of the field lists every condition, and adds one with a click:
 
-- **Status** — Changes, Ahead, Behind, Diverged, Dirty or Clean, as in the [Smart Views](#smart-views).
+- **Status** — Needs Attention, Changes, Ahead, Behind, Diverged or Up to Date, as in the [Smart Views](#smart-views). `dirty` and `clean` are understood too, for the first and the last.
 - **Provider** — GitHub, GitLab, Bitbucket, Codeberg, Other Hosts or Local Only. Several share one chip, and a repository needs only one of them.
 - **Name** — part of the repository's name. A space, a dash, an underscore and a full stop count as the same character, so `harbor api` finds `harbor-api`.
 - **Size** — over or under a figure, as the Size column counts it. One of each makes a range: `over 1 GB under 2 GB` works, `between 1 and 2 GB` is ignored.
@@ -145,8 +147,7 @@ One row per repository. Every column is sortable — click a header to sort, cli
 
 - **Repository** — icon, name, and home-relative path (`~/Projects/App`). A ⭐ marks favorites, and a lock a repository not everyone can see on its forge (see [Private repositories](/docs/file-browser#private-repositories)).
 - **Branch** — the current branch.
-- **Status** — a pill: green **Clean**, or orange **N changes** when the working tree is dirty.
-- **Ahead/Behind** — **↑ ahead N** / **↓ behind N** relative to upstream, **↑N ↓N** when the branch has diverged, or **—** when in sync.
+- **Status** — what the repository asks for, as pills: **N changes** in orange, **N ahead** in green for commits to push, **N behind** in blue for commits to pull, **↑N ↓M** in red when the branch has diverged. A repository with uncommitted changes and a branch off its upstream has both pills. When there is nothing to do it reads **Up to date** in grey. In a narrow column the words give way to figures, then to symbols. Sorting by this column goes by how much a repository asks for.
 - **Files** — number of tracked files (`git ls-files`).
 - **Size** — the repository's Git-data footprint on disk (see [Repo Maintenance](/docs/repo-maintenance)).
 - **Checks** — on GitHub, the mark GitHub shows beside the newest commit of the default branch: passed, failed, or still running (see [File-browser columns](/docs/github-integration#file-browser-columns)).
@@ -158,11 +159,11 @@ Selecting a repository reveals the **[Detail Panel](/docs/detail-panel)** beside
 
 ### Selecting several repositories
 
-⌘-click or ⇧-click to select more than one row, or <Kbd>⌘</Kbd> <Kbd>A</Kbd> to select them all. The panel then becomes the selection's summary: how many, their clean / dirty / ahead / behind tallies, and **Fetch**, **Pull** and **Push** for the whole group, run as a [bulk action](/docs/git-actions#bulk-actions-across-repositories). Right-click the selection for the same three, plus **Reveal in Finder**.
+⌘-click or ⇧-click to select more than one row, or <Kbd>⌘</Kbd> <Kbd>A</Kbd> to select them all. The panel then becomes the selection's summary: how many, how many need attention, are ahead or are behind, and **Fetch**, **Pull** and **Push** for the whole group, run as a [bulk action](/docs/git-actions#bulk-actions-across-repositories). Right-click the selection for the same three, plus **Reveal in Finder**.
 
 A row that leaves the view leaves the selection too: after a bulk pull in **Behind**, the repositories that caught up are gone from the list, and from what the next button would act on.
 
-![Three repositories selected in the list, and below it their summary: 3 Repositories Selected, the tallies, and Fetch 3 Repos, Pull 3 Repos, Push 3 Repos](/screenshot-fleet-selection.png)
+![Three repositories selected in the list, and below it their summary: 3 Repositories Selected, how many of them need attention, are ahead and are behind, and Fetch 3 Repos, Pull 3 Repos, Push 3 Repos](/screenshot-fleet-selection.png)
 
 ### Row actions
 
@@ -184,8 +185,8 @@ Both lists persist across launches.
 
 A bar along the bottom of the list keeps the workspace total in view at all times:
 
-**N repositories · ✓ clean · ● dirty · ↑ ahead · ↓ behind · Total size**
+**N repositories · N need attention · N ahead · N behind · Total size**
 
 A **diverged** count joins them whenever at least one repository has diverged — it stays hidden at zero, so when it appears it means something. The counts and total size are live — they track the same status data the Smart Views count, so the bar always agrees with the sidebar.
 
-![The bottom summary bar with repository count, clean/dirty/ahead/behind tallies and total size](/screenshot-status-bar.png)
+![The bottom summary bar: the repository count on the left, then how many need attention, are ahead, are behind and have diverged, each with a dot in the colour of its state, and the total size](/screenshot-status-bar.png)
