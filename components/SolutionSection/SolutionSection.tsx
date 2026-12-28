@@ -1,26 +1,46 @@
 'use client';
 
 import {
+  IconArrowUp,
+  IconCheck,
   IconFolder,
   IconLayoutList,
+  IconPencil,
   IconShieldHalfFilled,
   IconStar,
   IconStarFilled,
 } from '@tabler/icons-react';
-import { Badge, Box, Container, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import {
+  Badge,
+  type BadgeProps,
+  Box,
+  Container,
+  Group,
+  Paper,
+  Stack,
+  Text,
+  Title,
+} from '@mantine/core';
 import { Reveal, revealItem } from '@/components/Motion/Reveal';
 import { ScrollNumber } from '@/components/Motion/ScrollNumber';
 
 type Trust = 'none' | 'hooks' | 'changed';
+type State = 'changes' | 'ahead' | 'level';
+
+/** The app's own colour and symbol for each state: the list, the sidebar and
+ *  the bar at the foot all read this one, as they do in FinderGit. */
+const states: Record<State, { color: string; icon: typeof IconCheck }> = {
+  changes: { color: 'orange', icon: IconPencil },
+  ahead: { color: 'green', icon: IconArrowUp },
+  level: { color: 'gray', icon: IconCheck },
+};
 
 const repos: Array<{
   name: string;
   branch: string;
   branchColor: string;
   status: string;
-  statusColor: string;
-  statusIcon: string;
-  dirty: boolean;
+  state: State;
   stars: number;
   size: string;
   trust: Trust;
@@ -28,11 +48,9 @@ const repos: Array<{
   {
     name: 'my-ios-app',
     branch: 'main',
-    branchColor: 'green',
-    status: 'Clean',
-    statusColor: 'teal',
-    statusIcon: '✔',
-    dirty: false,
+    branchColor: 'gray',
+    status: 'Up to date',
+    state: 'level',
     stars: 128,
     size: '24 MB',
     trust: 'none',
@@ -42,9 +60,7 @@ const repos: Array<{
     branch: 'develop',
     branchColor: 'gray',
     status: '3 changes',
-    statusColor: 'orange',
-    statusIcon: '●',
-    dirty: true,
+    state: 'changes',
     stars: 47,
     size: '156 MB',
     trust: 'hooks',
@@ -54,9 +70,7 @@ const repos: Array<{
     branch: 'feat/tokens',
     branchColor: 'violet',
     status: '2 ahead',
-    statusColor: 'blue',
-    statusIcon: '↑',
-    dirty: false,
+    state: 'ahead',
     stars: 312,
     size: '8 MB',
     trust: 'none',
@@ -64,11 +78,9 @@ const repos: Array<{
   {
     name: 'landing-page',
     branch: 'main',
-    branchColor: 'green',
-    status: 'Clean',
-    statusColor: 'teal',
-    statusIcon: '✔',
-    dirty: false,
+    branchColor: 'gray',
+    status: 'Up to date',
+    state: 'level',
     stars: 12,
     size: '3 MB',
     trust: 'none',
@@ -78,9 +90,7 @@ const repos: Array<{
     branch: 'v2.0',
     branchColor: 'yellow',
     status: '1 change',
-    statusColor: 'orange',
-    statusIcon: '●',
-    dirty: true,
+    state: 'changes',
     stars: 89,
     size: '41 MB',
     trust: 'changed',
@@ -120,12 +130,54 @@ const sidebar: SidebarItem[] = [
   { label: 'All Repositories', count: 5, active: true },
   { label: 'Favorites' },
   { section: 'Smart Views' },
-  { label: 'Changes', count: 2, dot: 'orange' },
-  { label: 'Ahead', count: 1, dot: 'blue' },
-  { label: 'Clean', count: 2, dot: 'teal' },
+  { label: 'Needs Attention', count: 3, dot: states.changes.color },
+  { label: 'Changes', count: 2, dot: states.changes.color },
+  { label: 'Ahead', count: 1, dot: states.ahead.color },
+  { label: 'Up to Date', count: 2, dot: states.level.color },
   { section: 'Filters' },
   { label: 'GitHub' },
 ];
+
+/** What the bar at the foot counts, each with the dot of its state. */
+const tallies = [
+  { text: '3 need attention', dot: states.changes.color },
+  { text: '1 ahead', dot: states.ahead.color },
+];
+
+function StateDot({ color }: { color: string }) {
+  return (
+    <Box
+      w={7}
+      h={7}
+      style={{
+        borderRadius: '50%',
+        backgroundColor: `var(--mantine-color-${color}-5)`,
+        flexShrink: 0,
+      }}
+    />
+  );
+}
+
+function StatusPill({ state, children, ...rest }: BadgeProps & { state: State }) {
+  const { color, icon: Icon } = states[state];
+  return (
+    // Nothing to do is plain grey text: a pill is for what asks for something.
+    // `miw`: on a phone the names give way, never the state.
+    <Badge
+      {...rest}
+      variant={state === 'level' ? 'transparent' : 'light'}
+      color={color}
+      c={state === 'level' ? 'dimmed' : undefined}
+      size="sm"
+      radius="sm"
+      miw="max-content"
+      tt="none"
+      leftSection={<Icon size={11} stroke={2.5} aria-hidden />}
+    >
+      {children}
+    </Badge>
+  );
+}
 
 export function SolutionSection() {
   return (
@@ -208,15 +260,7 @@ export function SolutionSection() {
                     >
                       <Group gap={7} wrap="nowrap" style={{ minWidth: 0 }}>
                         {item.dot ? (
-                          <Box
-                            w={7}
-                            h={7}
-                            style={{
-                              borderRadius: '50%',
-                              backgroundColor: `var(--mantine-color-${item.dot}-5)`,
-                              flexShrink: 0,
-                            }}
-                          />
+                          <StateDot color={item.dot} />
                         ) : item.label === 'All Repositories' ? (
                           <IconLayoutList size={14} color="var(--mantine-color-findergit-4)" />
                         ) : item.label === 'Favorites' ? (
@@ -295,15 +339,9 @@ export function SolutionSection() {
                       >
                         {repo.branch}
                       </Badge>
-                      <Badge
-                        {...revealItem('pop', rowDelay(row) + 70)}
-                        variant="light"
-                        color={repo.statusColor}
-                        size="sm"
-                        radius="sm"
-                      >
-                        {repo.statusIcon} {repo.status}
-                      </Badge>
+                      <StatusPill {...revealItem('pop', rowDelay(row) + 70)} state={repo.state}>
+                        {repo.status}
+                      </StatusPill>
                     </Group>
                   </Group>
                 ))}
@@ -323,15 +361,14 @@ export function SolutionSection() {
                 <ScrollNumber value="5 repositories" delay={TALLY_DELAY} />
               </Text>
               <Group gap="md" wrap="nowrap" visibleFrom="sm">
-                <Text size="xs" c="teal.4" style={{ fontFamily: 'monospace' }}>
-                  <ScrollNumber value="✔ 2 clean" delay={TALLY_DELAY} />
-                </Text>
-                <Text size="xs" c="orange.4" style={{ fontFamily: 'monospace' }}>
-                  <ScrollNumber value="● 3 dirty" delay={TALLY_DELAY} />
-                </Text>
-                <Text size="xs" c="blue.4" style={{ fontFamily: 'monospace' }}>
-                  <ScrollNumber value="↑ 1 ahead" delay={TALLY_DELAY} />
-                </Text>
+                {tallies.map((tally) => (
+                  <Group key={tally.text} gap={6} wrap="nowrap">
+                    <StateDot color={tally.dot} />
+                    <Text size="xs" c="dimmed" style={{ fontFamily: 'monospace' }}>
+                      <ScrollNumber value={tally.text} delay={TALLY_DELAY} />
+                    </Text>
+                  </Group>
+                ))}
               </Group>
               <Text size="xs" c="dimmed" style={{ fontFamily: 'monospace' }}>
                 <ScrollNumber value="232 MB" delay={TALLY_DELAY} />

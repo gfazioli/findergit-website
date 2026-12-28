@@ -605,7 +605,7 @@ const heroShots: HeroShot[] = [
   {
     src: '/screenshot-portfolio.png',
     alt: 'FinderGit — every repository at a glance in the flat Repository List',
-    caption: 'All your repositories in one table: branch, status, ahead and behind.',
+    caption: 'All your repositories in one table: branch, status, files and size.',
   },
   {
     src: '/screenshot-hero-browser.png',
@@ -670,7 +670,7 @@ const features: Feature[] = [
     icon: IconLayoutGrid,
     title: 'Overview Dashboard',
     description:
-      'Your whole workspace at a glance \u2014 clean/dirty/unpushed counts, disk usage, stars, and a "needs attention" list across every repository.',
+      'Your whole workspace at a glance \u2014 what needs attention, what is up to date, disk usage and stars, across every repository.',
     color: 'blue',
     href: '/docs/overview',
     since: '0.13.0',
@@ -723,7 +723,8 @@ const features: Feature[] = [
   {
     icon: IconGitBranch,
     title: 'Live Git Status',
-    description: 'Branch, clean/dirty/unpushed state, changed files \u2014 updated in real time.',
+    description:
+      'Branch, changed files, commits to push or pull \u2014 one color per state, updated in real time.',
     color: 'green',
     href: '/docs/file-browser#git-indicators',
   },
@@ -1147,9 +1148,9 @@ export function Welcome({ cadence = fallbackReleaseCadence() }: { cadence?: Cade
               icon={IconSparkles}
               iconColor="grape"
               title="Commit messages, generated from your diff"
-              description="Click the ✨ button next to the commit field — get a properly-formatted message in about a second. Conventional Commits, optional emoji prefix, three tone presets. Free for everyone, no account, no API key to manage."
+              description="Click ✨ Write with AI under the commit field — get a properly-formatted message in about a second. Conventional Commits, optional emoji prefix, three tone presets. Free for everyone, no account, no API key to manage."
               image="/screenshot-feature-ai-commit.png"
-              imageAlt="The ✨ AI button beside the commit field, with four changes staged, in the FinderGit detail panel"
+              imageAlt="The Write with AI button under the commit field, with four files staged, in the FinderGit detail panel"
               href="/docs/ai-commit-messages"
               reverse
             />
