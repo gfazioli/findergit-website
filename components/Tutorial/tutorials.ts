@@ -69,7 +69,7 @@ export const TUTORIALS: TutorialFilm[] = [
     id: 'bCEKqCdqM6k',
     title: 'Find what needs attention',
     summary:
-      "FinderGit already knows the state of every repository you track. In this tutorial, use the sidebar's Smart Views (Changes, Behind, Ahead, Diverged, Dirty and Clean) to list the repositories that need you, and its Filters to group them by where their origin remote points.",
+      "FinderGit already knows the state of every repository you track. In this tutorial, use the sidebar's Smart Views (Changes, Behind, Ahead, Diverged, and Dirty and Clean, now called Needs Attention and Up to Date) to list the repositories that need you, and its Filters to group them by where their origin remote points.",
     seconds: 84.7,
     published: '2026-11-17T17:00:00+01:00',
     subtitlesBurnedIn: true,
