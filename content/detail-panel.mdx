@@ -46,7 +46,7 @@ The panel stops at the bottom edge of the window. A long list — commits, a hun
 
 ### Buttons and hover
 
-Everything that acts in a section is a button with an icon and a hover state, or an item of the panel's **⋯** menu: **Stage All** and **New Tag** are buttons in the title, while what you do now and then, like **Discard All…** or **Check Origin**, is in the menu. Rows highlight under the pointer in the card's colour, and an action that throws work away, like **Discard…**, shows only on the row under the pointer or the selected one. Forge labels are solid chips, with text chosen to read on them.
+Everything that acts in a section is a button with an icon and a hover state, or an item of the panel's **⋯** menu: **Stage All** and **New Tag** are buttons in the title, while what you do now and then, like **Discard All…** or **Check Origin**, is in the menu. Rows highlight under the pointer in the card's colour, and a changed file's **Discard…** shows only on the row under the pointer or the selected one. Forge labels are solid chips, with text chosen to read on them.
 
 ## Pull to refresh
 
@@ -66,7 +66,7 @@ Pulling never performs Fetch, Pull, Push or cleanup. The Issues, Pull Requests a
 The bottom edge of the panel carries:
 
 - A compact **branch summary** — `branch · upstream · ↑N ↓M` (and stash count when non-zero), ending with **"Last fetched Xm ago"** so the background auto-fetch has visible evidence it's keeping the repo current
-- The five repo-global actions: **Fetch · Pull · Push · Stash… · Refresh** — the next step stands out with its number, like **Push 2** or **Pull 3**, and a diverged branch has one **Reconcile** menu instead of Pull and Push. On a narrow panel, the ones that don't fit fold into a **⋯** menu (see [Responsive compact mode](/docs/git-actions#responsive-compact-mode))
+- The five repo-global actions: **Fetch · Pull · Push · Stash… · Refresh** — the next step stands out with its number, like **Push 2** or **Pull 3**, and a diverged branch has one **Reconcile** menu instead of Pull and Push (Push stays if you [push to another remote](/docs/git-actions#docked-action-bar)). On a narrow panel, the ones that don't fit fold into a **⋯** menu (see [Responsive compact mode](/docs/git-actions#responsive-compact-mode))
 
 Because the bar is docked outside the scroll area, the actions stay reachable whichever card is open — you don't have to leave Commits to push, or leave Issues to pull.
 
@@ -75,7 +75,7 @@ Because the bar is docked outside the scroll area, the actions stay reachable wh
 The Overview is the page itself: a dashboard of the selected repository, and a map of the sections the cards open. Most of it is read from the repository itself, so it fills in for a local-only repo too; a remote on GitHub, Codeberg, GitLab or Bitbucket adds the description, the stars, and the open issues and pull requests (see [GitHub Integration](/docs/github-integration#what-populates-from-github) for what each forge can fill in).
 
 - **The repository at a glance** — how alive it is (*Active*, *Steady*, *Quiet* or *Dormant*, from its newest commit), when its history starts, its latest tag and how many commits sit on top of it, and whether one person wrote it. The headline is the forge's description, or the opening sentence of the README when there isn't one, with the topics under it and an **Open on GitHub** button (the label follows the remote's host). Beside it, the commits of the last 30 days over a 26-week sparkline.
-- **A card for every section** — each shows a figure and a line of detail, in the colour and icon of its section. A card at zero is grey, so the colour is where there is something to see:
+- **A card for every section** — each shows a figure and a line of detail, in the colour and icon of its section. A card with nothing to show is grey, so the colour is where there is something to see:
   - **Changes** — the number of changed files; the line says *Working tree clean*, *Nothing staged yet*, *Partly staged*, *All staged, ready to commit* or the number of conflicts, and adds the stash count when there are stashes. It turns red on conflicts.
   - **Commits** — the number of commits; the line is the distance from the upstream, like `↑0 ↓1 · origin/main`, or *In step with* the upstream, *No upstream*, *Detached HEAD* or *No commits yet*. It takes the colour of the branch's state: green when ahead, blue when behind, red when diverged.
   - **Branches** — the number of local branches; the line gives the current branch and the number of linked worktrees (or, with none, how many branches exist only on remotes). In a linked worktree it says which repository it belongs to.
@@ -260,7 +260,7 @@ Tags and releases together, because the states worth seeing are the ones where t
 
 **One row is one version.** When the panel is at least 820 points wide and the repository has releases, the tag is on the left and the release cut from it on the right. They are cells of the same row rather than two lists, so they cannot drift apart as tag messages wrap — which is exactly what happens on a repository whose tag messages run to a paragraph. In a narrower panel the tags take the whole width, and a small box on the row marks the ones with a release: hover it for the release's name and date.
 
-A tag row shows whether it is **annotated** (a filled tag icon — its own object, carrying a message, a tagger and a date) or **lightweight** (an outline icon — just a name pointing at a commit). Releases are cut from annotated tags. The row ends with the date, the short commit id and a ⋯ menu. Beside the releases there is also a button that opens the tag on its forge.
+A tag row shows whether it is **annotated** (a filled tag icon — its own object, carrying a message, a tagger and a date) or **lightweight** (an outline icon — just a name pointing at a commit). Releases are cut from annotated tags. The row ends with the date, the short commit id where there is room, and a ⋯ menu. Beside the releases there is also a button that opens the tag on its forge.
 
 The line under the name is **not always the same sentence**, and which one it is matters. An annotated tag shows its own message. A lightweight tag has none, so it shows the subject of the **commit** it points at, behind a small commit mark and in a lighter grey. They were written by different people at different times, and a commit subject printed under the heading "tag message" is a caption that lies — so the row labels which one you are reading rather than quietly filling the gap.
 

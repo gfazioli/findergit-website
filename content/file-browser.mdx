@@ -57,7 +57,7 @@ Repositories (directories containing `.git/`) show the same status pills as the 
 - **N behind** (blue) — N commits behind upstream (pull to sync)
 - **Up to date** (grey) — nothing to commit, pull or push: the working tree matches HEAD and the branch is level with its upstream (or has none)
 
-A repository with uncommitted changes and a branch off its upstream has both pills, so one never hides the other. In a narrow column the words give way to figures, then to symbols.
+A repository with uncommitted changes and a branch off its upstream has both pills. In a narrow column the words give way to figures, then to symbols, and in the narrowest only the first pill is drawn, with both in its tooltip.
 
 Hover a pill for a tooltip with the exact meaning. Ahead/behind counts are only accurate after a `git fetch` has brought the latest remote refs — Settings → Git → **Fetch on launch** (on by default) runs one fetch at startup so the counts are correct from the first moment.
 

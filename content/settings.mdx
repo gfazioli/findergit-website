@@ -82,7 +82,7 @@ How **Pull** reconciles the current branch with its upstream. FinderGit always p
 - **Merge** — `git pull --no-rebase`. Brings the remote in, writing a merge commit when the histories diverged.
 - **Rebase** — `git pull --rebase --autostash`. Replays your commits on top of the remote for a linear history, stashing and restoring uncommitted work around it. Flattens local merge commits.
 
-When a branch has diverged, the action bar offers **Reconcile** instead of Pull and Push, with Merge and Rebase for that repository — a one-off choice that doesn't change this default.
+When a branch has diverged, the action bar offers [**Reconcile**](/docs/git-actions#when-your-branch-has-diverged), with Merge and Rebase for that repository — a one-off choice that doesn't change this default.
 
 ### Discarded Changes
 **Keep a copy of discarded changes** (on by default): before Discard reverts a modified file, FinderGit keeps a copy for seven days, and [Recently discarded](/docs/detail-panel#recently-discarded) in the Changes card puts it back. Files over 50 MB are not kept, nor more than 1 GB in all: the oldest go first. Untracked files go to the Trash either way. Turned off, a discard can't be undone from within FinderGit.

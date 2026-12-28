@@ -14,7 +14,7 @@ Git operations are spread across three surfaces of the [Detail Panel](/docs/deta
 - **Changes card** — one list of the files you have changed, with a box on each to stage it, and the commit form.
 - **Context menus** in the file browser — right-click any repo for quick Fetch / Pull / Push / Stage All / Open in Terminal; right-click a file for Stage / Unstage.
 
-Pull and Push run against the upstream of the currently checked-out branch, and Fetch fetches every remote. The first push sets it with `--set-upstream origin <branch>` automatically.
+Pull runs against the upstream of the currently checked-out branch, Push goes where Git is set to push it, normally the same upstream, and Fetch fetches every remote. The first push sets it with `--set-upstream origin <branch>` automatically.
 
 ![The Changes card open on five files: two boxes ticked, one with a dash for a file staged in part, two empty; the message is written over the Commit 3 Files button, and in the docked action bar below Push 2 is in the accent colour](/screenshot-changes-staging.png)
 
@@ -26,7 +26,7 @@ The bar sits at the bottom of the [Detail Panel](/docs/detail-panel) and stays r
 
 - **Fetch** — fetches from all remotes (`git fetch --all`)
 - **Pull** — pulls from the upstream using your [pull strategy](/docs/settings#pull-strategy), always passed explicitly (`--ff-only`, `--no-rebase` or `--rebase`), so pulling behaves the same on every machine
-- **Push** — pushes to the upstream. If no upstream is configured, automatically sets it with `--set-upstream origin <branch>`
+- **Push** — pushes where Git is set to push the branch, normally its upstream. If no upstream is configured, automatically sets it with `--set-upstream origin <branch>`
 - **Reconcile** — takes the place of Pull and Push while the branch has [diverged](#when-your-branch-has-diverged). If you push to another remote, as in a fork, **Push** stays, without a number: the counts are about the branch you pull from
 - **Stash…** — sets your uncommitted work aside (see [Stashing](#stashing))
 - **Refresh** — re-reads the repository status (local only, no network)
@@ -163,7 +163,7 @@ fatal: Need to specify how to reconcile divergent branches.
 
 — and exits without touching anything, which in most GUIs looks like a Pull button that does nothing.
 
-FinderGit says so instead. A **notice in the panel**, above the cards, names the upstream and both counts, and the action bar offers one **Reconcile** menu in place of Pull and Push. It has three ways out, and none is picked for you:
+FinderGit says so instead. A **notice in the panel**, above the cards, names the upstream and both counts, and the action bar offers one **Reconcile** menu in place of Pull and Push (Push stays when the branch [pushes to another remote](#docked-action-bar)). It has three ways out, and none is picked for you:
 
 - **Merge** (`git pull --no-rebase`) — brings the remote in and writes a merge commit. Keeps both histories, including any local merge commits.
 - **Rebase** (`git pull --rebase --autostash`) — replays your commits on top of the remote for a linear history. Auto-stashes uncommitted work first and restores it afterwards. Note it flattens local merge commits.
@@ -225,9 +225,9 @@ is also reported in one place.
 
 **A card appears in the bottom-right corner** when something you started
 finishes — a fetch, a pull, a push, a commit, a stage, a checkout, a stash, a
-tag action or a worktree action, whether it worked or not. (Ticking a box in
-the Changes list shows for itself, so only a failure there raises one.) It carries the
-repository name and, when something failed, git's own message. A successful
+tag action or a worktree action, whether it worked or not. (Staging and
+unstaging in the Changes card show for themselves, so only a failure there
+raises one.) It carries the repository name and, when something failed, git's own message. A successful
 card leaves on its own after a few seconds; one reporting a problem is given
 longer, and the countdown stops while the pointer rests on it. Three at most
 are ever on screen, and the same outcome arriving repeatedly folds into one
