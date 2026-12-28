@@ -195,9 +195,10 @@ export const faqItems: { value: string; question: string; answer: ReactNode }[] 
         <Anchor href="/docs/ai-commit-messages" size="sm">
           AI commit message
         </Anchor>{' '}
-        feature: when you click ✨ AI, your staged diff is sent to generate the message — through
-        findergit.app by default, where nothing is stored, or straight to the provider you chose,
-        which is also asked to check your key when you save it — and nothing is sent unless you ask.
+        feature: when you click ✨ Write with AI, your staged diff is sent to generate the message —
+        through findergit.app by default, where nothing is stored, or straight to the provider you
+        chose, which is also asked to check your key when you save it — and nothing is sent unless
+        you ask.
       </>
     ),
   },

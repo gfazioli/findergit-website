@@ -62,8 +62,8 @@ export function AICommitSection() {
               Commit messages, written for you
             </Title>
             <Text c="dimmed" ta="center" size="lg" maw={620}>
-              Click the ✨ AI button next to the commit field — get a properly-formatted message
-              from your staged diff in about a second. No setup, no API key, free for everyone.
+              Click ✨ Write with AI under the commit field — get a properly-formatted message from
+              your staged diff in about a second. No setup, no API key, free for everyone.
             </Text>
           </Stack>
         </Reveal>
@@ -162,23 +162,8 @@ export function AICommitSection() {
                 </Text>
               </Group>
 
-              {/* Commit section header */}
+              {/* The commit form at the foot of the Changes card */}
               <Box p="md">
-                <Group justify="space-between" mb="sm">
-                  <Text fw={700} c="white">
-                    Commit
-                  </Text>
-                  <Button
-                    {...revealItem('pop', 520)}
-                    size="compact-sm"
-                    variant="light"
-                    color="grape"
-                    leftSection={<IconSparkles size={14} />}
-                  >
-                    AI
-                  </Button>
-                </Group>
-
                 {/* Mock TextField with the generated message */}
                 <Paper
                   radius="md"
@@ -207,12 +192,18 @@ export function AICommitSection() {
                 </Paper>
 
                 {/* Action buttons mock */}
-                <Group mt="md" gap="sm">
-                  <Button size="xs" variant="filled">
-                    Commit Staged
+                <Group mt="md" gap="sm" justify="space-between">
+                  <Button
+                    {...revealItem('pop', 520)}
+                    size="xs"
+                    variant="light"
+                    color="grape"
+                    leftSection={<IconSparkles size={14} />}
+                  >
+                    Write with AI
                   </Button>
-                  <Button size="xs" variant="default">
-                    Commit All &amp; Push
+                  <Button size="xs" variant="filled">
+                    Commit 3 Files
                   </Button>
                 </Group>
               </Box>
