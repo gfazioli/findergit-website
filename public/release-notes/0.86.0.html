@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinderGit 0.86.0: Release Notes</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --accent: #007aff;
+    --muted: #6b6b73;
+    --code-bg: #f4f4f5;
+    --border: rgba(0,0,0,0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e;
+      --fg: #ececec;
+      --muted: #9c9ca5;
+      --code-bg: #2c2c2e;
+      --border: rgba(255,255,255,0.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font: 14px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+    margin: 0 auto;
+    padding: 20px 24px 40px;
+    max-width: 720px;
+  }
+  header.page-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+  }
+  header.page-header h1 { font-size: 1.7em; margin: 0 0 4px; letter-spacing: -0.02em; }
+  header.page-header .subtitle { color: var(--muted); margin: 0; font-size: 0.92em; }
+  h1, h2, h3, h4 { letter-spacing: -0.01em; margin: 1.5em 0 0.5em; }
+  h1 { font-size: 1.4em; }
+  h2 { font-size: 1.2em; }
+  h3 { font-size: 1em; }
+  a { color: var(--accent); }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
+  ul, ol { padding-left: 1.4em; }
+  li { margin: 4px 0; }
+  code {
+    font: 0.9em ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  pre {
+    background: var(--code-bg);
+    padding: 12px 14px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 0.88em;
+  }
+  pre code { background: transparent; padding: 0; font-size: 1em; }
+  blockquote {
+    margin: 12px 0;
+    padding-left: 12px;
+    border-left: 3px solid var(--border);
+    color: var(--muted);
+  }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.95em; }
+  th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+  th { background: var(--code-bg); }
+  img { max-width: 100%; }
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1>FinderGit 0.86.0</h1>
+  <p class="subtitle">Release notes</p>
+</header>
+<p>FinderGit 0.86.0: the state always in sight, a filter that reads ranges, and a first launch with a way in</p>
+<h2>Highlights</h2>
+<ul>
+<li><strong>Status never leaves the list.</strong> It now sits beside the repository's name, in the repository list and in the file browser. The other columns step out from the right as the window narrows and come back when there is room. Right-click the header to choose the ones you want: a column you ask for in a list too narrow for it stays, and the others make room.</li>
+<li><strong>A repository's page shows more at once.</strong> Its top is three lines instead of a tall box, and the cards are lower. When a workflow fails or a secret is exposed and its card is out of sight, a red label at the top says so and opens it.</li>
+<li><strong>The filter reads a range.</strong> <code class="notranslate">between 100 MB and 1 GB</code> works, in English, Italian, French, German and Spanish. <code class="notranslate">between 1 and 2 GB</code> too, and with a unit on each the two can come in either order. It is for sizes: a range of ages is still ignored, and the field says so.</li>
+<li><strong>And an either-or.</strong> <code class="notranslate">changes or behind</code> makes one chip, and a repository needs only one of the two. It joins states now, as it already did providers. Between different kinds (<code class="notranslate">github or over 1 GB</code>) every condition still has to hold, and the note under the field says so.</li>
+<li><strong>A figure you can type over.</strong> Open a chip with a number in it and the number is already selected.</li>
+<li><strong>A way in at first launch.</strong> With no repositories yet, FinderGit shows where to start: <strong>Add Folder…</strong>, <strong>Clone from GitHub…</strong>, or drop a folder on the page. Root Folders in the sidebar has a + of its own.</li>
+<li><strong>Small moves.</strong> In the Overview, failed checks and Dependabot alerts come right after Needs Attention, before the disk and the stars. The list shows the folder that holds a repository rather than its whole path; hover the row for the path. The topics a repository has on its forge moved from the top of its page to the Codebase panel.</li>
+</ul>
+<h2>Bug fixes</h2>
+<ul>
+<li>The date of the last commit in a repository's details was always in English, and didn't move while the window stayed open. It is in your language now, and keeps counting.</li>
+<li>In a narrow window the list could hide the state of every repository past its right edge, with nothing to say it was there.</li>
+<li>In Settings, three menus sat on a line of their own instead of beside their label.</li>
+<li>Settings opened with its sidebar too narrow for its own first row, and with the cursor in Excluded Folders, scrolled down to it. It opens at the top now.</li>
+<li>The explanation of Deep Clean cut the end of its warning: the history it drops can't be recovered.</li>
+<li>In Clone Repositories, the language of a repository with no stars sat out of its column.</li>
+<li>In the background window the root folders stayed bright while the rest of the sidebar dimmed.</li>
+<li>The wider provider icons stuck out of their column in the sidebar.</li>
+<li>A web link dropped on the sidebar could be added as a folder.</li>
+</ul>
+<h2>Under the hood</h2>
+<ul>
+<li>The auto-update framework is up to date, and refuses an update that comes as an installer package: FinderGit has never shipped one.</li>
+</ul>
+<h2>Install</h2>
+<ol>
+<li>Download <code class="notranslate">FinderGit-0.86.0.dmg</code></li>
+<li>Open the DMG and drag FinderGit into Applications (or open it from there, and it offers to move itself)</li>
+<li>Launch normally: the app is signed with an Apple Developer ID and notarized by Apple</li>
+</ol>
+<h2>Requirements</h2>
+<p>macOS 15 or later. Universal binary (Apple Silicon and Intel).</p>
+</body>
+</html>
