@@ -112,10 +112,11 @@ Above the table, a field takes a sentence. Press <Kbd>⌘</Kbd> <Kbd>K</Kbd> fro
 - `uncommitted changes older than a week`
 - `branches not pushed`
 - `harbor up to date` (`harbor` being part of a repository's name)
+- `changes or behind, between 100 MB and 1 GB`
 
-![The repository list while a sentence is typed: "github or gitlab over 1 MB" in the field, read as two dashed chips beside a kept one, Up to Date, and "3 of 15" at the end of the field](/screenshot-fleet-filter.png)
+![The repository list while a sentence is typed: "between 10 KB and 1 MB" in the field, read as two dashed chips beside a kept one, Changes or Behind, and "4 of 15" at the end of the field](/screenshot-fleet-filter.png)
 
-The list narrows as you type, and dashed chips show what the sentence was read as. Press <Kbd>Return</Kbd> to keep them: each condition becomes a chip you can click to edit or remove (Unpushed Branches has nothing to edit, only to remove), and the field is free for the next sentence. While a filter is on, the field says how many repositories are shown, *3 of 15*.
+The list narrows as you type, and dashed chips show what the sentence was read as. Press <Kbd>Return</Kbd> to keep them: each condition becomes a chip you can click to edit or remove (Unpushed Branches has nothing to edit, only to remove), and the field is free for the next sentence. A figure is selected as its chip opens, so you can type the new one straight over it. While a filter is on, the field says how many repositories are shown, *3 of 15*.
 
 The filter adds to whatever the sidebar shows, so in **Behind** it looks among the repositories to pull. It stays while you move from one row to another, and goes when you close the window.
 
@@ -123,14 +124,14 @@ The filter adds to whatever the sidebar shows, so in **Behind** it looks among t
 
 The button at the left of the field lists every condition, and adds one with a click:
 
-- **Status** — Needs Attention, Changes, Ahead, Behind, Diverged or Up to Date, as in the [Smart Views](#smart-views). `dirty` and `clean` are understood too, for the first and the last.
-- **Provider** — GitHub, GitLab, Bitbucket, Codeberg, Other Hosts or Local Only. Several share one chip, and a repository needs only one of them.
+- **Status** — Needs Attention, Changes, Ahead, Behind, Diverged or Up to Date, as in the [Smart Views](#smart-views). `dirty` and `clean` are understood too, for the first and the last. `changes or behind` makes one chip of the two, `changes, ahead or behind` one of the three, and a repository needs only one of them.
+- **Provider** — GitHub, GitLab, Bitbucket, Codeberg, Other Hosts or Local Only. Several share one chip, and here too a repository needs only one of them.
 - **Name** — part of the repository's name. A space, a dash, an underscore and a full stop count as the same character, so `harbor api` finds `harbor-api`.
-- **Size** — over or under a figure, as the Size column counts it. One of each makes a range: `over 1 GB under 2 GB` works, `between 1 and 2 GB` is ignored.
+- **Size** — over or under a figure, as the Size column counts it. One of each makes a range, and `between 100 MB and 1 GB` writes both for you.
 - **Age of Changes** — repositories with uncommitted changes where no changed file has been touched within the time you give. Renaming a file counts as touching it.
 - **Unpushed Branches** — repositories where any local branch has commits its remotes don't have, checked out or not. One with no remote is left out: there is nowhere to push.
 
-A repository has to meet every chip. The words can be English or the language FinderGit runs in (English, Italian, French, German or Spanish).
+A repository has to meet every chip: `or` joins statuses with statuses and providers with providers, never two different kinds, and when you try the field shows you one that works. The words can be English or the language FinderGit runs in (English, Italian, French, German or Spanish).
 
 ### What it can't use
 
@@ -143,15 +144,15 @@ The sentence is read on your Mac, by fixed rules. Nothing you type is sent anywh
 
 <Tutorial n={2} />
 
-One row per repository. Every column is sortable — click a header to sort, click again to reverse.
+One row per repository. Every column is sortable — click a header to sort, click again to reverse. **Repository** and **Status** are always there. The others give way as the list narrows, the ones on the right first, and come back when there is room; right-click the header to choose which ones you want. A column you ask for in a list too narrow for it stays, and the others make room.
 
-- **Repository** — icon, name, and home-relative path (`~/Projects/App`). A ⭐ marks favorites, and a lock a repository not everyone can see on its forge (see [Private repositories](/docs/file-browser#private-repositories)).
-- **Branch** — the current branch.
+- **Repository** — icon, name, and the folder that holds it (`~/Projects`); hover it for the whole path. A ⭐ marks favorites, and a lock a repository not everyone can see on its forge (see [Private repositories](/docs/file-browser#private-repositories)).
 - **Status** — what the repository asks for, as pills: **N changes** in orange, **N ahead** in green for commits to push, **N behind** in blue for commits to pull, **↑N ↓M** in red when the branch has diverged. A repository with uncommitted changes and a branch off its upstream has both pills. When there is nothing to do it reads **Up to date** in grey. In a narrow column the words give way to figures, then to symbols. Sorting by this column goes by how much a repository asks for.
-- **Files** — number of tracked files (`git ls-files`).
-- **Size** — the repository's Git-data footprint on disk (see [Repo Maintenance](/docs/repo-maintenance)).
 - **Checks** — on GitHub, the mark GitHub shows beside the newest commit of the default branch: passed, failed, or still running (see [File-browser columns](/docs/github-integration#file-browser-columns)).
 - **Dependabot** — on GitHub, the open Dependabot alerts in the colour of the worst; empty rather than 0 when none are seen.
+- **Branch** — the current branch.
+- **Files** — number of tracked files (`git ls-files`).
+- **Size** — the repository's Git-data footprint on disk (see [Repo Maintenance](/docs/repo-maintenance)).
 
 ![The repository list sorted by Dependabot, the most severe first: two repositories in red, one orange, one yellow, with the Checks marks beside them, and the repositories with nothing to report below](/screenshot-fleet-checks.png)
 

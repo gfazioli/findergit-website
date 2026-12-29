@@ -86,7 +86,7 @@ The sidebar is shared with the [Repository List](/docs/repository-list#the-sideb
 ### Adding and removing roots
 
 - **Drag a folder** from Finder onto the sidebar to add it as a root
-- **+** popup menu in the sidebar toolbar — choose **Add Root Folder…** to pick a directory from the macOS Open panel, or **Add Group…** to create a virtual container (see below)
+- **+** beside **Root Folders**, or the **+** menu in the sidebar toolbar — choose **Add Folder…** to pick a directory from the macOS Open panel, or **Add Group…** to create a virtual container (see below)
 - **−** button removes the currently selected root (its repos drop out of the browser; the actual files on disk are untouched)
 - **↻** button rescans every root for new or removed repositories
 - **A root you move or rename comes along.** The next scan (at launch, or ↻) finds it in its new place and keeps its group, its position, and the Favorites and Recents inside it. That works for a folder moved or renamed on the same disk
@@ -114,7 +114,9 @@ Click a root to focus the file browser on its contents. Click the row again (or 
 ## Sorting
 
 Click any column header to sort the tree by that column. Supported columns:
-- Name, Branch, Status, Issues, PRs, Stars, Size, Date Modified
+- Name, Status, Checks, Dependabot, Branch, Issues, PRs, Stars, Size, Date Modified
+
+**Name** and **Status** are always there. The others give way as the browser narrows, the ones on the right first, and come back when there is room. In a folder with no repositories the Git columns go before the size and the date. Right-click the header to choose which columns you want.
 
 **Status** sorts by how much a repository asks for: uncommitted changes, then a diverged branch, then commits to push, then commits to pull.
 
