@@ -90,7 +90,7 @@ findergit repos --json | jq -r '.repositories[] | select(.changes > 0) | .path'
 findergit repos --json | jq -r '.repositories[] | select(.ahead > 0) | .name'
 ```
 
-FinderGit writes the document while it is open, about a second after a change, so the command answers at once and reads no repository. With no FinderGit window open you get the last one it wrote, and the command says so.
+FinderGit writes the document while it is open, about a second after a change, so the command answers at once and reads no repository. With no FinderGit window open you get the last one it wrote, and the command says so. [FinderGit for Raycast](/docs/raycast) reads the same document.
 
 | Field | What it holds |
 |---|---|

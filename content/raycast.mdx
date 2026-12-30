@@ -1,0 +1,86 @@
+---
+title: "FinderGit for Raycast: what waits in your repositories"
+description: "The free Raycast extension for FinderGit: every repository with its changes and what is to push or pull, a count in the menu bar, and @findergit in Raycast AI."
+---
+
+import { Callout } from '@/components/docs';
+
+# FinderGit for Raycast
+
+*What did I leave uncommitted? Is everything pushed? Where is that repository on this Mac?* The quick questions, answered without leaving the keyboard.
+
+The extension is free, in the [Raycast Store](https://www.raycast.com/Undolog/findergit). It is a companion to the app, not a replacement: it shows in Raycast the repositories FinderGit follows, and it has nothing to show without it.
+
+![FinderGit's Repositories command in Raycast, on demo repositories: seven waiting, each with its branch, its changes, what is to push or pull and its checks, then the ones with nothing waiting](/screenshot-raycast-repositories.png)
+
+The pictures on this page show demo repositories.
+
+## Installing it
+
+1. [Download FinderGit](/download), open it, and add the folder that holds your repositories: [Getting Started](/docs/getting-started).
+2. Install the extension from the [Raycast Store](https://www.raycast.com/Undolog/findergit).
+3. In Raycast, run **Repositories**.
+
+It needs **FinderGit 0.84 or later** and **Raycast 2**, which runs on macOS Tahoe with Apple silicon. There is nothing to turn on: the extension asks the app through its own [`findergit` command](/docs/command-line), whether or not you have installed that in your terminal. When FinderGit is missing or too old, each command says so, with the way out.
+
+<Callout type="info">
+Keep a FinderGit window open: that is when it follows your repositories. With none open the extension still answers, and says when the list was last true.
+</Callout>
+
+## Repositories
+
+Every repository FinderGit follows. What waits for you comes first: uncommitted changes, commits to push, commits to pull. Search by any part of a name, a branch or a folder. While it is open, the list keeps itself up to date.
+
+<Kbd>↵</Kbd> opens the repository in FinderGit, and <Kbd>⌘</Kbd> <Kbd>↵</Kbd> its uncommitted changes when there are some. <Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>D</Kbd> shows the details beside the list.
+
+![One repository in full beside the list: its folder, its branch and the one it follows, two changed files, one commit to push and three to pull, and the checks running on main](/screenshot-raycast-details.png)
+
+From the same list you can open the repository in your editor (<Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>E</Kbd>) or your terminal (<Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>T</Kbd>), once you have chosen them in the preferences, or in any app with **Open With**. You can open its web page (<Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>G</Kbd>) or its checks on GitHub (<Kbd>⌘</Kbd> <Kbd>⇧</Kbd> <Kbd>K</Kbd>), and copy its path, its name or its branch.
+
+![The actions on a repository in Raycast, over the list](/screenshot-raycast-actions.png)
+
+The menu beside the search narrows the list to the repositories with changes, to push, to pull, with no remote branch, or with checks failing.
+
+![The filter menu open beside the search field](/screenshot-raycast-filters.png)
+
+## Waiting Repositories Menu Bar
+
+How many repositories have something to commit, push or pull, and which. One look before you close the Mac, and a click opens one in FinderGit. Run it once to turn it on: from then on it asks FinderGit every five minutes, and each time you open it. Leave it always there, or show it only when something waits.
+
+## Open in FinderGit
+
+Opens what is selected in the Finder (the first item, when there are several), or the folder in front. Or type a path after the command: `~/Developer/site`.
+
+## Ask @findergit
+
+In Raycast AI, which is part of Raycast Pro, `@findergit` answers from the same list:
+
+- "Which repositories have uncommitted work?"
+- "Is there anything I have not pushed?"
+- "Where are the checks failing?"
+- "What is left to do before I close the day?"
+
+Its one tool is read-only.
+
+## What it does not know, it says
+
+- A repository FinderGit has not read yet reads **Not read yet**, never *clean*.
+- A branch with no remote branch has nothing to count against, so what was never pushed from it is in no number. The list says **No remote branch**, and the menu bar says how many there are.
+- What is to push or pull is as of the last fetch. FinderGit can [fetch by itself](/docs/settings).
+- The checks come from GitHub only. They are those on the remote's default branch, not on your local work, and the details say when they were read.
+- With no FinderGit window open, the menu bar shows a question mark and no number.
+
+## Preferences
+
+- **Editor** and **Terminal**: the apps for the two actions of that name. Left empty, the actions are not there and **Open With** is.
+- **Waiting Repositories Menu Bar**: show the icon only when something waits.
+
+## Privacy
+
+- **It changes nothing in your repositories.** It runs no Git and reads the list FinderGit keeps. To find a web page it reads the repository's own Git configuration, and only when you open that page or the checks.
+- **It sends nothing off your Mac.** When you ask `@findergit`, though, Raycast AI receives what the tool returns, names, folders and branches included, as with any AI extension.
+- Between two runs of the menu bar it keeps one number and the time it was read, and it remembers whether the details are shown. Nothing else.
+
+[Privacy](/docs/privacy) covers the app.
+
+New to Raycast? <a href="https://raycast.com/?via=undolog" rel="sponsored noopener">Get Raycast</a> (affiliate link).

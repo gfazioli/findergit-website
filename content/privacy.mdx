@@ -6,7 +6,7 @@ import config from "@/config";
 
 # Privacy policy
 
-_Last updated: 22 December 2026_
+_Last updated: 1 January 2027_
 
 The short version: this website sets no cookies and has no accounts, and the FinderGit app keeps your repositories, files and tokens on your Mac. Below is everything that does leave your device, and why.
 
@@ -21,6 +21,7 @@ The data controller is **{config.legal.owner}** ({config.legal.brand}), an indep
 - **Server logs.** Like any website, the hosting provider that serves these pages processes your IP address and the details of each request (page, time, browser) to deliver the site and keep it secure; the request logs we can see are kept for one day.
 - **Pictures from other services.** The home page shows a launch badge loaded from Product Hunt, and the sponsor pictures at the bottom of every page are loaded from GitHub. Those services therefore see your IP address and the details of the request, including the site it came from, and Product Hunt's server sets a cookie on its own domain as it sends its badge: `__cf_bm`, Cloudflare's protection against bots, which expires after 30 minutes of inactivity.
 - **Your browser's local storage.** The site remembers, in your browser only, small choices such as having closed the newsletter prompt or the release banner. None of it is sent to us.
+- **One affiliate link.** "Get Raycast", at the foot of the [Raycast page](/docs/raycast), carries our referral code: Raycast then knows you came from this site, and if you subscribe to Raycast Pro we receive a share of it. The links to the extension in the Raycast Store carry none.
 - **Email.** If you write to us, we use your address and message only to answer you, and keep them no longer than the conversation needs.
 
 ## The FinderGit app
@@ -32,6 +33,8 @@ The data controller is **{config.legal.owner}** ({config.legal.brand}), an indep
 - **Commit avatars.** With *Show author avatars* on (the default, in Settings → Appearance), the app asks GitHub for the picture of an author whose commit email is a GitHub noreply address, and Gravatar for any other author, sending Gravatar a hash of the email address. Turn it off to stop these requests.
 
 The sentence you type in the repository filter is read on your Mac and is not sent anywhere.
+
+The [Raycast extension](/docs/raycast) reads the list of your repositories that the app keeps on your Mac, and sends it nowhere by itself: when you ask `@findergit`, Raycast AI receives what the tool returns, names, folders and branches included.
 
 ## FinderGit Goodies purchases
 
