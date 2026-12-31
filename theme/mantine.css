@@ -57,7 +57,7 @@ body,
   --mantine-z-index-overlay: 400;
   --mantine-z-index-max: 9999;
   --mantine-scale: 1;
-  --mantine-cursor-type: default;
+  --mantine-cursor-type: pointer;
   --mantine-webkit-font-smoothing: antialiased;
   --mantine-moz-font-smoothing: grayscale;
   --mantine-color-white: #fff;
@@ -2178,15 +2178,27 @@ fieldset:disabled .mantine-active:active {
     display: -webkit-box;
   }
 
-.m_89ab340[data-resizing] {
+.m_89ab340 {
+  --app-shell-footer-space: var(--app-shell-footer-offset, 0rem);
+}
+
+  .m_89ab340[data-offset-footer] {
+    --app-shell-footer-space: calc(
+      var(--app-shell-footer-offset, 0rem) + env(safe-area-inset-bottom, 0px)
+    );
+  }
+
+  .m_89ab340[data-resizing] {
     --app-shell-transition-duration: 0ms !important;
   }
+
   .m_89ab340[data-disabled] {
     --app-shell-header-offset: 0rem !important;
     --app-shell-navbar-offset: 0rem !important;
     --app-shell-aside-offset: 0rem !important;
     --app-shell-footer-offset: 0rem !important;
   }
+
   .m_89ab340[data-mode='static'] {
     display: grid;
     grid-template-columns: var(--app-shell-navbar-width, 0) 1fr var(--app-shell-aside-width, 0);
@@ -2195,9 +2207,11 @@ fieldset:disabled .mantine-active:active {
     height: 100%;
     overflow: auto;
   }
+
   [data-mantine-color-scheme='light'] .m_89ab340 {
     --app-shell-border-color: var(--mantine-color-gray-3);
 }
+
   [data-mantine-color-scheme='dark'] .m_89ab340 {
     --app-shell-border-color: var(--mantine-color-dark-4);
 }
@@ -2217,9 +2231,7 @@ fieldset:disabled .mantine-active:active {
   display: flex;
   flex-direction: column;
   top: var(--app-shell-header-offset, 0rem);
-  height: calc(
-    100dvh - var(--app-shell-header-offset, 0rem) - var(--app-shell-footer-offset, 0rem)
-  );
+  height: calc(100dvh - var(--app-shell-header-offset, 0rem) - var(--app-shell-footer-space, 0rem));
   background-color: var(--mantine-color-body);
   transition-property: transform, top, height;
 }
@@ -2295,7 +2307,7 @@ fieldset:disabled .mantine-active:active {
   padding-inline-start: calc(var(--app-shell-navbar-offset, 0rem) + var(--app-shell-padding));
   padding-inline-end: calc(var(--app-shell-aside-offset, 0rem) + var(--app-shell-padding));
   padding-top: calc(var(--app-shell-header-offset, 0rem) + var(--app-shell-padding));
-  padding-bottom: calc(var(--app-shell-footer-offset, 0rem) + var(--app-shell-padding));
+  padding-bottom: calc(var(--app-shell-footer-space, 0rem) + var(--app-shell-padding));
   min-height: 100dvh;
   transition-property: padding;
 }
@@ -3978,6 +3990,13 @@ fieldset:disabled .mantine-active:active {
   --radio-icon-size-xl: calc(1rem * var(--mantine-scale));
   --radio-icon-size: var(--radio-icon-size-sm);
   --radio-icon-color: var(--mantine-color-white);
+
+  --radio-icon-padding-xs: calc(0.3125rem * var(--mantine-scale));
+  --radio-icon-padding-sm: calc(0.375rem * var(--mantine-scale));
+  --radio-icon-padding-md: calc(0.4375rem * var(--mantine-scale));
+  --radio-icon-padding-lg: calc(0.5rem * var(--mantine-scale));
+  --radio-icon-padding-xl: calc(0.625rem * var(--mantine-scale));
+  --radio-icon-padding: var(--radio-icon-padding-sm);
 }
 
 .m_89c4f5e4 {
@@ -4007,6 +4026,41 @@ fieldset:disabled .mantine-active:active {
   left: 50%;
 }
 
+:where([data-radio-dot]) > .m_f3ed6b2b {
+    position: static;
+    flex: none;
+    translate: none;
+  }
+
+@media screen and (forced-colors: none) {
+
+:where([data-radio-dot]) > .m_f3ed6b2b {
+      --padding: var(--radio-icon-padding, 0px);
+
+      box-sizing: content-box;
+      padding: var(--padding);
+      margin: calc((var(--radio-size) - var(--radio-icon-size)) / 2 - var(--padding));
+      width: stretch;
+      height: stretch;
+      background-image: radial-gradient(
+        circle closest-side,
+        currentColor calc(100% - var(--padding) - 0.5px),
+        transparent calc(100% - var(--padding) + 0.5px)
+      )
+  }
+
+      :where([data-radio-dot]) > .m_f3ed6b2b > :where(circle) {
+        display: none;
+      }
+    }
+
+@media (forced-colors: active) {
+
+:where([data-radio-dot]) > .m_f3ed6b2b {
+      color: CanvasText
+  }
+    }
+
 .m_8a3dbb89 {
   border: calc(0.0625rem * var(--mantine-scale)) solid;
   position: relative;
@@ -4025,6 +4079,16 @@ fieldset:disabled .mantine-active:active {
   -webkit-tap-highlight-color: transparent;
 }
 
+.m_8a3dbb89 + :where([data-radio-dot]) {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: clip;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
 :where([data-mantine-color-scheme='light']) .m_8a3dbb89 {
     background-color: var(--mantine-color-white);
     border-color: var(--mantine-color-gray-4);
@@ -4040,7 +4104,7 @@ fieldset:disabled .mantine-active:active {
     border-color: var(--radio-color, var(--mantine-primary-color-filled));
   }
 
-.m_8a3dbb89:checked + .m_f3ed6b2b {
+.m_8a3dbb89:checked + :is(.m_f3ed6b2b, [data-radio-dot]) {
       --radio-icon-opacity: 1;
       --radio-icon-transform: scale(1);
     }
@@ -4051,7 +4115,7 @@ fieldset:disabled .mantine-active:active {
     border-color: var(--mantine-color-disabled-border);
   }
 
-.m_8a3dbb89:disabled + .m_f3ed6b2b {
+.m_8a3dbb89:disabled + :is(.m_f3ed6b2b, [data-radio-dot]) {
       --radio-icon-color: var(--mantine-color-disabled-color);
     }
 
@@ -4064,12 +4128,12 @@ fieldset:disabled .mantine-active:active {
     border-color: transparent;
   }
 
-.m_99d09bcd:checked:not(:disabled) + .m_f3ed6b2b {
+.m_99d09bcd:checked:not(:disabled) + :is(.m_f3ed6b2b, [data-radio-dot]) {
       --radio-icon-opacity: 1;
       --radio-icon-transform: none;
     }
 
-.m_1bfe9d39 + .m_f3ed6b2b {
+.m_1bfe9d39 + :is(.m_f3ed6b2b, [data-radio-dot]) {
     --radio-icon-color: var(--radio-color);
   }
 
@@ -4078,7 +4142,7 @@ fieldset:disabled .mantine-active:active {
     border-color: var(--radio-color);
   }
 
-.m_1bfe9d39:checked:not(:disabled) + .m_f3ed6b2b {
+.m_1bfe9d39:checked:not(:disabled) + :is(.m_f3ed6b2b, [data-radio-dot]) {
       --radio-icon-color: var(--radio-color);
       --radio-icon-opacity: 1;
       --radio-icon-transform: none;
