@@ -61,7 +61,7 @@ describe('RaycastSection', () => {
       expect(needs).toHaveTextContent(need);
       expect(DOCS).toContain(need);
     }
-    expect(needs).toHaveTextContent('Raycast Pro, for Raycast AI');
+    expect(needs).toHaveTextContent('Raycast Pro, only to ask @findergit');
   });
 
   it('opens the Store, and marks the affiliate link as one', () => {

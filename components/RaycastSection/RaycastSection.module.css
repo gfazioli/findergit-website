@@ -182,3 +182,14 @@
     padding: rem(24px) rem(20px);
   }
 }
+
+/* The Store button is wider than the card's text at 320px. */
+@media (max-width: 22.4em) {
+  .foot {
+    padding-inline: rem(10px);
+  }
+
+  .store > a {
+    padding-inline: rem(8px);
+  }
+}
