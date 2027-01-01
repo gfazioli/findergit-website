@@ -56,7 +56,8 @@ const commands: Row[] = [
     title: 'Repositories',
     body: (
       <>
-        Every repository FinderGit follows, the ones with something to commit, push or pull first.{' '}
+        Every repository FinderGit follows, starting with the ones that have something to commit,
+        push or pull.{' '}
         <Kbd size="xs" className={classes.key} aria-hidden>
           ↵
         </Kbd>
@@ -76,7 +77,7 @@ const commands: Row[] = [
   },
   {
     title: 'Open in FinderGit',
-    body: 'Opens what is selected in the Finder, or the folder in front. Or type a path after it.',
+    body: 'Opens what is selected in the Finder, or the folder in front. Or type a path after the command.',
     icon: IconFolderOpen,
     color: 'teal',
     href: '/docs/raycast#open-in-findergit',
@@ -205,10 +206,10 @@ export function RaycastSection() {
                 <Anchor href="/download" inherit>
                   FinderGit app
                 </Anchor>
-                , 0.84 or later, with a window open
+                , 0.84 or later. Keep a window open, so the list stays up to date
               </List.Item>
               <List.Item>Raycast 2, on macOS Tahoe with Apple silicon</List.Item>
-              <List.Item>Raycast Pro, for Raycast AI</List.Item>
+              <List.Item>Raycast Pro, only to ask @findergit</List.Item>
             </List>
           </div>
           <div className={classes.store}>
