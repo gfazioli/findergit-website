@@ -62,11 +62,13 @@ import { SolutionSection } from '../SolutionSection/SolutionSection';
 import { DiffViewerSection } from '../DiffViewerSection/DiffViewerSection';
 import { AICommitSection } from '../AICommitSection/AICommitSection';
 import { BuiltForMacSection } from '../BuiltForMacSection/BuiltForMacSection';
+import { RaycastSection } from '../RaycastSection/RaycastSection';
 import { Reveal, revealItem, revealScope, type RevealVariant } from '@/components/Motion/Reveal';
 import { useReveal } from '@/components/Motion/useReveal';
 import { CarouselGuide } from '@/components/Mascot/CarouselGuide';
 import { clearCarousel, publishCarousel } from '@/components/Mascot/carousel';
 import { ScrollGuide, type Tip } from '@/components/Mascot/ScrollGuide';
+import { FEATURE_SIZES } from './feature-sizes';
 import { isRecent } from './recent';
 import classes from './Welcome.module.css';
 
@@ -250,16 +252,6 @@ const SHOT_HEIGHT = 1282;
  * asked for a hero drawn 1357px wide (measured, found in review 2026-10-11).
  */
 const HERO_SIZES = '(width < 71.25em) calc(100vw - 2rem), 69.25rem';
-
-/**
- * How wide a feature row's screenshot is drawn (Repo Trust's section and the
- * In action rows both sit in an `xl` Container): the whole Container (82.5rem
- * at most, less 1rem a side) under `md`, and from `md` up 7 of its 12 columns
- * less their share of the 3.5rem gap. In rem, like `HERO_SIZES`, and switching
- * where `md` does: range syntax excludes 62em itself, as `min-width` includes it.
- */
-const FEATURE_SIZES =
-  '(width < 62em) calc(100vw - 2rem), (width < 82.5em) calc((100vw - 2rem) * 7 / 12 - 3.5rem * 5 / 12), 45.5rem';
 
 /**
  * Fullscreen image lightbox shared by `ZoomableScreenshot` and the hero
@@ -1099,6 +1091,9 @@ export function Welcome({ cadence = fallbackReleaseCadence() }: { cadence?: Cade
 
       {/* ─── Built for macOS ─── */}
       <BuiltForMacSection />
+
+      {/* ─── In Raycast ─── */}
+      <RaycastSection />
 
       {/* ─── In action — feature showcase with alternating image/copy rows ─── */}
       {/* `overflowX: clip`: each row's screenshot comes in from the side, 80px
