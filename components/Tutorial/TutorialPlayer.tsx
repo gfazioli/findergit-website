@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import NextImage from 'next/image';
-import { docsSizes } from '@/components/DocsImage/DocsImage';
+import { docsSizes } from '@/components/DocsImage/docs-sizes';
 
 /** The player's state for "playing", in its messages. */
 const PLAYING = 1;
@@ -23,6 +23,8 @@ interface TutorialPlayerProps {
   name: string;
   /** The film's words are in its picture, so YouTube's captions would say them twice. */
   subtitlesBurnedIn: boolean;
+  /** How wide the frame is drawn, for the poster's `sizes`: the docs' column unless a page says otherwise. */
+  sizes?: string;
 }
 
 /**
@@ -61,7 +63,13 @@ interface TutorialPlayerProps {
  * keeps the origin YouTube now requires of an embed (it refuses one without,
  * "Error 153").
  */
-export function TutorialPlayer({ id, poster, name, subtitlesBurnedIn }: TutorialPlayerProps) {
+export function TutorialPlayer({
+  id,
+  poster,
+  name,
+  subtitlesBurnedIn,
+  sizes = docsSizes(),
+}: TutorialPlayerProps) {
   const [playing, setPlaying] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
 
@@ -155,7 +163,7 @@ export function TutorialPlayer({ id, poster, name, subtitlesBurnedIn }: Tutorial
           href={`https://www.youtube.com/watch?v=${id}`}
           onClick={play}
         >
-          <NextImage src={poster} alt={`Play ${name}`} fill sizes={docsSizes()} loading="lazy" />
+          <NextImage src={poster} alt={`Play ${name}`} fill sizes={sizes} loading="lazy" />
           <span className="fg-tutorial-play" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" focusable="false">
               <path d="M8 5.5v13l11-6.5z" fill="currentColor" />

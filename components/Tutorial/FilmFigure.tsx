@@ -4,7 +4,7 @@ import { isoDuration } from './tutorials';
 
 const BASE = config.metadata.metadataBase.toString().replace(/\/$/, '');
 
-interface FilmFigureProps {
+export interface FilmFigureProps {
   /** The YouTube video id. */
   id: string;
   /** Its title and what it shows, for the VideoObject. */
@@ -18,6 +18,13 @@ interface FilmFigureProps {
   /** The Play link's and the player's name. */
   name: string;
   subtitlesBurnedIn?: boolean;
+  /** How wide it is drawn, where that is not the docs' column. */
+  sizes?: string;
+  /**
+   * The VideoObject, in the page the film belongs to. A film shown on a second
+   * page leaves it out there, so search is told of one page for the film.
+   */
+  structuredData?: boolean;
   children: React.ReactNode;
 }
 
@@ -31,6 +38,8 @@ export function FilmFigure({
   poster,
   name,
   subtitlesBurnedIn = false,
+  sizes,
+  structuredData = true,
   children,
 }: FilmFigureProps) {
   // https://developers.google.com/search/docs/appearance/structured-data/video
@@ -50,12 +59,20 @@ export function FilmFigure({
 
   return (
     <figure className="fg-tutorial">
-      <TutorialPlayer id={id} poster={poster} name={name} subtitlesBurnedIn={subtitlesBurnedIn} />
-      <figcaption>{children}</figcaption>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(videoObject) }}
+      <TutorialPlayer
+        id={id}
+        poster={poster}
+        name={name}
+        subtitlesBurnedIn={subtitlesBurnedIn}
+        sizes={sizes}
       />
+      <figcaption>{children}</figcaption>
+      {structuredData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(videoObject) }}
+        />
+      )}
     </figure>
   );
 }

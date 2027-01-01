@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { render } from '@/test-utils';
-import { DocsImage, docsSizes } from './DocsImage';
+import { docsSizes } from './docs-sizes';
+import { DocsImage } from './DocsImage';
 
 // What is under test is what DocsImage hands to the engine's ImageZoom, so a
 // stand-in records exactly that.
