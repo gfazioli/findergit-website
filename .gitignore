@@ -87,6 +87,10 @@ web_modules/
 .next
 out
 
+# Storybook: its build, and the lock the builder leaves beside the config
+storybook-static
+.storybook/storybook.lock
+
 public/_pagefind/**
 !public/_pagefind/
 !public/_pagefind/pagefind.js
