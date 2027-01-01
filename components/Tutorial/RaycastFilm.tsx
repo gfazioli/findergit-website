@@ -1,10 +1,14 @@
-import { FilmFigure } from './FilmFigure';
+import { FilmFigure, type FilmFigureProps } from './FilmFigure';
 import { clock } from './tutorials';
 
 const SECONDS = 42;
 
-/** The film of FinderGit for Raycast, in its docs page: no number, as it is not one of the tutorials. */
-export function RaycastFilm() {
+/**
+ * The film of FinderGit for Raycast: no number, as it is not one of the
+ * tutorials. Its page is /docs/raycast; the home page's section shows it too,
+ * with the width it draws it at and without the VideoObject.
+ */
+export function RaycastFilm(props: Pick<FilmFigureProps, 'sizes' | 'structuredData'>) {
   return (
     <FilmFigure
       id="wf0_Ieoo5n8"
@@ -14,6 +18,7 @@ export function RaycastFilm() {
       published="2027-01-01T15:05:02+01:00"
       poster="/tutorials/findergit-raycast.jpg"
       name={`FinderGit for Raycast (${clock(SECONDS)})`}
+      {...props}
     >
       {`FinderGit for Raycast · ${clock(SECONDS)}`}
     </FilmFigure>
