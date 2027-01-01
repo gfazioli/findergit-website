@@ -15,7 +15,7 @@ export function RaycastFilm() {
       poster="/tutorials/findergit-raycast.jpg"
       name={`FinderGit for Raycast (${clock(SECONDS)})`}
     >
-      {`FinderGit for Raycast · ${clock(SECONDS)} · on demo repositories`}
+      {`FinderGit for Raycast · ${clock(SECONDS)}`}
     </FilmFigure>
   );
 }
