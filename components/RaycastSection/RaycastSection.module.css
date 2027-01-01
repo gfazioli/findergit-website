@@ -1,0 +1,184 @@
+/*
+ * FinderGit for Raycast. A fixed wash, painted once, as the sections above
+ * have: the plate's lilac behind the launcher, and behind the film the icon's
+ * red, the nearest thing in this palette to Raycast's own. Feathered at both
+ * edges (`fg-feather`).
+ */
+.ground {
+  background:
+    radial-gradient(40% 50% at 10% 38%, rgb(193 197 245 / 11%), transparent 70%),
+    radial-gradient(42% 52% at 88% 52%, rgb(226 125 104 / 12%), transparent 70%);
+}
+
+/* The launcher: a window as the Solution's is, with Raycast's list in it. */
+.launcher {
+  padding-bottom: rem(8px);
+  border: 1px solid var(--mantine-color-dark-5);
+  border-radius: var(--mantine-radius-lg);
+  background:
+    radial-gradient(
+      110% 80% at 100% 0%,
+      color-mix(in srgb, var(--fg-red) 9%, transparent),
+      transparent 60%
+    ),
+    var(--mantine-color-dark-7);
+  box-shadow: 0 30px 60px -28px rgb(0 0 0 / 70%);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: rem(10px);
+  padding: rem(14px) rem(16px);
+  border-bottom: 1px solid var(--mantine-color-dark-5);
+  color: var(--mantine-color-white);
+  font-size: rem(17px);
+  line-height: 1.3;
+}
+
+.search img {
+  border-radius: rem(5px);
+}
+
+/* A static caret: it does not blink. */
+.caret {
+  width: 1.5px;
+  height: rem(20px);
+  margin-left: rem(-8px);
+  background: var(--fg-sky);
+}
+
+.hint {
+  margin-left: auto;
+  color: var(--mantine-color-dimmed);
+  font-size: rem(13px);
+}
+
+.group {
+  margin: 0;
+  padding: rem(12px) rem(16px) rem(4px);
+  color: var(--mantine-color-dimmed);
+  font-size: rem(12px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: rem(12px);
+  margin: 0 rem(8px);
+  padding: rem(10px) rem(8px);
+  border-radius: var(--mantine-radius-md);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 120ms ease;
+}
+
+.rowIcon {
+  border: 1px solid color-mix(in srgb, currentcolor 32%, transparent);
+}
+
+.rowTitle {
+  display: block;
+  color: var(--mantine-color-white);
+  font-size: rem(15px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.rowBody {
+  display: block;
+  margin-top: rem(2px);
+  color: var(--mantine-color-gray-5);
+  font-size: rem(14px);
+  line-height: 1.45;
+}
+
+.key {
+  vertical-align: rem(2px);
+}
+
+.rowGo {
+  color: var(--mantine-color-gray-5);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+/* The selection: the first row at rest, as Raycast opens on one, then the row
+   the pointer or the keyboard is on. */
+.row:hover,
+.row:focus-visible,
+.launcher:not(:hover, :focus-within) .row[data-selected] {
+  background: rgb(255 255 255 / 7%);
+}
+
+.row:hover .rowGo,
+.row:focus-visible .rowGo,
+.launcher:not(:hover, :focus-within) .row[data-selected] .rowGo {
+  opacity: 1;
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--fg-sky);
+  outline-offset: -2px;
+}
+
+/* The film's own frame (`.fg-tutorial`, app/global.css) without the margins it
+   has in a docs page. */
+.film figure {
+  margin: 0;
+}
+
+/* The foot: what it does, what it needs, where it is. A card on the page's glass. */
+.foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) auto;
+  gap: rem(24px) rem(40px);
+  margin-top: rem(56px);
+  padding: rem(24px) rem(32px);
+  border: 1px solid var(--fg-rule);
+  border-radius: var(--mantine-radius-lg);
+  background: var(--fg-glass);
+}
+
+.store {
+  display: grid;
+  align-self: center;
+  justify-items: center;
+  gap: rem(10px);
+}
+
+@media (max-width: $mantine-breakpoint-md) {
+  .foot {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: rem(32px);
+  }
+
+  .store {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: $mantine-breakpoint-sm) {
+  .hint,
+  .rowGo {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .foot {
+    grid-template-columns: minmax(0, 1fr);
+    padding: rem(24px) rem(20px);
+  }
+}
