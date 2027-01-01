@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { act } from 'react';
 import { fireEvent, render, screen } from '@/test-utils';
+import { RaycastFilm } from './RaycastFilm';
 import { Tutorial } from './Tutorial';
 import { clock, isoDuration, TUTORIALS, twoDigits, type TutorialFilm } from './tutorials';
 
@@ -206,6 +207,23 @@ describe('the series', () => {
     expect(clock(62.2)).toBe('1:03');
     expect(clock(71.0)).toBe('1:11');
     expect(isoDuration(63.4)).toBe('PT1M3S');
+  });
+});
+
+// The same figure, for the one film of the docs that is not a tutorial.
+describe('RaycastFilm', () => {
+  it('is public, with its own poster and no number of the series', () => {
+    const { container } = render(<RaycastFilm />);
+    const film = JSON.parse(container.querySelector('script')!.textContent!);
+    expect(film.embedUrl).toMatch(/\/embed\/[\w-]{11}$/);
+    expect(Date.parse(film.uploadDate)).toBeLessThanOrEqual(Date.now());
+    expect(film.duration).toBe('PT0M42S');
+    expect(existsSync(join(ROOT, 'public', new URL(film.thumbnailUrl).pathname))).toBe(true);
+    expect(screen.getByRole('link', { name: 'Play FinderGit for Raycast (0:42)' })).toHaveAttribute(
+      'href',
+      film.url
+    );
+    expect(container.querySelector('figcaption')).not.toHaveTextContent('Tutorial');
   });
 });
 
