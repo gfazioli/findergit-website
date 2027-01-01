@@ -1,8 +1,5 @@
-import config from '@/config';
-import { TutorialPlayer } from './TutorialPlayer';
-import { clock, isoDuration, tutorial, TUTORIALS_PLAYLIST, twoDigits } from './tutorials';
-
-const BASE = config.metadata.metadataBase.toString().replace(/\/$/, '');
+import { FilmFigure } from './FilmFigure';
+import { clock, tutorial, TUTORIALS_PLAYLIST, twoDigits } from './tutorials';
 
 interface TutorialProps {
   /** The film's number in the series, as in `tutorials.ts`. */
@@ -23,39 +20,20 @@ interface TutorialProps {
 export function Tutorial({ n }: TutorialProps) {
   const film = tutorial(n);
   const number = twoDigits(film.n);
-  const poster = `/tutorials/findergit-tutorial-${number}.jpg`;
-
-  // https://developers.google.com/search/docs/appearance/structured-data/video
-  const videoObject = {
-    '@context': 'https://schema.org',
-    '@type': 'VideoObject',
-    name: `${film.title} | FinderGit Tutorial ${number}`,
-    description: film.summary,
-    thumbnailUrl: `${BASE}${poster}`,
-    uploadDate: film.published,
-    duration: isoDuration(film.seconds),
-    embedUrl: `https://www.youtube-nocookie.com/embed/${film.id}`,
-    url: `https://www.youtube.com/watch?v=${film.id}`,
-    inLanguage: 'en',
-    publisher: { '@id': `${BASE}/#organization` },
-  };
 
   return (
-    <figure className="fg-tutorial">
-      <TutorialPlayer
-        id={film.id}
-        poster={poster}
-        name={`FinderGit Tutorial ${number}: ${film.title} (${clock(film.seconds)})`}
-        subtitlesBurnedIn={film.subtitlesBurnedIn === true}
-      />
-      <figcaption>
-        {`FinderGit Tutorial ${number} · ${film.title} · ${clock(film.seconds)} · `}
-        <a href={TUTORIALS_PLAYLIST}>All the tutorials</a>
-      </figcaption>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(videoObject) }}
-      />
-    </figure>
+    <FilmFigure
+      id={film.id}
+      title={`${film.title} | FinderGit Tutorial ${number}`}
+      summary={film.summary}
+      seconds={film.seconds}
+      published={film.published}
+      poster={`/tutorials/findergit-tutorial-${number}.jpg`}
+      name={`FinderGit Tutorial ${number}: ${film.title} (${clock(film.seconds)})`}
+      subtitlesBurnedIn={film.subtitlesBurnedIn === true}
+    >
+      {`FinderGit Tutorial ${number} · ${film.title} · ${clock(film.seconds)} · `}
+      <a href={TUTORIALS_PLAYLIST}>All the tutorials</a>
+    </FilmFigure>
   );
 }

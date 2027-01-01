@@ -41,6 +41,7 @@ Since 2026-11-28 the docs run on the engine of `next-app-mantine-docs-template` 
 
 - A film is listed on the day it goes out, with its YouTube id and its `published` time: a page that names a film not listed fails the build, and `Tutorial.test.tsx` fails a page that embeds one before that time (an early embed shows "Video unavailable"). That day: add the entry, and the one line to its page. 01 to 08 are listed and on their pages since their days.
 - Sections, in the series' order: 01 `getting-started` · 02, 03, 04 `repository-list` · 05 `file-browser` · 06 `detail-panel` · 07 `diff-viewer` · 08 `command-line` · 09, 10 `git-actions` · 11 `overview`.
+- `<RaycastFilm />` is the promo of FinderGit for Raycast, on `raycast`: no number, its data in the component, the same figure as the tutorials (`FilmFigure`). Its poster, `findergit-raycast.jpg`, is the film's closing card.
 - Posters are `public/tutorials/findergit-tutorial-NN.jpg`, 1280x720, the film's opening card, through ImageOptim.
 
 ## Content Guidelines
